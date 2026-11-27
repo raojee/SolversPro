@@ -40,7 +40,7 @@
             <div id="sw-location" class="text-xs text-zinc-400 mt-1 flex items-center gap-1.5">
               <span class="sw-skeleton" style="width:140px;"></span>
             </div>
-            <a href="/network/ip-lookup" class="mt-3 inline-flex items-center gap-1 text-xs text-[#2dd4bf] hover:text-[#5eead4] transition-colors font-mono">
+            <a href="/network/ip-lookup/" class="mt-3 inline-flex items-center gap-1 text-xs text-[#2dd4bf] hover:text-[#5eead4] transition-colors font-mono">
               Lookup this IP →
             </a>
           </div>
@@ -253,11 +253,11 @@
 
   // Recently launched tools — update this array when you add new tools
   const NEW_TOOLS = [
-    { title: 'Live Currency Converter', href: '/finance/currency-converter', tag: 'Finance' },
-    { title: 'IP Address Lookup', href: '/network/ip-lookup', tag: 'Network' },
-    { title: 'Statistics Calculator', href: '/math/statistics-calculator', tag: 'Math' },
-    { title: 'Geometry Calculator', href: '/math/geometry-calculator', tag: 'Math' },
-    { title: 'Text Diff', href: '/developer/text-diff', tag: 'Developer' },
+    { title: 'Live Currency Converter', href: '/finance/currency-converter/', tag: 'Finance' },
+    { title: 'IP Address Lookup', href: '/network/ip-lookup/', tag: 'Network' },
+    { title: 'Statistics Calculator', href: '/math/statistics-calculator/', tag: 'Math' },
+    { title: 'Geometry Calculator', href: '/math/geometry-calculator/', tag: 'Math' },
+    { title: 'Text Diff', href: '/developer/text-diff/', tag: 'Developer' },
   ];
 
   const LS_RECENT = 'solversPro_recent';
@@ -433,33 +433,33 @@
       }
       // UUID
       if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(text)) {
-        return { label: `Detected UUID: ${text.slice(0,13)}…`, href: '/developer/uuid-generator', name: 'UUID Generator' };
+        return { label: `Detected UUID: ${text.slice(0,13)}…`, href: '/developer/uuid-generator/', name: 'UUID Generator' };
       }
       // URL
       if (/^https?:\/\/[^\s]+$/.test(text)) {
-        return { label: `Detected URL`, href: '/text/url-encoder', name: 'URL Encoder/Decoder' };
+        return { label: `Detected URL`, href: '/text/url-encoder/', name: 'URL Encoder/Decoder' };
       }
       // Base64
       if (/^[A-Za-z0-9+/]{20,}={0,2}$/.test(text) && text.length % 4 === 0) {
-        return { label: 'Detected Base64 string', href: '/developer/base64-converter', name: 'Base64 Decoder' };
+        return { label: 'Detected Base64 string', href: '/developer/base64-converter/', name: 'Base64 Decoder' };
       }
       // JWT
       if (/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(text)) {
-        return { label: 'Detected JWT token', href: '/developer/jwt-decoder', name: 'JWT Decoder' };
+        return { label: 'Detected JWT token', href: '/developer/jwt-decoder/', name: 'JWT Decoder' };
       }
       // JSON
-      try { JSON.parse(text); return { label: 'Detected JSON', href: '/developer/json-tools', name: 'JSON Formatter' }; } catch {}
+      try { JSON.parse(text); return { label: 'Detected JSON', href: '/developer/json-tools/', name: 'JSON Formatter' }; } catch {}
       // XML
       if (text.startsWith('<') && text.endsWith('>')) {
-        return { label: 'Detected XML', href: '/developer/xml-tools', name: 'XML Formatter' };
+        return { label: 'Detected XML', href: '/developer/xml-tools/', name: 'XML Formatter' };
       }
       // Hex color
       if (/^#?([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/.test(text)) {
-        return { label: `Detected color: ${text}`, href: '/developer/color-converter', name: 'Color Converter' };
+        return { label: `Detected color: ${text}`, href: '/developer/color-converter/', name: 'Color Converter' };
       }
       // Number
       if (/^-?\d+(\.\d+)?$/.test(text) && text.length <= 20) {
-        return { label: `Detected number: ${text}`, href: '/math/scientific-calculator', name: 'Scientific Calculator' };
+        return { label: `Detected number: ${text}`, href: '/math/scientific-calculator/', name: 'Scientific Calculator' };
       }
       return null;
     }

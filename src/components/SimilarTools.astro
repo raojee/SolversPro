@@ -11,9 +11,10 @@ interface Props {
 const { category, currentPath } = Astro.props;
 
 // Get tools in the same category, excluding the current tool
+const normPath = (p: string) => (p.endsWith('/') ? p : `${p}/`);
 const allInCategory = toolsByCategory[category] || [];
 const similarTools = allInCategory
-  .filter(tool => tool.href !== currentPath)
+  .filter(tool => normPath(tool.href) !== normPath(currentPath))
   .slice(0, 3);
 ---
 
