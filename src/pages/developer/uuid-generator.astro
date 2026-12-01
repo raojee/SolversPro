@@ -143,6 +143,27 @@ const schema = {
         </div>
       </div>
 
+      <!-- Practical Guide & Examples -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">Anatomy of a UUID v4 (RFC 4122 / RFC 9562)</h2>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+            A standard 128-bit UUID v4 is formatted as 32 hexadecimal digits in five hyphen-separated groups (<code class="text-[#2dd4bf] font-mono">8-4-4-4-12</code>). The 13th hex digit is always <code class="text-emerald-400 font-mono">4</code> (version), and the 17th digit is <code class="text-emerald-400 font-mono">8</code>, <code class="text-emerald-400 font-mono">9</code>, <code class="text-emerald-400 font-mono">a</code>, or <code class="text-emerald-400 font-mono">b</code> (variant).
+          </p>
+          <div class="bg-[#1a1a24] rounded-lg p-3 font-mono text-xs text-zinc-300">
+            550e8400-e29b-<span class="text-emerald-400 font-bold">4</span>1d4-<span class="text-emerald-400 font-bold">a</span>716-446655440000
+          </div>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">Database &amp; API Key Use Cases</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Non-sequential primary keys:</strong> Prevent ID enumeration attacks in public REST/GraphQL URLs (<code class="text-[#2dd4bf] font-mono">/orders/&lt;uuid&gt;</code>).</li>
+            <li><strong class="text-zinc-200">Distributed systems:</strong> Generate unique IDs across microservices or offline clients with zero central coordinator.</li>
+            <li><strong class="text-zinc-200">Idempotency keys:</strong> Attach a fresh UUID v4 to payment or webhook requests to safely retry failed network calls.</li>
+          </ul>
+        </div>
+      </div>
+
       <!-- FAQ Section with Schema.org JSON-LD -->
       <ToolFAQ faqs={[
         { question: "How are UUID v4 identifiers generated in this tool?", answer: "Identifiers are generated using the browser's native crypto.randomUUID() API, utilizing cryptographic pseudo-random number generators (CSPRNG) seeded by system hardware entropy." },

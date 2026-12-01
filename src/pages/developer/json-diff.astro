@@ -115,6 +115,28 @@ const schema = {
         </div>
       </div>
 
+      <!-- Practical Guide & Examples -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">Why Semantic JSON Diff Beats Plain Text Diff</h2>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+            A standard line-by-line text diff flags false positives whenever object keys are reordered or one payload is minified while the other is pretty-printed. Semantic JSON comparison normalizes formatting and sorts keys recursively so only real value or structural changes appear.
+          </p>
+          <div class="bg-[#1a1a24] rounded-lg p-3 font-mono text-xs text-zinc-300 space-y-1">
+            <div class="text-zinc-500">// Same data, different key order = 0 diff</div>
+            <div>&#123;"a": 1, "b": 2&#125; vs &#123;"b": 2, "a": 1&#125;</div>
+          </div>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">Common API &amp; Config Diff Use Cases</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Staging vs. Production APIs:</strong> Compare v1 and v2 JSON responses to spot missing fields, renamed keys, or type changes (<code class="text-[#2dd4bf] font-mono">"42"</code> vs <code class="text-[#2dd4bf] font-mono">42</code>).</li>
+            <li><strong class="text-zinc-200">Lockfile &amp; manifest audits:</strong> Inspect changes in <code class="text-[#2dd4bf] font-mono">package.json</code>, <code class="text-[#2dd4bf] font-mono">tsconfig.json</code>, or IAM policy JSON documents.</li>
+            <li><strong class="text-zinc-200">Privacy-first debugging:</strong> Compare sensitive auth tokens or customer payloads locally without uploading them to a server.</li>
+          </ul>
+        </div>
+      </div>
+
       <!-- FAQ Section -->
       <ToolFAQ faqs={[
         {

@@ -130,11 +130,29 @@ const faqs = [
         </div>
       </div>
 
+      <!-- Practical Guide & Examples -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">Cleaning Up Minified or Generated HTML</h2>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+            Templates exported from email builders, WYSIWYG editors, or server-rendered DOM snapshots often arrive as an unreadable wall of tags. Beautifying indents nested elements cleanly so you can spot unclosed tags or broken wrapper divs immediately.
+          </p>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">HTML Formatting Rules</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Void elements:</strong> Self-closing tags like <code class="text-[#2dd4bf] font-mono">&lt;meta&gt;</code>, <code class="text-[#2dd4bf] font-mono">&lt;img&gt;</code>, and <code class="text-[#2dd4bf] font-mono">&lt;br&gt;</code> do not increase nesting depth.</li>
+            <li><strong class="text-zinc-200">Inline vs. block tags:</strong> Preserves text flow inside inline tags while indenting structural containers (<code class="text-[#2dd4bf] font-mono">&lt;section&gt;</code>, <code class="text-[#2dd4bf] font-mono">&lt;div&gt;</code>, <code class="text-[#2dd4bf] font-mono">&lt;table&gt;</code>).</li>
+            <li><strong class="text-zinc-200">Email &amp; CMS safety:</strong> Runs 100% locally so proprietary marketing templates or internal app markup never leave your browser.</li>
+          </ul>
+        </div>
+      </div>
+
       <!-- FAQ Section -->
       <ToolFAQ faqs={faqs} />
 
-      <ToolShare title="HTML Beautifier" url="https://solverspro.com/developer/html-beautifier" />
-      <SimilarTools category="developer" currentPath="/developer/html-beautifier" />
+      <ToolShare title="HTML Beautifier" url="https://solverspro.com/developer/html-beautifier/" />
+      <SimilarTools category="developer" currentPath="/developer/html-beautifier/" />
     </div>
   </main>
   <Footer />

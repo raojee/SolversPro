@@ -118,6 +118,31 @@ const schema = {
         </div>
       </div>
 
+      <!-- Practical Guide & Examples -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">Embedding Multiline Text in JSON</h2>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+            RFC 8259 forbids raw newline characters, tabs, and unescaped double quotes inside JSON string values. Escaping converts HTML templates, SQL queries, or log snippets into a valid single-line JSON string ready for <code class="text-[#2dd4bf] font-mono">curl</code> payloads or config files.
+          </p>
+          <div class="bg-[#1a1a24] rounded-lg p-3 font-mono text-xs text-zinc-300 space-y-1">
+            <div class="text-zinc-500">// Raw multiline input</div>
+            <div>Line 1: "Hello"</div>
+            <div>C:\Users\dev</div>
+            <div class="text-zinc-500 pt-1">// Escaped JSON string</div>
+            <div class="text-emerald-400">Line 1: \"Hello\"\nC:\\Users\\dev</div>
+          </div>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">Common JSON Escaping Mistakes</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Escaping single quotes:</strong> <code class="text-rose-400 font-mono">\'</code> is invalid in strict JSON! Single quotes do not need escaping inside double-quoted JSON strings.</li>
+            <li><strong class="text-zinc-200">Double-encoded payloads:</strong> If an API returns <code class="text-[#2dd4bf] font-mono">"&#123;\"id\":1&#125;"</code>, paste the inner string into <em>Unescape</em> to restore readable JSON.</li>
+            <li><strong class="text-zinc-200">Windows file paths:</strong> Every <code class="text-[#2dd4bf] font-mono">\</code> must become <code class="text-emerald-400 font-mono">\\</code> so <code class="text-rose-400 font-mono">\t</code> or <code class="text-rose-400 font-mono">\u</code> isn't misread as an escape code.</li>
+          </ul>
+        </div>
+      </div>
+
       <!-- FAQ Section -->
       <ToolFAQ faqs={[
         {
@@ -138,8 +163,8 @@ const schema = {
         }
       ]} />
 
-      <ToolShare title="JSON Escape & Unescape" url="https://solverspro.com/developer/json-escape" />
-      <SimilarTools category="developer" currentPath="/developer/json-escape" />
+      <ToolShare title="JSON Escape & Unescape" url="https://solverspro.com/developer/json-escape/" />
+      <SimilarTools category="developer" currentPath="/developer/json-escape/" />
     </div>
   </main>
   <Footer />

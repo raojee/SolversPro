@@ -131,6 +131,31 @@ const schema = {
         </div>
       </div>
 
+      <!-- Practical Guide & Examples -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">Go Structs with Idiomatic <code class="text-[#2dd4bf] font-mono">json:"..."</code> Tags</h2>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+            Go's <code class="text-[#2dd4bf] font-mono">encoding/json</code> package requires exported PascalCase struct fields paired with lowercase <code class="text-[#2dd4bf] font-mono">json:"field_name"</code> struct tags. This generator converts nested JSON objects and arrays into ready-to-compile Go structs.
+          </p>
+          <div class="bg-[#1a1a24] rounded-lg p-3 font-mono text-xs text-zinc-300 space-y-1">
+            <div class="text-zinc-500">// Generated Go struct</div>
+            <div class="text-emerald-400">type User struct &#123;</div>
+            <div class="text-emerald-400">&nbsp;&nbsp;ID int `json:"id"`</div>
+            <div class="text-emerald-400">&nbsp;&nbsp;Name string `json:"name"`</div>
+            <div class="text-emerald-400">&#125;</div>
+          </div>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">Go JSON Unmarshaling Tips</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Optional fields &amp; <code class="text-[#2dd4bf] font-mono">omitempty</code>:</strong> Use pointer types (<code class="text-[#2dd4bf] font-mono">*string</code>, <code class="text-[#2dd4bf] font-mono">*int</code>) if you need to distinguish <code class="text-[#2dd4bf] font-mono">null</code>/missing keys from zero values.</li>
+            <li><strong class="text-zinc-200">Numbers:</strong> JSON integers default to <code class="text-[#2dd4bf] font-mono">int</code> (or <code class="text-[#2dd4bf] font-mono">int64</code> for large IDs) and decimals to <code class="text-[#2dd4bf] font-mono">float64</code>.</li>
+            <li><strong class="text-zinc-200">Dynamic maps:</strong> Arbitrary key-value dictionaries can be typed as <code class="text-[#2dd4bf] font-mono">map[string]any</code> in Go 1.18+.</li>
+          </ul>
+        </div>
+      </div>
+
       <!-- FAQ Section -->
       <ToolFAQ faqs={[
         {

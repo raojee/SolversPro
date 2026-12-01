@@ -130,6 +130,32 @@ const schema = {
         </div>
       </div>
 
+      <!-- Practical Guide & Examples -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">Modernizing XML Configs into YAML</h2>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+            Migrating Java, .NET, or Spring XML configuration files into modern cloud-native YAML manifests removes verbose closing tags and makes nested settings much easier to scan in code reviews.
+          </p>
+          <div class="bg-[#1a1a24] rounded-lg p-3 font-mono text-xs text-zinc-300 space-y-1">
+            <div class="text-zinc-500">// XML input</div>
+            <div>&lt;server&gt;&lt;host&gt;localhost&lt;/host&gt;&lt;port&gt;8080&lt;/port&gt;&lt;/server&gt;</div>
+            <div class="text-zinc-500 pt-1">// YAML output</div>
+            <div class="text-emerald-400">server:</div>
+            <div class="text-emerald-400">&nbsp;&nbsp;host: localhost</div>
+            <div class="text-emerald-400">&nbsp;&nbsp;port: 8080</div>
+          </div>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">How Attributes &amp; Repeated Tags Map</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Repeated sibling tags:</strong> Multiple <code class="text-[#2dd4bf] font-mono">&lt;item&gt;</code> elements under one parent automatically collapse into a YAML sequence (<code class="text-[#2dd4bf] font-mono">- ...</code>).</li>
+            <li><strong class="text-zinc-200">XML attributes:</strong> Attributes on elements are preserved as nested keys (e.g. <code class="text-[#2dd4bf] font-mono">@attributes</code>) so no metadata is lost.</li>
+            <li><strong class="text-zinc-200">YAML → XML:</strong> Paste YAML back into the right pane to generate well-formed XML for SOAP or legacy integrations.</li>
+          </ul>
+        </div>
+      </div>
+
       <!-- FAQ Section -->
       <ToolFAQ faqs={[
         {

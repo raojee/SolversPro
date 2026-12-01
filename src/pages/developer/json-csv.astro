@@ -132,6 +132,31 @@ const schema = {
         </div>
       </div>
 
+      <!-- Practical Guide & Examples -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">Flattening Nested API Payloads for Excel</h2>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+            REST and GraphQL responses often return arrays of nested objects. Converting JSON to CSV flattens nested keys using dot notation (such as <code class="text-[#2dd4bf] font-mono">user.address.city</code>) so you can open API exports directly in Excel, Google Sheets, or pandas.
+          </p>
+          <div class="bg-[#1a1a24] rounded-lg p-3 font-mono text-xs text-zinc-300 space-y-1">
+            <div class="text-zinc-500">// JSON array</div>
+            <div>[&#123;"id": 1, "meta": &#123;"tier": "pro"&#125;&#125;]</div>
+            <div class="text-zinc-500 pt-1">// Flattened CSV</div>
+            <div class="text-emerald-400">id,meta.tier</div>
+            <div class="text-emerald-400">1,pro</div>
+          </div>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">JSON vs. CSV Structure Rules</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Array of objects required:</strong> For tabular conversion, wrap records in a top-level JSON array <code class="text-[#2dd4bf] font-mono">[&#123;...&#125;, &#123;...&#125;]</code>.</li>
+            <li><strong class="text-zinc-200">Sparse keys:</strong> If one object has an extra property that others omit, the converter creates a column for it and leaves missing rows blank.</li>
+            <li><strong class="text-zinc-200">Bidirectional workflow:</strong> Paste spreadsheet CSV back into the right pane to regenerate clean JSON objects for seed scripts or mock APIs.</li>
+          </ul>
+        </div>
+      </div>
+
       <!-- FAQ Section -->
       <ToolFAQ faqs={[
         {

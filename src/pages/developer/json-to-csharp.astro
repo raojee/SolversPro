@@ -125,6 +125,31 @@ const schema = {
         </div>
       </div>
 
+      <!-- Practical Guide & Examples -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">C# POCOs for System.Text.Json &amp; Newtonsoft</h2>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+            Generate PascalCase C# classes with auto-implemented properties (<code class="text-[#2dd4bf] font-mono">&#123; get; set; &#125;</code>) directly from any JSON sample. Ideal for ASP.NET Core Web APIs, Blazor clients, and Azure Functions.
+          </p>
+          <div class="bg-[#1a1a24] rounded-lg p-3 font-mono text-xs text-zinc-300 space-y-1">
+            <div class="text-zinc-500">// Generated C# class</div>
+            <div class="text-emerald-400">public class Account &#123;</div>
+            <div class="text-emerald-400">&nbsp;&nbsp;public int Id &#123; get; set; &#125;</div>
+            <div class="text-emerald-400">&nbsp;&nbsp;public string Email &#123; get; set; &#125;</div>
+            <div class="text-emerald-400">&#125;</div>
+          </div>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">.NET Deserialization Tips</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Case sensitivity:</strong> <code class="text-[#2dd4bf] font-mono">System.Text.Json</code> is case-sensitive by default—enable <code class="text-[#2dd4bf] font-mono">PropertyNameCaseInsensitive = true</code> or add <code class="text-[#2dd4bf] font-mono">[JsonPropertyName]</code> attributes.</li>
+            <li><strong class="text-zinc-200">Nullable reference types:</strong> In .NET 8+, mark optional string or object properties as <code class="text-[#2dd4bf] font-mono">string?</code> to avoid compiler warnings.</li>
+            <li><strong class="text-zinc-200">Collections:</strong> JSON arrays map cleanly to <code class="text-[#2dd4bf] font-mono">List&lt;T&gt;</code> for mutable collections.</li>
+          </ul>
+        </div>
+      </div>
+
       <!-- FAQ Section -->
       <ToolFAQ faqs={[
         {

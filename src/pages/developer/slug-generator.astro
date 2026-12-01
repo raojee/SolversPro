@@ -136,6 +136,30 @@ const schema = {
         </div>
       </div>
 
+      <!-- Practical Guide & Examples -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">SEO-Friendly URL Slug Examples</h2>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+            Good URL slugs are lowercase, hyphen-separated, free of punctuation, and stripped of accents. They improve search snippet readability and prevent broken links caused by percent-encoded spaces (<code class="text-rose-400 font-mono">%20</code>).
+          </p>
+          <div class="bg-[#1a1a24] rounded-lg p-3 font-mono text-xs text-zinc-300 space-y-1">
+            <div class="text-zinc-500">// Article title</div>
+            <div>Café &amp; Crème: Top 10 Tips!</div>
+            <div class="text-zinc-500 pt-1">// Clean URL slug</div>
+            <div class="text-emerald-400">cafe-creme-top-10-tips</div>
+          </div>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">Slug Best Practices for CMS &amp; Docs</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Hyphens over underscores:</strong> Search engines treat hyphens (<code class="text-[#2dd4bf] font-mono">-</code>) as word separators, whereas underscores (<code class="text-[#2dd4bf] font-mono">_</code>) join words together.</li>
+            <li><strong class="text-zinc-200">Keep slugs concise:</strong> Aim for 3–6 descriptive keywords and omit filler dates unless news-archiving requires them.</li>
+            <li><strong class="text-zinc-200">Never change live slugs lightly:</strong> If you update a published slug, always add a <code class="text-[#2dd4bf] font-mono">301</code> redirect from the old path.</li>
+          </ul>
+        </div>
+      </div>
+
       <!-- FAQ Section with Schema.org JSON-LD -->
       <ToolFAQ faqs={[
         { question: "Why are clean URL slugs important for search engine optimization (SEO)?", answer: "Clean URL slugs make links human-readable, improve click-through rates in search engine results pages, and provide crawlers with instant contextual relevance for the page topic." },

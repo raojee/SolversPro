@@ -130,11 +130,36 @@ const faqs = [
         </div>
       </div>
 
+      <!-- Practical Guide & Examples -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">Unminifying &amp; Debugging Production Stylesheets</h2>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+            Production CSS bundles are stripped to a single line, making specificity conflicts and <code class="text-[#2dd4bf] font-mono">@media</code> breakpoints hard to inspect. Formatting restores one declaration per line and nested indentation for media queries and keyframes.
+          </p>
+          <div class="bg-[#1a1a24] rounded-lg p-3 font-mono text-xs text-zinc-300 space-y-1">
+            <div class="text-zinc-500">/* Minified → Beautified */</div>
+            <div class="text-emerald-400">.card &#123;</div>
+            <div class="text-emerald-400">&nbsp;&nbsp;display: flex;</div>
+            <div class="text-emerald-400">&nbsp;&nbsp;gap: 1rem;</div>
+            <div class="text-emerald-400">&#125;</div>
+          </div>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">CSS Formatting Best Practices</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Consistent indentation:</strong> 2 spaces keeps deeply nested <code class="text-[#2dd4bf] font-mono">@media</code> and <code class="text-[#2dd4bf] font-mono">@supports</code> rules compact in split-screen editors.</li>
+            <li><strong class="text-zinc-200">Brace &amp; colon spacing:</strong> Standardizing spaces after colons (<code class="text-[#2dd4bf] font-mono">color: #fff;</code>) prevents noisy Git diffs across teams.</li>
+            <li><strong class="text-zinc-200">Custom properties:</strong> CSS variables (<code class="text-[#2dd4bf] font-mono">--accent-color</code>) are preserved intact without altering values.</li>
+          </ul>
+        </div>
+      </div>
+
       <!-- FAQ Section -->
       <ToolFAQ faqs={faqs} />
 
-      <ToolShare title="CSS Beautifier" url="https://solverspro.com/developer/css-beautifier" />
-      <SimilarTools category="developer" currentPath="/developer/css-beautifier" />
+      <ToolShare title="CSS Beautifier" url="https://solverspro.com/developer/css-beautifier/" />
+      <SimilarTools category="developer" currentPath="/developer/css-beautifier/" />
     </div>
   </main>
   <Footer />

@@ -125,6 +125,31 @@ const schema = {
         </div>
       </div>
 
+      <!-- Practical Guide & Examples -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">Instant Java POJOs for Jackson &amp; Gson</h2>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+            Hand-writing Java DTO classes with getters, setters, and nested static classes for large API responses is error-prone. Paste a sample JSON response to scaffold strongly typed Java POJOs ready for Spring Boot, Jackson <code class="text-[#2dd4bf] font-mono">ObjectMapper</code>, or Gson.
+          </p>
+          <div class="bg-[#1a1a24] rounded-lg p-3 font-mono text-xs text-zinc-300 space-y-1">
+            <div class="text-zinc-500">// Generated Java POJO</div>
+            <div class="text-emerald-400">public class Order &#123;</div>
+            <div class="text-emerald-400">&nbsp;&nbsp;private int id;</div>
+            <div class="text-emerald-400">&nbsp;&nbsp;private List&lt;String&gt; items;</div>
+            <div class="text-emerald-400">&#125;</div>
+          </div>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">Java Type &amp; Naming Considerations</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Snake_case JSON keys:</strong> Add <code class="text-[#2dd4bf] font-mono">@JsonProperty("snake_key")</code> or <code class="text-[#2dd4bf] font-mono">@SerializedName</code> if your Java fields use camelCase.</li>
+            <li><strong class="text-zinc-200">Integer vs. Long / BigDecimal:</strong> Large 64-bit IDs or financial amounts should be widened from <code class="text-[#2dd4bf] font-mono">int</code>/<code class="text-[#2dd4bf] font-mono">double</code> to <code class="text-[#2dd4bf] font-mono">long</code> or <code class="text-[#2dd4bf] font-mono">BigDecimal</code>.</li>
+            <li><strong class="text-zinc-200">Java 16+ Records:</strong> You can easily convert immutable generated POJOs into concise Java <code class="text-[#2dd4bf] font-mono">record</code> types.</li>
+          </ul>
+        </div>
+      </div>
+
       <!-- FAQ Section -->
       <ToolFAQ faqs={[
         {

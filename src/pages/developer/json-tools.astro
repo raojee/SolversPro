@@ -116,11 +116,37 @@ const schema = {
       </div>
     </div>
 
+    <!-- Technical Guide & Common Fixes -->
+    <div class="mt-12 w-full max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-[#0d0d14] border border-white/[0.08] rounded-xl p-6">
+        <h2 class="text-lg font-bold text-white mb-3">Why Format &amp; Validate JSON Client-Side?</h2>
+        <ul class="space-y-2.5 text-sm text-zinc-400">
+          <li><strong class="text-zinc-200">Zero payload leakage:</strong> API responses, JWT claims, and config files stay inside your browser's memory and are never uploaded to third-party servers.</li>
+          <li><strong class="text-zinc-200">Pretty-print vs. Minify:</strong> Expand compressed single-line logs into readable 2-space indented blocks, or strip whitespace before embedding JSON in environment variables.</li>
+          <li><strong class="text-zinc-200">Exact error pinpointing:</strong> Catch trailing commas, unquoted keys, and stray control characters before deploying to production.</li>
+        </ul>
+      </div>
+      <div class="bg-[#0d0d14] border border-white/[0.08] rounded-xl p-6">
+        <h2 class="text-lg font-bold text-white mb-3">Most Common JSON Syntax Errors</h2>
+        <ul class="space-y-2.5 text-sm text-zinc-400">
+          <li><strong class="text-zinc-200">Trailing commas:</strong> JavaScript allows <code class="text-rose-400 font-mono">[1, 2,]</code>, but strict RFC 8259 JSON rejects any comma before <code class="text-emerald-400 font-mono">&#125;</code> or <code class="text-emerald-400 font-mono">]</code>.</li>
+          <li><strong class="text-zinc-200">Single-quoted keys/strings:</strong> Always use double quotes (<code class="text-emerald-400 font-mono">"key": "value"</code>); Python dicts and JS object literals must be converted first.</li>
+          <li><strong class="text-zinc-200">Comments in config files:</strong> Standard JSON does not support <code class="text-rose-400 font-mono">//</code> or <code class="text-rose-400 font-mono">/* */</code> comments (those belong to JSONC/JSON5).</li>
+        </ul>
+      </div>
+    </div>
+
     <ToolFAQ faqs={[
       { question: "Is this JSON formatter safe to use?", answer: "Yes. All formatting and validation happens locally in your browser via JavaScript. Your data is never sent to our servers." },
       { question: "How does the JSON validator work?", answer: "It attempts to parse the JSON string. If there is a syntax error, it will immediately highlight the exact line and character where the parsing failed." },
-      { question: "Can I format very large JSON files?", answer: "Yes, our tool is optimized for performance, but extremely massive files (e.g., hundreds of megabytes) might cause browser lag." }
+      { question: "Can I format very large JSON files?", answer: "Yes, our tool is optimized for performance, but extremely massive files (e.g., hundreds of megabytes) might cause browser lag." },
+      { question: "Why does my JavaScript object fail JSON validation?", answer: "JavaScript objects allow unquoted keys, single quotes, trailing commas, and undefined values, none of which are valid under RFC 8259 JSON." }
     ]} />
+
+    <div class="w-full max-w-4xl mx-auto">
+      <ToolShare title="JSON Formatter & Validator" url="https://solverspro.com/developer/json-tools/" />
+      <SimilarTools category="developer" currentPath="/developer/json-tools/" />
+    </div>
   </div>
   <Footer />
 </BaseLayout>

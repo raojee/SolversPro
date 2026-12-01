@@ -116,12 +116,38 @@ const schema = {
       </div>
     </div>
 
+    <!-- Technical Guide & Common Fixes -->
+    <div class="mt-12 w-full max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-[#0d0d14] border border-white/[0.08] rounded-xl p-6">
+        <h2 class="text-lg font-bold text-white mb-3">When to Beautify vs. Minify XML</h2>
+        <ul class="space-y-2.5 text-sm text-zinc-400">
+          <li><strong class="text-zinc-200">Beautify (Pretty-Print):</strong> Adds consistent 2-space or 4-space indentation for debugging SOAP payloads, Maven <code class="text-[#2dd4bf] font-mono">pom.xml</code> files, Android manifests, or SVG markup.</li>
+          <li><strong class="text-zinc-200">Minify (Compact):</strong> Strips redundant whitespace and newlines between tags to shrink payload size for API transport, RSS feeds, or sitemap generation.</li>
+          <li><strong class="text-zinc-200">Tree Inspector:</strong> Collapses deeply nested elements so you can verify parent-child hierarchy, attributes, and namespaces at a glance.</li>
+        </ul>
+      </div>
+      <div class="bg-[#0d0d14] border border-white/[0.08] rounded-xl p-6">
+        <h2 class="text-lg font-bold text-white mb-3">Quick Fixes for Common XML Errors</h2>
+        <ul class="space-y-2.5 text-sm text-zinc-400">
+          <li><strong class="text-zinc-200">Unescaped ampersands:</strong> Replace bare <code class="text-rose-400 font-mono">&amp;</code> in URLs or text nodes with <code class="text-emerald-400 font-mono">&amp;amp;</code> (or wrap the block in <code class="text-emerald-400 font-mono">&lt;![CDATA[...]]&gt;</code>).</li>
+          <li><strong class="text-zinc-200">HTML-style void tags:</strong> Tags like <code class="text-rose-400 font-mono">&lt;br&gt;</code> or <code class="text-rose-400 font-mono">&lt;img&gt;</code> must be self-closed (<code class="text-emerald-400 font-mono">&lt;br /&gt;</code>) in strict XML.</li>
+          <li><strong class="text-zinc-200">Multiple root nodes:</strong> Wrap sibling elements inside a single parent container such as <code class="text-emerald-400 font-mono">&lt;root&gt;...&lt;/root&gt;</code>.</li>
+        </ul>
+      </div>
+    </div>
+
     <!-- FAQ Section with Schema.org JSON-LD -->
     <ToolFAQ faqs={[
       { question: "What constitutes a 'well-formed' XML document?", answer: "A well-formed XML document strictly adheres to W3C XML syntax rules: exactly one root element, matching opening and closing tags, correctly nested elements, quoted attribute values, and properly escaped entity references." },
       { question: "Is my XML markup sent to an external server for processing?", answer: "No. All XML parsing, DOM validation, formatting, and tree generation execute entirely inside your local browser via the native DOMParser API. No data is sent across the network." },
-      { question: "Can this tool handle XML with CDATA sections and namespaces?", answer: "Yes. The parser recognizes XML namespaces (xmlns), CDATA unparsed character blocks, processing instructions, and standard XML declaration prologues." }
+      { question: "Can this tool handle XML with CDATA sections and namespaces?", answer: "Yes. The parser recognizes XML namespaces (xmlns), CDATA unparsed character blocks, processing instructions, and standard XML declaration prologues." },
+      { question: "What is the difference between well-formed XML and valid XML?", answer: "Well-formed XML follows basic W3C syntax rules (matching tags, single root, escaped entities), whereas valid XML also conforms to a specific schema such as an XSD (XML Schema Definition) or DTD." }
     ]} />
+
+    <div class="w-full max-w-4xl mx-auto">
+      <ToolShare title="XML Formatter & Validator" url="https://solverspro.com/developer/xml-tools/" />
+      <SimilarTools category="developer" currentPath="/developer/xml-tools/" />
+    </div>
   </div>
   <Footer />
 </BaseLayout>

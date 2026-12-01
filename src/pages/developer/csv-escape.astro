@@ -111,6 +111,30 @@ const schema = {
         </div>
       </div>
 
+      <!-- Practical Guide & Examples -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">RFC 4180 CSV Escaping Example</h2>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+            Unescaped commas, embedded line breaks, or quotation marks will shift columns in Excel, Google Sheets, and Python's <code class="text-[#2dd4bf] font-mono">csv</code> module. Wrapping the field in double quotes and doubling internal quotes keeps every cell intact.
+          </p>
+          <div class="bg-[#1a1a24] rounded-lg p-3 font-mono text-xs text-zinc-300 space-y-1">
+            <div class="text-zinc-500">// Raw cell value</div>
+            <div>ACME "Pro" Plan, 12" Widget</div>
+            <div class="text-zinc-500 pt-1">// RFC 4180 escaped cell</div>
+            <div class="text-emerald-400">"ACME ""Pro"" Plan, 12"" Widget"</div>
+          </div>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">CSV Pitfalls in Excel &amp; Data Pipelines</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Backslash vs. doubled quote:</strong> Unlike JSON or C strings, standard CSV does <em>not</em> escape quotes with <code class="text-rose-400 font-mono">\"</code>; it always uses <code class="text-emerald-400 font-mono">""</code>.</li>
+            <li><strong class="text-zinc-200">Multiline addresses &amp; notes:</strong> Line breaks inside a quoted cell are preserved as a single row by compliant parsers.</li>
+            <li><strong class="text-zinc-200">Formula injection note:</strong> If exporting user-supplied text to Excel, watch for leading <code class="text-[#2dd4bf] font-mono">=</code>, <code class="text-[#2dd4bf] font-mono">+</code>, <code class="text-[#2dd4bf] font-mono">-</code>, or <code class="text-[#2dd4bf] font-mono">@</code> characters.</li>
+          </ul>
+        </div>
+      </div>
+
       <!-- FAQ Section -->
       <ToolFAQ faqs={[
         {
@@ -131,8 +155,8 @@ const schema = {
         }
       ]} />
 
-      <ToolShare title="CSV Escape" url="https://solverspro.com/developer/csv-escape" />
-      <SimilarTools category="developer" currentPath="/developer/csv-escape" />
+      <ToolShare title="CSV Escape" url="https://solverspro.com/developer/csv-escape/" />
+      <SimilarTools category="developer" currentPath="/developer/csv-escape/" />
     </div>
   </main>
   <Footer />

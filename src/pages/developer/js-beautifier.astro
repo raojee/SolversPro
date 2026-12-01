@@ -130,11 +130,29 @@ const faqs = [
         </div>
       </div>
 
+      <!-- Practical Guide & Examples -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">Readable Formatting for Minified JS Snippets</h2>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+            When inspecting third-party embed scripts, bookmarklets, or minified callback functions, restoring line breaks and block indentation makes control flow, conditionals, and object literals immediately readable.
+          </p>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">JavaScript Formatting Tips</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Preserve strings &amp; regexes:</strong> Formatting respects string literals and regular expressions so <code class="text-[#2dd4bf] font-mono">;</code> or <code class="text-[#2dd4bf] font-mono">&#123;&#125;</code> inside quotes aren't split across lines.</li>
+            <li><strong class="text-zinc-200">ES6+ syntax:</strong> Cleanly formats arrow functions, <code class="text-[#2dd4bf] font-mono">async/await</code> blocks, destructuring, and template literals.</li>
+            <li><strong class="text-zinc-200">Zero server upload:</strong> Safe for proprietary business logic and API client code.</li>
+          </ul>
+        </div>
+      </div>
+
       <!-- FAQ Section -->
       <ToolFAQ faqs={faqs} />
 
-      <ToolShare title="JavaScript Beautifier" url="https://solverspro.com/developer/js-beautifier" />
-      <SimilarTools category="developer" currentPath="/developer/js-beautifier" />
+      <ToolShare title="JavaScript Beautifier" url="https://solverspro.com/developer/js-beautifier/" />
+      <SimilarTools category="developer" currentPath="/developer/js-beautifier/" />
     </div>
   </main>
   <Footer />

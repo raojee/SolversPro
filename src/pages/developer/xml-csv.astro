@@ -130,6 +130,31 @@ const schema = {
         </div>
       </div>
 
+      <!-- Practical Guide & Examples -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">Extracting Tabular Data from XML Feeds</h2>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+            Legacy ERP exports, product catalogs, and RSS/Atom feeds frequently distribute tabular records as repeated XML elements. Converting XML to CSV maps each repeated child node to a spreadsheet row and its sub-tags to column headers.
+          </p>
+          <div class="bg-[#1a1a24] rounded-lg p-3 font-mono text-xs text-zinc-300 space-y-1">
+            <div class="text-zinc-500">// XML records</div>
+            <div>&lt;users&gt;&lt;user&gt;&lt;name&gt;Ada&lt;/name&gt;&lt;role&gt;Admin&lt;/role&gt;&lt;/user&gt;&lt;/users&gt;</div>
+            <div class="text-zinc-500 pt-1">// CSV output</div>
+            <div class="text-emerald-400">name,role</div>
+            <div class="text-emerald-400">Ada,Admin</div>
+          </div>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">XML-to-CSV Conversion Tips</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Consistent record tags:</strong> Ensure every row element shares the same tag name (e.g. <code class="text-[#2dd4bf] font-mono">&lt;item&gt;</code>) under a single root container.</li>
+            <li><strong class="text-zinc-200">Special characters:</strong> XML entities like <code class="text-[#2dd4bf] font-mono">&amp;amp;</code> are decoded into plain text and automatically quoted if they contain commas.</li>
+            <li><strong class="text-zinc-200">CSV → XML round-trip:</strong> Convert CSV headers into clean XML element names by avoiding spaces in your header row.</li>
+          </ul>
+        </div>
+      </div>
+
       <!-- FAQ Section -->
       <ToolFAQ faqs={[
         {

@@ -125,6 +125,31 @@ const schema = {
         </div>
       </div>
 
+      <!-- Practical Guide & Examples -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">Generating Type-Safe API Models in Seconds</h2>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+            Paste any REST or GraphQL JSON payload to generate clean TypeScript <code class="text-[#2dd4bf] font-mono">interface</code> definitions automatically. Nested objects are extracted into named sub-interfaces, and arrays are typed by inspecting their elements.
+          </p>
+          <div class="bg-[#1a1a24] rounded-lg p-3 font-mono text-xs text-zinc-300 space-y-1">
+            <div class="text-zinc-500">// Generated TypeScript</div>
+            <div class="text-emerald-400">export interface User &#123;</div>
+            <div class="text-emerald-400">&nbsp;&nbsp;id: number;</div>
+            <div class="text-emerald-400">&nbsp;&nbsp;roles: string[];</div>
+            <div class="text-emerald-400">&#125;</div>
+          </div>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">TypeScript Mapping Best Practices</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Nullable fields:</strong> If an example payload contains <code class="text-[#2dd4bf] font-mono">null</code>, consider widening the generated property to <code class="text-[#2dd4bf] font-mono">string | null</code> or optional <code class="text-[#2dd4bf] font-mono">?:</code>.</li>
+            <li><strong class="text-zinc-200">Mixed arrays:</strong> Homogeneous arrays map to <code class="text-[#2dd4bf] font-mono">T[]</code>, while mixed arrays produce union types like <code class="text-[#2dd4bf] font-mono">(string | number)[]</code>.</li>
+            <li><strong class="text-zinc-200">Runtime validation:</strong> Pair generated interfaces with Zod or Valibot if you need runtime schema checks on untrusted API data.</li>
+          </ul>
+        </div>
+      </div>
+
       <!-- FAQ Section -->
       <ToolFAQ faqs={[
         {

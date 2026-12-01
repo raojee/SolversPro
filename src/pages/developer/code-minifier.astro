@@ -140,6 +140,24 @@ const schema = {
         </div>
       </div>
 
+      <!-- Practical Guide & Examples -->
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">When to Use Quick Browser Minification</h2>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+            While production bundlers (Vite, esbuild, Webpack) minify assets during CI builds, an instant browser minifier is ideal for shrinking inline <code class="text-[#2dd4bf] font-mono">&lt;script&gt;</code> or <code class="text-[#2dd4bf] font-mono">&lt;style&gt;</code> snippets, email HTML templates, bookmarklets, and CMS custom code blocks.
+          </p>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">Minification Safety Checklist</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Keep an unminified source:</strong> Always save your formatted source before minifying so future edits remain readable.</li>
+            <li><strong class="text-zinc-200">Semicolons in JS:</strong> Ensure statements end with semicolons before stripping newlines to avoid Automatic Semicolon Insertion (ASI) edge cases.</li>
+            <li><strong class="text-zinc-200">Combine with Brotli/Gzip:</strong> Minification removes whitespace and comments; server compression then shrinks repeated tokens even further.</li>
+          </ul>
+        </div>
+      </div>
+
       <!-- FAQ Section with Schema.org JSON-LD -->
       <ToolFAQ faqs={[
         { question: "Does minifying code change how it behaves in the browser?", answer: "No. Minification only strips non-functional characters such as formatting whitespace, line returns, and developer comments. The parsed AST and execution logic remain 100% identical." },

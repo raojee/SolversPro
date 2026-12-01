@@ -111,6 +111,30 @@ const schema = {
         </div>
       </div>
 
+      <!-- Practical Guide & Examples -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">When to Use SQL String Escaping</h2>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+            While application code should always use parameterized queries (prepared statements), SQL escaping is essential when building static <code class="text-[#2dd4bf] font-mono">INSERT</code> seed scripts, ad-hoc DBA migrations, or copy-pasting text containing apostrophes into <code class="text-[#2dd4bf] font-mono">psql</code>, MySQL Workbench, or SQLite CLI.
+          </p>
+          <div class="bg-[#1a1a24] rounded-lg p-3 font-mono text-xs text-zinc-300 space-y-1">
+            <div class="text-zinc-500">// Raw text</div>
+            <div>O'Reilly's C:\data\notes</div>
+            <div class="text-zinc-500 pt-1">// Escaped SQL literal</div>
+            <div class="text-emerald-400">O''Reilly''s C:\\data\\notes</div>
+          </div>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">ANSI SQL vs. MySQL Dialect Rules</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">PostgreSQL &amp; SQLite:</strong> Follow ANSI SQL by default—double single quotes (<code class="text-[#2dd4bf] font-mono">''</code>) and treat backslashes literally unless <code class="text-[#2dd4bf] font-mono">E'...'</code> escape syntax is used.</li>
+            <li><strong class="text-zinc-200">MySQL / MariaDB:</strong> Treat <code class="text-[#2dd4bf] font-mono">\</code> as an escape prefix unless <code class="text-[#2dd4bf] font-mono">NO_BACKSLASH_ESCAPES</code> mode is enabled, so both <code class="text-[#2dd4bf] font-mono">''</code> and <code class="text-[#2dd4bf] font-mono">\\</code> are needed.</li>
+            <li><strong class="text-zinc-200">SQL Server (T-SQL):</strong> Uses doubled single quotes (<code class="text-[#2dd4bf] font-mono">''</code>) and <code class="text-[#2dd4bf] font-mono">N'...'</code> for Unicode literals.</li>
+          </ul>
+        </div>
+      </div>
+
       <!-- FAQ Section -->
       <ToolFAQ faqs={[
         {
@@ -131,8 +155,8 @@ const schema = {
         }
       ]} />
 
-      <ToolShare title="SQL Escape" url="https://solverspro.com/developer/sql-escape" />
-      <SimilarTools category="developer" currentPath="/developer/sql-escape" />
+      <ToolShare title="SQL Escape" url="https://solverspro.com/developer/sql-escape/" />
+      <SimilarTools category="developer" currentPath="/developer/sql-escape/" />
     </div>
   </main>
   <Footer />

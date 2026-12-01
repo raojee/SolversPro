@@ -115,6 +115,24 @@ const schema = {
         </div>
       </div>
 
+      <!-- Practical Guide & Examples -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">Whitespace-Normalized XML Comparison</h2>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+            Comparing minified SOAP responses or auto-generated <code class="text-[#2dd4bf] font-mono">sitemap.xml</code> files with a plain text diff produces noisy single-line diffs. This tool pretty-prints both XML trees first so you can immediately see added nodes, removed tags, and changed attribute values.
+          </p>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">Best Uses for XML Diff</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Build &amp; dependency files:</strong> Spot version bumps or plugin changes in Maven <code class="text-[#2dd4bf] font-mono">pom.xml</code> and .NET <code class="text-[#2dd4bf] font-mono">.csproj</code> files.</li>
+            <li><strong class="text-zinc-200">SOAP &amp; SAML assertions:</strong> Compare staging vs. production XML payloads without exposing credentials to external diff services.</li>
+            <li><strong class="text-zinc-200">SVG &amp; Android layouts:</strong> Inspect exact path or attribute edits between exported UI assets.</li>
+          </ul>
+        </div>
+      </div>
+
       <!-- FAQ Section -->
       <ToolFAQ faqs={[
         {

@@ -108,6 +108,24 @@ const schema = {
         </div>
       </div>
 
+      <!-- Practical Guide & Examples -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">How Unified Text Diff Works</h2>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+            Using a line-based Longest Common Subsequence (LCS) algorithm, the Text Diff Checker aligns matching lines between your original and modified drafts and highlights only the inserted (<code class="text-emerald-400 font-mono">+</code>) and deleted (<code class="text-rose-400 font-mono">-</code>) lines.
+          </p>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">When to Use Plain Text Diff</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Environment &amp; config files:</strong> Compare <code class="text-[#2dd4bf] font-mono">.env</code>, Nginx, or <code class="text-[#2dd4bf] font-mono">robots.txt</code> files across servers without touching Git.</li>
+            <li><strong class="text-zinc-200">SQL &amp; log files:</strong> Spot subtle changes between two database migration scripts or stack traces.</li>
+            <li><strong class="text-zinc-200">Prose &amp; legal drafts:</strong> Quickly audit edits between two versions of terms, contracts, or documentation.</li>
+          </ul>
+        </div>
+      </div>
+
       <!-- FAQ Section -->
       <ToolFAQ faqs={[
         {

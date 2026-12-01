@@ -122,6 +122,30 @@ const schema = {
         </div>
       </div>
 
+      <!-- Practical Guide & Examples -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">Why Unescaped Characters Break XML Parsers</h2>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+            Unlike HTML5 browsers that silently recover from syntax quirks, XML parsers (SOAP, RSS, SVG, Android <code class="text-[#2dd4bf] font-mono">strings.xml</code>) abort immediately on a bare <code class="text-rose-400 font-mono">&amp;</code> or <code class="text-rose-400 font-mono">&lt;</code>. Escaping converts reserved markup symbols into W3C-compliant entities.
+          </p>
+          <div class="bg-[#1a1a24] rounded-lg p-3 font-mono text-xs text-zinc-300 space-y-1">
+            <div class="text-zinc-500">// Raw text</div>
+            <div>Price &lt; $50 &amp; "Free" Shipping</div>
+            <div class="text-zinc-500 pt-1">// XML-safe entity text</div>
+            <div class="text-emerald-400">Price &amp;lt; $50 &amp;amp; &amp;quot;Free&amp;quot; Shipping</div>
+          </div>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">XML Escaping vs. CDATA Sections</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Entity Escaping:</strong> Best for short text nodes, URLs with query strings (<code class="text-[#2dd4bf] font-mono">?a=1&amp;amp;b=2</code>), and attribute values.</li>
+            <li><strong class="text-zinc-200">CDATA Blocks:</strong> Ideal for embedding large HTML or script snippets inside an element (<code class="text-[#2dd4bf] font-mono">&lt;![CDATA[ ... ]]&gt;</code>), though CDATA cannot be used inside attributes.</li>
+            <li><strong class="text-zinc-200">XML vs. HTML entities:</strong> XML only predefines 5 named entities; HTML-only entities like <code class="text-rose-400 font-mono">&amp;nbsp;</code> or <code class="text-rose-400 font-mono">&amp;copy;</code> will fail in strict XML unless declared in a DTD.</li>
+          </ul>
+        </div>
+      </div>
+
       <!-- FAQ Section -->
       <ToolFAQ faqs={[
         {
@@ -142,8 +166,8 @@ const schema = {
         }
       ]} />
 
-      <ToolShare title="XML Escape & Unescape" url="https://solverspro.com/developer/xml-escape" />
-      <SimilarTools category="developer" currentPath="/developer/xml-escape" />
+      <ToolShare title="XML Escape & Unescape" url="https://solverspro.com/developer/xml-escape/" />
+      <SimilarTools category="developer" currentPath="/developer/xml-escape/" />
     </div>
   </main>
   <Footer />

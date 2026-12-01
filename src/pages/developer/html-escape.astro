@@ -128,6 +128,30 @@ const schema = {
         </div>
       </div>
 
+      <!-- Practical Guide & Examples -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">Displaying Code Snippets &amp; Preventing XSS</h2>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+            When rendering raw HTML tags inside a <code class="text-[#2dd4bf] font-mono">&lt;code&gt;</code> block or sanitizing untrusted user input, angle brackets and quotes must be converted to HTML character entities so the browser prints them as text instead of executing markup.
+          </p>
+          <div class="bg-[#1a1a24] rounded-lg p-3 font-mono text-xs text-zinc-300 space-y-1">
+            <div class="text-zinc-500">// Raw HTML</div>
+            <div>&lt;script&gt;alert("XSS")&lt;/script&gt;</div>
+            <div class="text-zinc-500 pt-1">// Escaped HTML entities</div>
+            <div class="text-emerald-400">&amp;lt;script&amp;gt;alert(&amp;quot;XSS&amp;quot;)&amp;lt;/script&amp;gt;</div>
+          </div>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">Named vs. Numeric HTML Entities</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Named entities (<code class="text-[#2dd4bf] font-mono">&amp;lt;</code>, <code class="text-[#2dd4bf] font-mono">&amp;amp;</code>):</strong> Human-readable and supported across all modern HTML5 parsers.</li>
+            <li><strong class="text-zinc-200">Numeric / Hex (<code class="text-[#2dd4bf] font-mono">&amp;#39;</code>, <code class="text-[#2dd4bf] font-mono">&amp;#x27;</code>):</strong> Preferred for apostrophes because older HTML4/IE parsers did not recognize <code class="text-rose-400 font-mono">&amp;apos;</code>.</li>
+            <li><strong class="text-zinc-200">Attribute context:</strong> Always escape both <code class="text-[#2dd4bf] font-mono">"</code> and <code class="text-[#2dd4bf] font-mono">'</code> when injecting text into HTML attributes like <code class="text-[#2dd4bf] font-mono">title="..."</code>.</li>
+          </ul>
+        </div>
+      </div>
+
       <!-- FAQ Section -->
       <ToolFAQ faqs={[
         {

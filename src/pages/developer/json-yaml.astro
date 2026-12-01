@@ -130,14 +130,41 @@ const schema = {
         </div>
       </div>
 
+      <!-- Practical Guide & Examples -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">Converting Configs: Kubernetes, Docker &amp; CI/CD</h2>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+            API payloads and Terraform/ARM templates often arrive as JSON, while Kubernetes manifests, GitHub Actions workflows, and Docker Compose files expect YAML. Converting between them lets you inspect nested keys without brace clutter or validate YAML indentation by round-tripping to JSON.
+          </p>
+          <div class="bg-[#1a1a24] rounded-lg p-3 font-mono text-xs text-zinc-300 space-y-1">
+            <div class="text-zinc-500">// JSON input</div>
+            <div>&#123;"service": "api", "ports": [80, 443]&#125;</div>
+            <div class="text-zinc-500 pt-1">// YAML output</div>
+            <div class="text-emerald-400">service: api</div>
+            <div class="text-emerald-400">ports:</div>
+            <div class="text-emerald-400">&nbsp;&nbsp;- 80</div>
+            <div class="text-emerald-400">&nbsp;&nbsp;- 443</div>
+          </div>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">YAML Pitfalls to Watch For</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Norway problem &amp; unquoted strings:</strong> Unquoted values like <code class="text-rose-400 font-mono">yes</code>, <code class="text-rose-400 font-mono">no</code>, or <code class="text-rose-400 font-mono">on</code> in YAML 1.1 parse as booleans—quote them when string types are required.</li>
+            <li><strong class="text-zinc-200">Tabs vs. spaces:</strong> YAML strictly forbids tab characters (<code class="text-rose-400 font-mono">\t</code>) for indentation; always use 2 or 4 spaces.</li>
+            <li><strong class="text-zinc-200">Comments are stripped in JSON:</strong> JSON does not support <code class="text-[#2dd4bf] font-mono">#</code> comments, so converting YAML → JSON drops inline comments.</li>
+          </ul>
+        </div>
+      </div>
+
       <ToolFAQ faqs={[
         { question: "How do I convert JSON to YAML?", answer: "Simply paste your valid JSON code into the left editor, and our tool will instantly generate the equivalent YAML representation on the right side." },
         { question: "Is the YAML converter secure?", answer: "Absolutely. The conversion is completely client-side. No data is transmitted to our servers." },
         { question: "Does this tool support YAML anchors?", answer: "Yes, the underlying parser supports standard YAML 1.2 features, including references and anchors." }
       ]} />
 
-      <ToolShare title="JSON ↔ YAML Converter" url="https://solverspro.com/developer/json-yaml" />
-      <SimilarTools category="developer" currentPath="/developer/json-yaml" />
+      <ToolShare title="JSON ↔ YAML Converter" url="https://solverspro.com/developer/json-yaml/" />
+      <SimilarTools category="developer" currentPath="/developer/json-yaml/" />
     </div>
   </main>
   <Footer />
