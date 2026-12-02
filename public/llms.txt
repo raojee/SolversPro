@@ -1,159 +1,161 @@
-# SolversPro
+# SolversPro — Solve Anything. Instantly.
 
-> 100% free, fast, and secure problem-solving utilities and developer calculators running client-side in your web browser.
+> SolversPro (https://solverspro.com) is a privacy-first suite of 90+ free browser-based utilities, calculators, converters, PDF processors, developer tools, live weather/network monitors, and technical guides. Tools run locally in the browser using WebAssembly and JavaScript with zero sign-ups and zero file uploads.
 
-## Key Facts
+## Platform Facts & Agent Discovery
+- **Canonical Root:** https://solverspro.com/
+- **Expanded Reference:** https://solverspro.com/llms-full.txt
+- **XML Sitemap:** https://solverspro.com/sitemap-index.xml
+- **Agent Catalog (ARD):** https://solverspro.com/.well-known/ai-catalog.json
+- **MCP Server Card:** https://solverspro.com/.well-known/mcp/server-card.json
+- **OpenAPI 3.1 Spec:** https://solverspro.com/api/openapi.json
+- **Markdown Negotiation:** All pages support `Accept: text/markdown` for clean LLM token ingestion.
 
-- **Price**: 100% free with no registration, no subscription, and no paywalls.
-- **Privacy & Security**: All data processing and transformations execute 100% client-side in the browser. Zero payload logging or server storage.
-- **Performance**: Instant execution powered by native JavaScript/WebAssembly with offline support and PWA capabilities.
-- **Catalog**: 80+ specialized problem solvers spanning developer tools, math calculators, finance modeling, health metrics, and PDF utilities.
+## Core & Platform
+- [SolversPro | Solve Anything. Instantly.](https://solverspro.com/): Free, lightning-fast, client-side calculation engines for engineering, finance, and health. All running at the speed of light, right in your browser.
+- [About SolversPro — Privacy-First Online Tools](https://solverspro.com/about/): Learn about SolversPro: 90+ free, fast, privacy-first online calculators, PDF tools, network tests, and developer utilities running locally in your browser.
+- [All Free Online Tools & Calculators](https://solverspro.com/all-tools/): Explore our complete collection of 84+ free online calculators, converters, developer utilities, and engineering tools — all running in your browser.
+- [SolversPro Blog — Developer, PDF, Math & Tech Guides](https://solverspro.com/blog/): Read the latest tutorials, product updates, and practical guides from SolversPro on calculators, developer tools, PDFs, weather radar, and network testing.
+- [Contact SolversPro — Support & Tool Requests](https://solverspro.com/contact/): Contact the SolversPro team with bug reports, new calculator suggestions, privacy inquiries, or feedback. We review every message within 24–48 hours.
+- [User Guide & Tool Documentation](https://solverspro.com/docs/): Complete SolversPro user guide with step-by-step instructions, features, and FAQs for 90+ free developer, PDF, finance, math, trades, and network tools.
+- [Frequently Asked Questions](https://solverspro.com/faq/): Get answers to common questions about SolversPro's free online calculators, AI solver, data privacy, browser support, and more.
+- [Free AI Solver — Step-by-Step AI Problem Solver](https://solverspro.com/free-ai-solver/): Type any math, science, or logic problem for an instant, step-by-step solution. Our free AI-powered universal solver breaks down complex problems fast.
+- [Privacy Policy — 100% Client-Side Tools](https://solverspro.com/privacy/): Read the SolversPro Privacy Policy to learn how our 90+ browser-based tools handle local data, third-party APIs, analytics, and zero-storage guarantees.
+- [Terms of Service & Use Disclaimers](https://solverspro.com/terms/): Read the SolversPro Terms of Service covering usage guidelines, client-side tool accuracy, and responsibilities across our 90+ free online utilities.
 
-## Core Hubs & Tool Categories
+## Category Hubs & Live Monitors
+- [Free Developer Tools — JSON, XML & Code](https://solverspro.com/developer/): Free web developer tools: 30+ browser utilities including JSON/XML formatters, code beautifiers, diff checkers, string escapers, Base64, and JWT decoders.
+- [Finance Calculators — Interest & ROI](https://solverspro.com/finance/): Free online personal finance and investment calculators. Easily calculate ROI, compound interest, mortgage payments, and cash-on-cash return in your browser.
+- [Health Calculators — BMI & TDEE Tools](https://solverspro.com/health/): Free online health and fitness calculators. Calculate your TDEE, BMI, daily calories, and track body composition to hit your nutrition goals safely.
+- [Math Calculators — Algebra, Calculus & Stats](https://solverspro.com/math/): Free online math calculators for algebra, calculus, matrices, and geometry. Solve complex math problems step-by-step instantly in your browser.
+- [Network Tools — Speed, Jitter & IP](https://solverspro.com/network/): Free online network tools: run an internet speed test, network jitter test, bufferbloat test, live global internet radar, IP subnet calculator, and IP lookup.
+- [PDF Tools — Free Merge, Split & Convert PDF](https://solverspro.com/pdf/): Free online PDF tools. Merge, split, protect, convert, and compose PDF files entirely in your browser. No uploads — 100% private and secure.
+- [Free QR Code Generator — URLs, WiFi & Text](https://solverspro.com/qr/): Generate custom QR codes instantly for URLs, text, email, phone numbers, and WiFi networks. Customize colors and download PNGs free in your browser.
+- [Internet Radar — Live Traffic & DDoS](https://solverspro.com/radar/): Live internet radar: global traffic trends, HTTP/3 & IPv6 adoption, DDoS attack stats, and connection quality data from Cloudflare's network — free, no signup.
+- [Security Tools — Password Generator & Crypto](https://solverspro.com/security/): Free privacy-first security tools. Generate cryptographically secure random passwords with custom length and character sets locally in your browser.
+- [Text Tools — Word Counter & Case Converter](https://solverspro.com/text/): Free online text tools: Word Counter, Morse Code Translator, URL Encoder/Decoder, Case Converter, and Lorem Ipsum Generator. Runs locally in your browser.
+- [Trades Calculators — Construction & Electrical](https://solverspro.com/trades/): Free online construction and trade calculators. Estimate concrete volume, calculate wire size gauge, measure board feet, and size solar panels instantly.
+- [Live Weather Forecast — Hourly & 7-Day](https://solverspro.com/weather/): Check live local weather, hourly forecasts, 7-day outlooks, precipitation radar, and air quality alerts. Free, fast, with instant °C/°F switching.
 
-- [All Tools Directory](https://solverspro.com/all-tools/): Complete searchable directory of 80+ free calculators and utilities.
-- [Internet Speed Test](https://speed.solverspro.com/): Accurate real-time internet speed test measuring download, upload, ping, jitter, and bufferbloat against Cloudflare edge network.
-- [Network Jitter Test](https://solverspro.com/network/jitter-test/): Dedicated browser-based network jitter and ping stability test measuring RFC 3550 jitter, min/avg/max RTT latency, standard deviation, and packet loss.
-- [Bufferbloat Test](https://solverspro.com/network/bufferbloat-test/): Dedicated browser-based bufferbloat test comparing unloaded idle latency against loaded download and upload ping, assigning an A+ to F grade.
-- [Live Weather Forecast](https://solverspro.com/weather/): Real-time local weather forecast with automatic geolocation, city search, 24-hour and 7-day outlooks, animated precipitation radar, and Air Quality Index (AQI).
-- [Universal AI Solver](https://solverspro.com/free-ai-solver/): Gemini-powered multimodal step-by-step problem solver for math, science, and engineering questions.
+## DEVELOPER Tools
+- [Base64 Encoder & Decoder](https://solverspro.com/developer/base64-converter/): Base64 encoder and decoder to convert ASCII and UTF-8 strings to Base64 format and back. Fast client-side encoding with zero server uploads.
+- [Code Minifier (HTML, CSS, JS)](https://solverspro.com/developer/code-minifier/): Code minifier to compress HTML, CSS, and JavaScript source code instantly. Remove whitespace and comments locally with zero server uploads.
+- [HEX, RGB & HSL Color Converter Online](https://solverspro.com/developer/color-converter/): Convert color codes between HEX, RGB, and HSL formats instantly with live preview. Free, client-side, and interactive color picker for web designers.
+- [CSS Beautifier — Format & Prettify Stylesheets](https://solverspro.com/developer/css-beautifier/): CSS Beautifier formats minified or messy stylesheets into clean, readable CSS with configurable 2-space, 4-space, or tab indentation in your browser.
+- [CSV Field Escaper & Unescaper](https://solverspro.com/developer/csv-escape/): Escape and unescape CSV fields per RFC 4180—properly quote values with commas, quotes, and newlines instantly in your browser. Free and private.
+- [SHA-256, SHA-512 & MD5 Hash Generator](https://solverspro.com/developer/hash-generator/): Free cryptographic hash generator to compute SHA-1, SHA-256, SHA-384, and SHA-512 digests instantly in your browser via Web Crypto API with zero uploads.
+- [HTML Beautifier — Format & Prettify HTML Code](https://solverspro.com/developer/html-beautifier/): HTML Beautifier formats, indents, and prettifies messy or minified HTML markup instantly in your browser with custom tab or space indentation.
+- [HTML Entity Escape & Unescape](https://solverspro.com/developer/html-escape/): Escape HTML special characters to entities or unescape entities back to readable HTML. Prevent XSS vulnerabilities. Free and browser-based.
+- [JavaScript Beautifier — Format JS Code](https://solverspro.com/developer/js-beautifier/): JavaScript Beautifier formats minified or messy JS scripts into readable, properly indented code with customizable space or tab indentation in your browser.
+- [JSON ↔ CSV Converter](https://solverspro.com/developer/json-csv/): Convert JSON arrays to CSV spreadsheets or CSV data back to JSON instantly. Handles nested objects with dot-notation flattening. Free and browser-based.
+- [JSON Diff & Compare Tool Online (Free)](https://solverspro.com/developer/json-diff/): Compare two JSON objects side by side. Highlights added, removed, and changed keys with color-coded output. Free and browser-based.
+- [JSON Escape & Unescape Tool](https://solverspro.com/developer/json-escape/): Escape strings for JSON embedding or unescape JSON-encoded text back to plain readable strings instantly in your browser. Free, fast, and 100% private.
+- [JSON to C# Class Converter](https://solverspro.com/developer/json-to-csharp/): Convert JSON objects into clean C# classes with auto-properties and accurate .NET types instantly in your browser. Free, fast, and zero server uploads.
+- [JSON to Go Struct Converter](https://solverspro.com/developer/json-to-go/): Generate Go structs with json tags from JSON data. Handles nested objects and proper Go naming conventions. Free and browser-based.
+- [JSON to Java POJO Converter](https://solverspro.com/developer/json-to-java/): Generate Java POJO classes with getters, setters, and proper type mapping from any JSON structure. Free and browser-based.
+- [JSON to Python Dataclass Generator](https://solverspro.com/developer/json-to-python/): Convert raw JSON payloads into clean, type-annotated Python dataclasses instantly. Free browser-based developer tool for API models and data pipelines.
+- [JSON to TypeScript Converter](https://solverspro.com/developer/json-to-typescript/): Generate TypeScript interfaces from JSON data instantly. Infers types, handles nested objects, arrays, and optional fields. Free and browser-based.
+- [JSON Formatter & Validator](https://solverspro.com/developer/json-tools/): JSON formatter and validator to beautify, minify, validate syntax, and inspect nested JSON trees locally in your browser with zero server uploads.
+- [JSON ↔ YAML Converter](https://solverspro.com/developer/json-yaml/): Convert between JSON and YAML formats instantly. Perfect for Kubernetes configs, CI/CD pipelines, and API specs. Free and browser-based.
+- [JWT Token Decoder](https://solverspro.com/developer/jwt-decoder/): JWT token decoder to parse, inspect, and verify JSON Web Token headers, payload claims, and signatures locally with zero server uploads.
+- [Markdown to HTML Converter](https://solverspro.com/developer/markdown-to-html/): Markdown to HTML converter with live visual preview. Instantly convert CommonMark and GitHub Flavored Markdown into clean HTML with zero server uploads.
+- [Number Base Converter](https://solverspro.com/developer/number-base/): Convert numbers between binary, octal, decimal, and hexadecimal instantly. Free developer tool — 100% client-side, no data sent to any server.
+- [Regex Tester & Debugger](https://solverspro.com/developer/regex-tester/): Free regex tester and debugger with real-time match highlighting, capture group extraction, flags, and syntax validation running locally in your browser.
+- [URL Slug Generator](https://solverspro.com/developer/slug-generator/): URL slug generator to convert titles and phrases into clean, SEO-friendly URL slugs. Strips special characters, accents, and punctuation in your browser.
+- [SQL Query String Escaper & Unescaper](https://solverspro.com/developer/sql-escape/): Escape single quotes, backslashes, and special characters for safe SQL string literals or unescape SQL strings instantly in your browser. Free and private.
+- [Text Diff Checker](https://solverspro.com/developer/text-diff/): Compare two blocks of text with a unified diff view. Highlights additions, deletions, and modifications line by line. Free and browser-based.
+- [Unix Timestamp Converter](https://solverspro.com/developer/timestamp-converter/): Convert Unix timestamps to readable dates or dates to Unix timestamps. Supports seconds and milliseconds. Free and private — runs entirely in your browser.
+- [UUID v4 Generator](https://solverspro.com/developer/uuid-generator/): UUID v4 generator to create cryptographically secure, random 128-bit UUID/GUID identifiers. Bulk generate up to 100 UUIDs locally with zero server uploads.
+- [XML ↔ CSV Converter](https://solverspro.com/developer/xml-csv/): Transform XML documents into CSV tables or convert CSV data into structured XML. Great for legacy data migration. Free and browser-based.
+- [XML Diff & Compare Tool Online (Free)](https://solverspro.com/developer/xml-diff/): Compare two XML documents with line-by-line diff highlighting. Find differences in structure and content. Free and browser-based.
+- [XML Entity Escape & Unescape](https://solverspro.com/developer/xml-escape/): Escape XML special characters or unescape XML entities safely for documents, feeds, and SOAP payloads. Free, instant, and 100% browser-based.
+- [XML Formatter & Validator](https://solverspro.com/developer/xml-tools/): XML formatter and validator to beautify, minify, validate syntax, and inspect XML trees. Fast client-side parsing with zero server uploads.
+- [XML ↔ YAML Converter](https://solverspro.com/developer/xml-yaml/): Convert between XML and YAML formats. Useful for config file migration and cross-platform data exchange. Free and browser-based.
 
-## Pages & Tools
+## PDF Tools
+- [Images to PDF Converter — JPG & PNG](https://solverspro.com/pdf/images-to-pdf/): Convert JPG, PNG, and WebP images to PDF in seconds. Set custom page sizes, orientations, and margins with 100% private browser processing. Free online tool.
+- [Compose PDF — Online Document Creator](https://solverspro.com/pdf/pdf-compose/): Compose clean, formatted PDF documents online in your browser. Set headings, font sizes, line spacing, and page numbers. 100% private with instant download.
+- [Flatten PDF — Static Text & Forms](https://solverspro.com/pdf/pdf-flatten/): Flatten PDF form fields, checkboxes, and annotations into permanent static content for universal compatibility. 100% private, free online browser tool.
+- [Merge PDFs Online — Free & Client-Side](https://solverspro.com/pdf/pdf-merger/): Combine multiple PDF files into one document instantly. 100% secure—your files never leave your browser. Fast, free, and no sign-up required.
+- [PDF Preflight Inspector & Metadata Audit](https://solverspro.com/pdf/pdf-preflight/): Inspect PDF metadata, bounding box dimensions, and validation errors online. Free preflight inspection tool running 100% locally in your browser.
+- [Protect PDF With Password — Free Tool](https://solverspro.com/pdf/pdf-protect/): Encrypt PDF documents with passwords and customize printing, copying, and editing permissions. 100% private, client-side encryption. Free online tool.
+- [Remove PDF Password — Free Online PDF Unlocker](https://solverspro.com/pdf/pdf-remove-password/): Unlock password-protected PDF files online and remove security restrictions. 100% private client-side decryption. Free online tool by SolversPro.
+- [Split PDF To Pages — Extract Every Page to ZIP](https://solverspro.com/pdf/pdf-split-pages/): Split multi-page PDF documents into individual single-page files and download as a ZIP. 100% private, client-side processing. Free online tool.
+- [Split PDF By Range — Extract Custom Page Range](https://solverspro.com/pdf/pdf-split-range/): Extract specific page ranges from any PDF file online. 100% private, client-side extraction with instant download. Free online tool by SolversPro.
+- [PDF to HTML Converter — Free Online](https://solverspro.com/pdf/pdf-to-html/): Convert PDF text and structure into clean, semantic HTML code online with live preview. 100% private in-browser conversion. Free tool by SolversPro.
+- [PDF to PNG Images Converter (Free)](https://solverspro.com/pdf/pdf-to-images/): Convert every PDF page into a high-quality PNG image. Preview and download individually or as a ZIP. Free, private, browser-based.
+- [PDF to Text Extractor Online (Free)](https://solverspro.com/pdf/pdf-to-text/): Extract all text from any PDF document in seconds. Copy plain text to your clipboard or download as a .txt file—free, private, and 100% browser-based.
 
-### Developer Tools
+## MATH Tools
+- [Age Calculator — Exact Age & Birthday](https://solverspro.com/math/age-calculator/): Free chronological age calculator to find your exact age in years, months, days, and minutes, plus a live countdown to your next birthday in your browser.
+- [Geometry Calculator — Area & Volume](https://solverspro.com/math/geometry-calculator/): Calculate area, perimeter, circumference, surface area, and volume for 2D and 3D shapes. Free, instant, and browser-based geometry tool.
+- [3x3 Matrix Calculator — Determinant & Inverse](https://solverspro.com/math/matrix-calculator/): Calculate the determinant of a 3x3 matrix, inverse, and transpose instantly online. Free step-by-step 3x3 determinant solver with no signup required.
+- [Percentage Calculator — Instant Results](https://solverspro.com/math/percentage-calculator/): Free percentage calculator with 3 modes: find a percentage of a number, calculate what percent X is of Y, and compute percentage increase or decrease.
+- [Quadratic Equation Solver — Roots & Vertex](https://solverspro.com/math/quadratic-solver/): Free online quadratic equation solver. Instantly find the roots, discriminant, and vertex of any quadratic function with step-by-step arithmetic.
+- [Random Number Generator — Ints & Decimals](https://solverspro.com/math/random-number-generator/): Generate random numbers within a specific range instantly. Support for multiple numbers, decimals, and custom separators. Free and browser-based.
+- [Scientific Calculator — Trig & Logs](https://solverspro.com/math/scientific-calculator/): Free online scientific calculator with trigonometry, logarithms, exponents, and constants. Perfect for STEM students. No signup required.
+- [Statistics Calculator — Mean, Median & Mode](https://solverspro.com/math/statistics-calculator/): Free statistics calculator to compute mean, median, mode, variance, and standard deviation for any dataset. Instant results with clear formula breakdowns.
+- [Unit Converter — Length, Weight & Temp](https://solverspro.com/math/unit-converter/): Instantly convert between metric and imperial units for length, weight, temperature, area, and volume. Fast, free, and 100% client-side in your browser.
 
-- [Code Minifier](https://solverspro.com/developer/code-minifier/): Instantly minify HTML, CSS, and JavaScript. Remove whitespace, comments, and optimize your code for production.
-- [Markdown to HTML Converter](https://solverspro.com/developer/markdown-to-html/): Convert Markdown text into clean HTML code instantly. Supports GitHub Flavored Markdown (GFM).
-- [URL Slug Generator](https://solverspro.com/developer/slug-generator/): Convert any text into a SEO-friendly URL slug. Instantly remove special characters, spaces, and generate clean slugs.
-- [UUID v4 Generator](https://solverspro.com/developer/uuid-generator/): Generate cryptographically secure UUID v4 identifiers instantly. Bulk generate up to 100 UUIDs at once.
-- [JSON Formatter & Validator](https://solverspro.com/developer/json-tools/): Format, validate, and minify JSON data. Convert nested JSON structures into easy-to-read data tables.
-- [XML Formatter & Validator](https://solverspro.com/developer/xml-tools/): Format, validate, and minify XML documents. Parse complex XML into interactive data tables.
-- [Base64 Encoder & Decoder](https://solverspro.com/developer/base64-converter/): Quickly encode text to Base64 or decode Base64 back to text.
-- [JWT Token Decoder](https://solverspro.com/developer/jwt-decoder/): Decode and inspect JSON Web Tokens (JWT) payload and header data securely.
-- [Hash Generator](https://solverspro.com/developer/hash-generator/): Generate cryptographic hashes like SHA-256, SHA-384, and SHA-512 from any text.
-- [Color Converter](https://solverspro.com/developer/color-converter/): Convert color codes between HEX, RGB, and HSL formats instantly.
-- [Number Base Converter](https://solverspro.com/developer/number-base/): Convert numbers between binary (base 2), octal (base 8), decimal (base 10), and hexadecimal (base 16).
-- [Regex Tester & Debugger](https://solverspro.com/developer/regex-tester/): Test regular expressions in real-time with live match highlighting, flags, and capture group inspection.
-- [Unix Timestamp Converter](https://solverspro.com/developer/timestamp-converter/): Convert Unix timestamps to human-readable dates or date strings to Unix timestamps instantly.
-- [JSON ↔ CSV Converter](https://solverspro.com/developer/json-csv/): Convert JSON arrays to CSV spreadsheets or CSV data back to JSON. Handles nested objects with dot-notation flattening.
-- [JSON ↔ YAML Converter](https://solverspro.com/developer/json-yaml/): Convert between JSON and YAML formats instantly. Perfect for Kubernetes configs, CI/CD pipelines, and API specs.
-- [XML ↔ CSV Converter](https://solverspro.com/developer/xml-csv/): Transform XML documents into CSV tables or convert CSV data into structured XML. Great for legacy data migration.
-- [XML ↔ YAML Converter](https://solverspro.com/developer/xml-yaml/): Convert between XML and YAML formats. Useful for config file migration and cross-platform data exchange.
-- [HTML Escape & Unescape](https://solverspro.com/developer/html-escape/): Escape HTML special characters to entities or unescape entities back to readable HTML. Prevent XSS vulnerabilities.
-- [XML Escape & Unescape](https://solverspro.com/developer/xml-escape/): Escape XML special characters or unescape XML entities. Safely embed text in XML documents.
-- [JSON Escape & Unescape](https://solverspro.com/developer/json-escape/): Escape strings for embedding in JSON or unescape JSON-encoded strings back to plain text.
-- [SQL Escape](https://solverspro.com/developer/sql-escape/): Escape single quotes, backslashes, and special characters for safe SQL string literals.
-- [CSV Escape](https://solverspro.com/developer/csv-escape/): Escape CSV fields per RFC 4180 — properly quote fields containing commas, quotes, and newlines.
-- [JSON to TypeScript](https://solverspro.com/developer/json-to-typescript/): Generate TypeScript interfaces from JSON data. Infers types, handles nested objects, arrays, and optional fields.
-- [JSON to Java](https://solverspro.com/developer/json-to-java/): Generate Java POJO classes with getters, setters, and proper type mapping from any JSON structure.
-- [JSON to Python](https://solverspro.com/developer/json-to-python/): Generate Python dataclasses with type annotations from JSON. Supports nested structures and lists.
-- [JSON to C#](https://solverspro.com/developer/json-to-csharp/): Generate C# classes with auto-properties and proper .NET type mapping from JSON objects.
-- [JSON to Go](https://solverspro.com/developer/json-to-go/): Generate Go structs with json tags from JSON data. Handles nested objects and proper Go naming conventions.
-- [JSON Diff](https://solverspro.com/developer/json-diff/): Compare two JSON objects side by side. Highlights added, removed, and changed keys with color-coded output.
-- [XML Diff](https://solverspro.com/developer/xml-diff/): Compare two XML documents with line-by-line diff highlighting. Find differences in structure and content.
-- [Text Diff](https://solverspro.com/developer/text-diff/): Compare two blocks of text with a unified diff view. Highlights additions, deletions, and modifications line by line.
-- [HTML Beautifier](https://solverspro.com/developer/html-beautifier/): Format and indent messy HTML code with configurable indentation. Makes minified HTML readable instantly.
-- [CSS Beautifier](https://solverspro.com/developer/css-beautifier/): Format compressed CSS into clean, readable stylesheets. One property per line with proper brace alignment.
-- [JavaScript Beautifier](https://solverspro.com/developer/js-beautifier/): Format minified JavaScript into readable, properly indented code. Handles braces, semicolons, and nesting.
+## FINANCE Tools
+- [Cash-on-Cash Return & Real Estate ROI](https://solverspro.com/finance/cash-on-cash-return/): Free cash-on-cash return calculator for real estate investors. Instantly determine your investment yield based on cash flow and invested capital.
+- [Compound Interest Calculator — Finance](https://solverspro.com/finance/compound-interest/): Free compound interest calculator with yearly projections and growth charts. See exactly when you'll reach $1M. No signup required. Try SolversPro.
+- [Live Currency Converter — Mid-Market FX](https://solverspro.com/finance/currency-converter/): Convert 160+ currencies at today's live mid-market exchange rate and FX rates from 84 central banks. Free online forex calculator with historical charts.
+- [Mortgage Calculator — Monthly Payments](https://solverspro.com/finance/mortgage-calculator/): Estimate monthly mortgage payments, loan principal, and total interest costs. Free online home loan calculator with interactive payment breakdown charts.
+- [ROI Calculator — Return on Investment](https://solverspro.com/finance/roi-calculator/): Calculate Return on Investment (ROI), rate of return, and annualized percentage gain instantly. Free online ROI calculator with zero signup.
+- [Simple Interest Calculator — Free Finance Tool](https://solverspro.com/finance/simple-interest/): Free simple interest calculator to quickly determine total interest earned or paid on a principal amount. No signup required.
+- [Tip Calculator — Bill Splitter & Gratuity](https://solverspro.com/finance/tip-calculator/): Free tip calculator and bill splitter. Calculate custom tip percentages, split checks evenly across multiple people, and round totals in your browser.
 
-### Finance Calculators
+## NETWORK Tools
+- [Bufferbloat Test — Loaded Latency Check](https://solverspro.com/network/bufferbloat-test/): Free online bufferbloat test to measure unloaded vs. loaded download and upload latency in your browser. Get an A+ to F bufferbloat grade for gaming and VoIP.
+- [IP Address Lookup — Geolocation & ISP](https://solverspro.com/network/ip-lookup/): Look up any IPv4 or IPv6 address to find its geolocation, ISP, ASN, timezone, and more. Free, fast, and accurate IP intelligence tool.
+- [IP Subnet Calculator — CIDR & IPv4 Network Mask](https://solverspro.com/network/ip-subnet-calculator/): Calculate network address, broadcast address, subnet mask, host range, and usable hosts for any IPv4 subnet. Supports CIDR notation. Free & browser-based.
+- [Network Jitter Test — Ping & Stability](https://solverspro.com/network/jitter-test/): Free online network jitter test to measure ping stability, RFC 3550 jitter, min/max latency, and packet loss in your browser for gaming and VoIP calls.
+- [What Is My IP Address? — Public IP](https://solverspro.com/network/my-ip/): Find your public IP address instantly. See your IP location, ISP, country, city, timezone, and more. Free, fast, and secure.
 
-- [Live Currency Converter](https://solverspro.com/finance/currency-converter/): Convert 160+ world currencies instantly with live mid-market central bank reference exchange rates.
-- [Tip Calculator](https://solverspro.com/finance/tip-calculator/): Calculate gratuity, custom tip percentages, and split restaurant or service bills evenly.
-- [Compound Interest Calculator](https://solverspro.com/finance/compound-interest/): See how your money grows over time with the power of compound interest.
-- [Mortgage Calculator](https://solverspro.com/finance/mortgage-calculator/): Calculate monthly mortgage payments, loan amortization schedules, and total interest paid.
-- [ROI Calculator](https://solverspro.com/finance/roi-calculator/): Calculate return on investment (ROI) percentage and annualized returns for any asset or project.
-- [Cash-on-Cash Return](https://solverspro.com/finance/cash-on-cash-return/): Evaluate rental property investments by calculating your annual cash return.
-- [Simple Interest Calculator](https://solverspro.com/finance/simple-interest/): Calculate simple interest on loans and investments quickly.
+## TEXT Tools
+- [Text Case Converter](https://solverspro.com/text/case-converter/): Convert text between uppercase, lowercase, title case, camelCase, snake_case, PascalCase, kebab-case, and more. Free and instant — no server required.
+- [Lorem Ipsum Generator](https://solverspro.com/text/lorem-ipsum/): Generate placeholder Lorem Ipsum text by paragraphs, sentences, or words. Free, instant, and fully customizable — runs entirely in your browser.
+- [Morse Code Translator](https://solverspro.com/text/morse-code/): Translate text to Morse code and Morse code back to text instantly. Includes audio playback using Web Audio API. Free and 100% private.
+- [Number to Words Converter](https://solverspro.com/text/number-to-words/): Convert numbers into English words instantly. Useful for writing checks, filling out forms, or learning English numbers. Free and browser-based.
+- [URL Encoder & Decoder](https://solverspro.com/text/url-encoder/): Instantly encode or decode URLs and query strings. Supports full URL encoding and component-level encoding. 100% private — runs in your browser.
+- [Word, Character & Reading Time Counter](https://solverspro.com/text/word-counter/): Count words, characters, sentences, paragraphs, and estimate reading time instantly. Free online word counter — 100% private, runs in your browser.
 
-### Health & Fitness Calculators
+## TRADES Tools
+- [Board Feet Calculator](https://solverspro.com/trades/board-feet/): Free board feet calculator for woodworking, carpentry, and construction. Compute total board footage, lumber volume, and project cost in your browser.
+- [Concrete Slab Calculator — Free Tool](https://solverspro.com/trades/concrete-slab/): Free concrete slab calculator. Calculate cubic yards, bags needed, and cost for any slab, footing, or wall. No signup required.
+- [Room Paint & Gallon Calculator (Free)](https://solverspro.com/trades/paint-calculator/): Free paint calculator to estimate how many gallons or liters of paint you need for walls, ceilings, and rooms with doors and windows subtracted.
+- [Solar Panel Calculator](https://solverspro.com/trades/solar-panel/): Determine the solar system size and number of solar panels you need based on your daily energy usage and local peak sun hours.
+- [Wire Size & Voltage Drop Calculator](https://solverspro.com/trades/wire-size/): Calculate the correct AWG wire size and check voltage drop based on load, distance, and material using NEC approximations.
 
-- [TDEE Calculator](https://solverspro.com/health/tdee-calculator/): Calculate your Total Daily Energy Expenditure based on your activity level.
-- [Adult BMI Calculator](https://solverspro.com/health/bmi-calculator-adult/): Calculate adult Body Mass Index (BMI) for women and men with 6 WHO weight categories, body fat reference tables, and a visual gauge.
-- [Child & Teen BMI Calculator](https://solverspro.com/health/bmi-calculator-child/): Calculate pediatric BMI and BMI-for-age percentile (ages 2–19) using official CDC growth chart data.
+## HEALTH Tools
+- [Adult BMI Calculator — Women & Men](https://solverspro.com/health/bmi-calculator-adult/): Calculate your adult Body Mass Index (BMI) instantly for women and men, view WHO weight categories, and check healthy weight ranges—100% private.
+- [Child & Teen BMI Calculator (Ages 2–19)](https://solverspro.com/health/bmi-calculator-child/): Free BMI percentile calculator for children and teens ages 2–19 using official CDC growth chart data. Fast, accurate, and 100% private in your browser.
+- [TDEE Calculator — Calorie & Metabolism](https://solverspro.com/health/tdee-calculator/): Free TDEE calculator using the Mifflin-St Jeor equation. Calculate your daily calorie needs for weight loss, maintenance, or muscle gain. No signup required.
 
-### Math Solvers & Calculators
+## QR Tools
+- [QR Code Generator](https://solverspro.com/qr/qr-generator/): Generate QR codes for URLs, text, email, phone, WiFi, and more. Customize size and colors. Download as PNG. Free and 100% client-side.
 
-- [Age Calculator](https://solverspro.com/math/age-calculator/): Calculate your exact age in years, months, days, and discover your next birthday countdown.
-- [Random Number Generator](https://solverspro.com/math/random-number-generator/): Generate random numbers within a specific range instantly. Support for multiple numbers, decimals, and custom separators.
-- [Scientific Calculator](https://solverspro.com/math/scientific-calculator/): Advanced math functions including trig, logarithms, and constants for STEM work.
-- [Quadratic Equation Solver](https://solverspro.com/math/quadratic-solver/): Find the roots of any quadratic equation with step-by-step solutions.
-- [Matrix Calculator](https://solverspro.com/math/matrix-calculator/): Perform matrix operations: addition, multiplication, determinant, and inverse.
-- [Percentage Calculator](https://solverspro.com/math/percentage-calculator/): Calculate percentages, increases, decreases, and percentage of a number.
-- [Geometry Calculator](https://solverspro.com/math/geometry-calculator/): Calculate area, perimeter, surface area, and volume for 2D and 3D geometric shapes.
-- [Statistics Calculator](https://solverspro.com/math/statistics-calculator/): Calculate mean, median, mode, variance, standard deviation, and quartiles for datasets.
-- [Unit Converter](https://solverspro.com/math/unit-converter/): Convert between length, weight, temperature, volume, and more.
+## SECURITY Tools
+- [Random Password Generator](https://solverspro.com/security/password-generator/): Generate strong, cryptographically secure random passwords. Customize length and character sets. 100% private — runs entirely in your browser.
 
-### Network Utilities
-
-- [Internet Speed Test](https://speed.solverspro.com): Accurate, real-time internet speed test powered by Cloudflare edge. Measure download, upload, ping, jitter, and bufferbloat.
-- [Network Jitter Test](https://solverspro.com/network/jitter-test/): Measure real-time network jitter, ping stability, min/max latency, standard deviation, and packet loss directly in your browser.
-- [Bufferbloat Test](https://solverspro.com/network/bufferbloat-test/): Measure unloaded vs. loaded download and upload latency in your browser and get an A+ to F bufferbloat grade.
-- [IP Subnet Calculator](https://solverspro.com/network/ip-subnet-calculator/): Calculate network address, broadcast, subnet mask, host range, and usable hosts for any IPv4 subnet using CIDR notation.
-- [My IP Checker](https://solverspro.com/network/my-ip/): Instantly find your public IP address with location, ISP, timezone, and coordinates.
-- [IP Address Lookup](https://solverspro.com/network/ip-lookup/): Look up any public IP address to find its geolocation, ISP, ASN, timezone, and network details.
-
-### QR Code Generator
-
-- [QR Code Generator](https://solverspro.com/qr/qr-generator/): Generate QR codes for URLs, text, email, phone numbers, and WiFi. Customize colors and size. Download as PNG.
-
-### Security Tools
-
-- [Random Password Generator](https://solverspro.com/security/password-generator/): Generate cryptographically secure passwords with custom length, character sets, and strength indicator.
-
-### Text & String Utilities
-
-- [Number to Words Converter](https://solverspro.com/text/number-to-words/): Convert numbers into English words instantly. Useful for writing checks, filling out forms, or learning English numbers.
-- [Word Counter](https://solverspro.com/text/word-counter/): Real-time word, character, sentence, and paragraph counter with reading time estimate and keyword density.
-- [Morse Code Translator](https://solverspro.com/text/morse-code/): Translate text to Morse code and back. Includes audio playback with adjustable speed.
-- [URL Encoder & Decoder](https://solverspro.com/text/url-encoder/): Encode or decode URLs and query strings instantly. Supports encodeURIComponent and encodeURI modes.
-- [Text Case Converter](https://solverspro.com/text/case-converter/): Convert text between UPPERCASE, lowercase, Title Case, camelCase, snake_case, PascalCase, kebab-case, and more.
-- [Lorem Ipsum Generator](https://solverspro.com/text/lorem-ipsum/): Generate placeholder Lorem Ipsum text by paragraphs, sentences, or words. Customizable and instant.
-
-### PDF Document Tools
-
-- [PDF Merger](https://solverspro.com/pdf/pdf-merger/): Drag, reorder, and combine multiple PDF files into a single document instantly.
-- [Split PDF By Range](https://solverspro.com/pdf/pdf-split-range/): Extract a specific page range (e.g. pages 3–8) from any PDF file.
-- [Split PDF To Pages](https://solverspro.com/pdf/pdf-split-pages/): Separate every PDF page into its own individual downloadable file.
-- [Compose PDF](https://solverspro.com/pdf/pdf-compose/): Create a PDF document from scratch using a built-in text editor.
-- [Protect PDF](https://solverspro.com/pdf/pdf-protect/): Add password protection and set read/print/copy permissions on PDFs.
-- [Remove PDF Password](https://solverspro.com/pdf/pdf-remove-password/): Unlock and remove password protection from a PDF file.
-- [Flatten PDF](https://solverspro.com/pdf/pdf-flatten/): Flatten form fields and annotations for universal compatibility.
-- [Preflight PDF](https://solverspro.com/pdf/pdf-preflight/): Inspect PDF metadata, page count, dimensions, and structure.
-- [PDF to Text](https://solverspro.com/pdf/pdf-to-text/): Extract all readable text from any PDF document.
-- [PDF to Images](https://solverspro.com/pdf/pdf-to-images/): Convert each PDF page into a high-quality PNG image file.
-- [PDF to HTML](https://solverspro.com/pdf/pdf-to-html/): Convert PDF content into an HTML page you can preview and download.
-- [Images to PDF](https://solverspro.com/pdf/images-to-pdf/): Combine multiple JPG/PNG/WebP images into a single PDF file.
-
-### Trades & Construction Calculators
-
-- [Concrete Slab Calculator](https://solverspro.com/trades/concrete-slab/): Calculate exactly how much concrete you need for slabs, footings, and walls.
-- [Wire Size Calculator](https://solverspro.com/trades/wire-size/): Determine the correct wire gauge for electrical installations.
-- [Solar Panel Calculator](https://solverspro.com/trades/solar-panel/): Size your solar array based on energy usage and location.
-- [Board Feet Calculator](https://solverspro.com/trades/board-feet/): Calculate hardwood lumber volume in board feet.
-- [Paint Calculator](https://solverspro.com/trades/paint-calculator/): Determine exactly how many gallons of paint your project needs.
-
-### Network Utilities
-
-- [Internet Radar](https://solverspro.com/radar/): Live dashboard of global internet traffic trends, HTTP/3 & IPv6 adoption, DDoS attack statistics, and connection quality data from Cloudflare Radar.
-- [Internet Speed Test](https://speed.solverspro.com/): Real-time internet speed test measuring download, upload, ping, jitter, and bufferbloat.
-- [IP Subnet Calculator](https://solverspro.com/network/ip-subnet-calculator/): Calculate network address, broadcast, subnet mask, host range, and usable hosts for IPv4 subnets.
-- [My IP Checker](https://solverspro.com/network/my-ip/): Find your public IP address with location, ISP, timezone, and coordinates.
-- [IP Address Lookup](https://solverspro.com/network/ip-lookup/): Geolocation, ISP, ASN, and network lookup for any public IP.
-
-## Blog & Updates
-
-- [How SolversPro Is Optimized for AI Search: Our GEO Playbook](https://solverspro.com/blog/how-solverspro-is-optimized-for-ai-search-geo/): How SolversPro applies Generative Engine Optimization — WebApplication and FAQPage JSON-LD, direct-answer summaries, citable tables, llms.txt, and ai-catalog.json — across all 94 tool pages.
-- [Best Financial Calculator Vendors for SMBs](https://solverspro.com/blog/best-financial-calculator-vendors-for-smbs/): Comprehensive 2026 comparison of financial calculator platforms for small and medium businesses, comparing SolversPro, LivePlan, Causal, Calconic, and PlanGuru across pricing, privacy, and core capabilities.
-- [SolversPro Update: Free Internet Speed Test, New PDF Hub & 80+ Tools](https://solverspro.com/blog/solverspro-update-speed-test-and-pdf-tools/): Official product update announcing our free Cloudflare-powered internet speed test, rebuilt 100% in-browser PDF tools hub, and expanded 80+ tool directory.
-
-## Documentation & Help
-
-- [Documentation & User Guides](https://solverspro.com/docs/): Complete feature documentation and step-by-step instructions for all tools.
-- [Frequently Asked Questions](https://solverspro.com/faq/): Answers to common questions about privacy, accuracy, and usage.
-- [About SolversPro](https://solverspro.com/about/): Background, mission, and client-side architecture principles.
-
-## Legal & Compliance
-
-- [Privacy Policy](https://solverspro.com/privacy/): Commitment to privacy, client-side execution, and zero unnecessary data storage.
-- [Terms of Service](https://solverspro.com/terms/): Terms governing the use of SolversPro free utilities.
+## Blog & Technical Guides
+- [10 Essential Frontend Developer Tools | SolversPro Blog](https://solverspro.com/blog/10-developer-tools-every-frontend-engineer-should-bookmark/): Streamline your web development workflow with essential browser utilities for CSS beautification, JS formatting, HTML cleanup, and JSON diffing.
+- [80+ Free Online Tools in One Place | SolversPro Blog](https://solverspro.com/blog/80-free-online-tools-in-one-place/): Discover SolversPro's comprehensive toolkit of over 80 free, browser-based utilities for developers, students, professionals, and everyday users.
+- [Best Financial Calculators for SMBs (2026)](https://solverspro.com/blog/best-financial-calculator-vendors-for-smbs/): Compare the best financial calculator vendors for SMBs in 2026, including SolversPro, LivePlan, Causal, Calconic, and PlanGuru on pricing and privacy.
+- [BMI vs. TDEE Health Metrics Guide | SolversPro Blog](https://solverspro.com/blog/bmi-vs-tdee-understanding-your-health-metrics/): Demystify Body Mass Index and Total Daily Energy Expenditure to calculate your exact caloric needs for weight loss, maintenance, or muscle gain.
+- [Concrete Slab Calculator Guide | SolversPro Blog](https://solverspro.com/blog/concrete-slab-calculator-how-much-concrete-do-you-need/): Calculate cubic yards of concrete for driveways, patios, sheds, and footings. Learn the concrete slab volume formula and estimate pre-mix bags effortlessly.
+- [Developer & Math Solver Tools Guide | SolversPro Blog](https://solverspro.com/blog/developer-and-math-solver-tools-guide/): Discover how SolversPro developer utilities and math solver tools streamline daily workflows—from JSON formatters to quadratic solvers in your browser.
+- [Essential Network Tools & IP Subnets | SolversPro Blog](https://solverspro.com/blog/essential-network-tools-ip-subnet-calculator/): Learn how to calculate IPv4 CIDR subnets, read subnet masks, perform IP geolocation lookups, and test network jitter and bufferbloat.
+- [How SolversPro Optimizes for AI Search | SolversPro Blog](https://solverspro.com/blog/how-solverspro-is-optimized-for-ai-search-geo/): How SolversPro uses Generative Engine Optimization (GEO) with JSON-LD, llms.txt, and direct-answer content so AI search assistants cite our free tools.
+- [How to Calculate Board Feet for Lumber | SolversPro Blog](https://solverspro.com/blog/how-to-calculate-board-feet-for-lumber-projects/): Master board feet calculations for woodworking and construction. Learn the board foot formula, estimate lumber costs, and factor waste with our free tool.
+- [Calculate ROI and Cash-on-Cash Return | SolversPro Blog](https://solverspro.com/blog/how-to-calculate-roi-and-cash-on-cash-return/): Learn the difference between ROI and Cash-on-Cash Return, and how to easily analyze your real estate investments using free online financial calculators.
+- [How to Convert Currency Accurately | SolversPro Blog](https://solverspro.com/blog/how-to-convert-currency-accurately/): Learn how to use a currency converter effectively, get the best exchange rates, and avoid hidden fees when traveling, freelancing, or investing internationally.
+- [Convert JSON to Python, Java, Go & C# | SolversPro Blog](https://solverspro.com/blog/how-to-convert-json-to-python-java-go-csharp/): Learn how to convert raw JSON payloads into strongly typed classes and data structures across Python, Java, Go, and C# instantly using free browser-based tools.
+- [Merge, Split & Protect PDFs Online | SolversPro Blog](https://solverspro.com/blog/how-to-merge-split-and-protect-pdfs-online/): Learn step-by-step how to merge multiple PDFs, extract page ranges, and password-protect confidential documents directly in your browser without uploads.
+- [Introducing SolversPro Network Radar | SolversPro Blog](https://solverspro.com/blog/introducing-solverspro-network-radar/): Explore SolversPro Network Radar—a free live observatory tracking global internet traffic, IPv6 and HTTP/3 adoption, DDoS vectors, and network outages.
+- [IP Subnet Calculator Beginner’s Guide | SolversPro Blog](https://solverspro.com/blog/ip-subnet-calculator-beginners-guide/): Master IPv4 subnetting, CIDR notation, subnet masks, and network boundaries with our clear beginner's guide and free online network tools.
+- [Live Weather, Jitter & Bufferbloat Tools](https://solverspro.com/blog/live-weather-radar-jitter-and-bufferbloat-tools/): Meet SolversPro's newest additions: Live Weather Forecast with animated radar, a dedicated Network Jitter Test, and a 3-phase Bufferbloat Test.
+- [Mortgage vs. Simple & Compound Interest | SolversPro Blog](https://solverspro.com/blog/mortgage-vs-simple-vs-compound-interest-calculators/): Understand the key differences between mortgage amortization, simple interest, and compound growth, and choose the right financial calculator for your goals.
+- [SolversPro Update: Speed Test & PDF Hub | SolversPro Blog](https://solverspro.com/blog/solverspro-update-speed-test-and-pdf-tools/): Meet our free Cloudflare-powered internet speed test, rebuilt PDF tools hub, and dozens of new browser-based calculators and developer utilities.
+- [Top 5 Free Online PDF Tools | SolversPro Blog](https://solverspro.com/blog/top-5-free-online-pdf-tools/): Discover the best free online PDF tools to merge, split, flatten, and protect your PDF documents securely and directly in your browser.

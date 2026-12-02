@@ -38,7 +38,8 @@ const LASTMOD_MAP = {
   'https://solverspro.com/health/':                      '2026-06-01',
   'https://solverspro.com/qr/':                          '2026-06-01',
   'https://solverspro.com/security/':                    '2026-06-01',
-  'https://solverspro.com/blog/':                        '2026-07-10',
+  'https://solverspro.com/weather/':                     '2026-12-01',
+  'https://solverspro.com/blog/':                        '2026-12-01',
 
   // ── Developer Tools ─────────────────────────────────────────────────────
   'https://solverspro.com/developer/json-tools/':        '2026-12-01',
@@ -129,6 +130,8 @@ const LASTMOD_MAP = {
   'https://solverspro.com/network/ip-subnet-calculator/':'2026-07-01',
   'https://solverspro.com/network/my-ip/':               '2026-07-01',
   'https://solverspro.com/network/ip-lookup/':           '2026-07-01',
+  'https://solverspro.com/network/bufferbloat-test/':    '2026-12-01',
+  'https://solverspro.com/network/jitter-test/':         '2026-12-01',
 
   // ── Health Tools ────────────────────────────────────────────────────────
   'https://solverspro.com/health/tdee-calculator/':      '2026-06-01',
@@ -160,6 +163,7 @@ const LASTMOD_MAP = {
   'https://solverspro.com/blog/introducing-solverspro-network-radar/':                        '2026-10-25',
   'https://solverspro.com/blog/best-financial-calculator-vendors-for-smbs/':                  '2026-10-26',
   'https://solverspro.com/blog/how-solverspro-is-optimized-for-ai-search-geo/':               '2026-10-27',
+  'https://solverspro.com/blog/live-weather-radar-jitter-and-bufferbloat-tools/':             '2026-12-01',
 };
 
 // ---------------------------------------------------------------------------
@@ -173,7 +177,7 @@ function getPriorityAndChangefreq(url) {
     return { priority: 1.0, changefreq: 'weekly' };
   }
   // All-tools + category hubs
-  if (path === '/all-tools/' || /^\/(developer|pdf|math|text|finance|trades|network|health|qr|security|blog)\/$/.test(path)) {
+  if (path === '/all-tools/' || /^\/(developer|pdf|math|text|finance|trades|network|health|qr|security|weather|blog)\/$/.test(path)) {
     return { priority: 0.8, changefreq: 'monthly' };
   }
   // Blog posts

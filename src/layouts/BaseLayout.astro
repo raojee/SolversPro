@@ -11,6 +11,7 @@ interface Props {
   ogImage?: string;
   ogType?: string;
   schema?: object;
+  jsonLd?: object;
   robots?: string;
   isHomePage?: boolean;
 }
@@ -22,9 +23,12 @@ const {
   ogImage = '/og-image.png',
   ogType,
   schema,
+  jsonLd,
   robots,
   isHomePage = false,
 } = Astro.props;
+
+const customSchema = schema || jsonLd;
 
 const cleanCurrentUrl = `${Astro.url.origin}${Astro.url.pathname}`;
 const rawCanonical = canonical || cleanCurrentUrl;
@@ -32,6 +36,10 @@ const canonicalUrl = rawCanonical.endsWith('/') || /\.[a-z0-9]+$/i.test(rawCanon
   ? rawCanonical
   : `${rawCanonical}/`;
 const isParameterizedUrl = Astro.url.search.length > 0;
+const is404Page = Astro.url.pathname === '/404' || Astro.url.pathname === '/404.html' || Astro.url.pathname === '/404/';
+const resolvedRobots = robots || (is404Page
+  ? 'noindex, follow'
+  : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1');
 
 // ── Dynamic SoftwareApplication Schema for Tool Pages ───────────────────────
 const TOOL_CATEGORIES = new Set([
@@ -79,7 +87,7 @@ if (isToolPage) {
   const toolName = title.split('|')[0].replace(/—.*$/, '').trim();
   const applicationCategory = CATEGORY_SCHEMA_MAP[category] || 'UtilitiesApplication';
   const siteOrigin = Astro.site ? Astro.site.origin : 'https://solverspro.com';
-  
+
   // Format canonical URL ensuring trailing slash for tool URLs
   const formattedUrl = canonicalUrl.endsWith('/') ? canonicalUrl : `${canonicalUrl}/`;
 
@@ -94,12 +102,16 @@ if (isToolPage) {
     }
   }
 
-  // Standard WebApplication Schema for SolversPro Tools
+  // Standard WebApplication Schema for SolversPro Tools (compliant: no static self-serving AggregateRating)
   softwareAppSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     'name': toolName,
     'description': description,
+    'inLanguage': 'en',
+    'isAccessibleForFree': true,
+    'dateModified': '2026-12-01',
+    'image': 'https://solverspro.com/og-image.png',
     'applicationCategory': applicationCategory,
     'operatingSystem': 'Any (web browser)',
     'browserRequirements': 'Requires HTML5/JavaScript',
@@ -108,15 +120,14 @@ if (isToolPage) {
       'price': '0',
       'priceCurrency': 'USD',
     },
+    'author': {
+      '@id': 'https://solverspro.com/#organization',
+    },
     'provider': {
       '@type': 'Organization',
+      '@id': 'https://solverspro.com/#organization',
       'name': 'SolversPro',
       'url': 'https://solverspro.com',
-    },
-    'aggregateRating': {
-      '@type': 'AggregateRating',
-      'ratingValue': '4.8',
-      'ratingCount': '1200',
     },
     'url': formattedUrl,
   };
@@ -126,38 +137,104 @@ if (isToolPage) {
   }
 
   // Merge with custom schema if passed via props, ensuring mapped applicationCategory is preserved
-  if (schema && typeof schema === 'object') {
+  if (customSchema && typeof customSchema === 'object' && (customSchema as any)['@type'] === 'WebApplication') {
     softwareAppSchema = {
       ...softwareAppSchema,
-      ...schema,
-      applicationCategory: (schema as any).applicationCategory || applicationCategory,
-      provider: (schema as any).provider || softwareAppSchema.provider,
+      ...customSchema,
+      applicationCategory: (customSchema as any).applicationCategory || applicationCategory,
+      provider: softwareAppSchema.provider,
+    };
+  }
+}
+
+// ── Auto BreadcrumbList Schema for pages without <Breadcrumbs /> component ──
+const normPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const TOP_PAGES_NEEDING_BREADCRUMB: Record<string, string> = {
+  '/about/': 'About Us',
+  '/all-tools/': 'All Tools',
+  '/blog/': 'Blog',
+  '/contact/': 'Contact Us',
+  '/faq/': 'FAQ',
+  '/privacy/': 'Privacy Policy',
+  '/terms/': 'Terms of Service',
+  '/radar/': 'Network Radar',
+};
+
+let autoBreadcrumbSchema: Record<string, any> | null = null;
+if (!is404Page) {
+  if (TOP_PAGES_NEEDING_BREADCRUMB[normPath]) {
+    autoBreadcrumbSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      'itemListElement': [
+        { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://solverspro.com/' },
+        { '@type': 'ListItem', 'position': 2, 'name': TOP_PAGES_NEEDING_BREADCRUMB[normPath], 'item': `https://solverspro.com${normPath}` },
+      ],
+    };
+  } else if (normPath.startsWith('/blog/') && normPath !== '/blog/') {
+    const cleanTitle = title.split('|')[0].trim();
+    autoBreadcrumbSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      'itemListElement': [
+        { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://solverspro.com/' },
+        { '@type': 'ListItem', 'position': 2, 'name': 'Blog', 'item': 'https://solverspro.com/blog/' },
+        { '@type': 'ListItem', 'position': 3, 'name': cleanTitle, 'item': `https://solverspro.com${normPath}` },
+      ],
     };
   }
 }
 
 // ── Determine og:type ────────────────────────────────────────────────────────
-const resolvedOgType = ogType || (isToolPage ? 'website' : 'website');
+const isBlogArticle = normPath.startsWith('/blog/') && normPath !== '/blog/';
+const resolvedOgType = ogType || (isBlogArticle ? 'article' : 'website');
 
-// ── Organization Schema (homepage only) ─────────────────────────────────────
-const organizationSchema = isHomePage ? {
+// ── Site-wide Organization & WebSite @graph ─────────────────────────────────
+const siteGraphSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  'name': 'SolversPro',
-  'url': 'https://solverspro.com',
-  'logo': 'https://solverspro.com/logo.svg',
-  'sameAs': [
-    'https://twitter.com/solverspro_com',
-    'https://github.com/solverspro',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://solverspro.com/#organization',
+      'name': 'SolversPro',
+      'url': 'https://solverspro.com/',
+      'logo': {
+        '@type': 'ImageObject',
+        'url': 'https://solverspro.com/icon-512x512.png',
+        'width': 512,
+        'height': 512,
+      },
+      'sameAs': [
+        'https://twitter.com/solverspro_com',
+        'https://github.com/solverspro',
+      ],
+      ...(isHomePage ? {
+        'contactPoint': {
+          '@type': 'ContactPoint',
+          'email': 'support@solverspro.com',
+          'contactType': 'customer support',
+          'areaServed': 'Worldwide',
+          'availableLanguage': 'English',
+        },
+      } : {}),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://solverspro.com/#website',
+      'name': 'SolversPro',
+      'url': 'https://solverspro.com/',
+      'description': 'Free browser-based problem solvers for developer tools, PDF, finance, health, math, network, and trades.',
+      'publisher': { '@id': 'https://solverspro.com/#organization' },
+      'potentialAction': {
+        '@type': 'SearchAction',
+        'target': 'https://solverspro.com/?q={search_term_string}',
+        'query-input': 'required name=search_term_string',
+      },
+    },
   ],
-  'contactPoint': {
-    '@type': 'ContactPoint',
-    'email': 'support@solverspro.com',
-    'contactType': 'customer support',
-    'areaServed': 'US',
-    'availableLanguage': 'English',
-  },
-} : null;
+};
+
+const ogImageAbsolute = new URL(ogImage, Astro.site || 'https://solverspro.com').toString();
 ---
 
 <!DOCTYPE html>
@@ -172,10 +249,10 @@ const organizationSchema = isHomePage ? {
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonicalUrl} />
-  {robots && <meta name="robots" content={robots} />}
+  <meta name="robots" content={resolvedRobots} />
 
   <!-- hreflang -->
-  {!isParameterizedUrl && (
+  {!isParameterizedUrl && !is404Page && (
     <>
       <link rel="alternate" hreflang="en" href={canonicalUrl} />
       <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
@@ -184,11 +261,13 @@ const organizationSchema = isHomePage ? {
 
   <!-- Open Graph -->
   <meta property="og:type" content={resolvedOgType} />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:image" content={new URL(ogImage, Astro.site || 'https://solverspro.com')} />
+  <meta property="og:image" content={ogImageAbsolute} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={title} />
   <meta property="og:url" content={canonicalUrl} />
   <meta property="og:site_name" content="SolversPro" />
 
@@ -196,7 +275,8 @@ const organizationSchema = isHomePage ? {
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
-  <meta name="twitter:image" content={new URL(ogImage, Astro.site || 'https://solverspro.com')} />
+  <meta name="twitter:image" content={ogImageAbsolute} />
+  <meta name="twitter:image:alt" content={title} />
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -206,6 +286,7 @@ const organizationSchema = isHomePage ? {
   <meta name="theme-color" content="#1a1a2e" />
 
   <!-- AI Agent Discovery & RFC 8288 Link Relations -->
+  <link rel="describedby" type="text/markdown" href="/llms.txt" />
   <link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog" />
   <link rel="service-doc" href="/docs/" />
   <link rel="service-desc" type="application/vnd.oai.openapi+json" href="/api/openapi.json" />
@@ -220,37 +301,23 @@ const organizationSchema = isHomePage ? {
   <!-- WebMCP (In-browser Agent Tools) -->
   <script is:inline src="/scripts/webmcp.js" defer></script>
 
-
   <!-- SoftwareApplication Schema for Tool Pages -->
   {softwareAppSchema && (
     <script type="application/ld+json" is:raw set:html={JSON.stringify(softwareAppSchema, null, 2)} />
   )}
 
-  <!-- Custom Page Schema (for non-tool pages e.g. category hub FAQs) -->
-  {!isToolPage && schema && (
-    <script type="application/ld+json" is:raw set:html={JSON.stringify(schema, null, 2)} />
+  <!-- Custom Page Schema (for non-tool pages or extra schemas e.g. FAQPage) -->
+  {(!isToolPage || (customSchema && (customSchema as any)['@type'] !== 'WebApplication')) && customSchema && (
+    <script type="application/ld+json" is:raw set:html={JSON.stringify(customSchema, null, 2)} />
   )}
 
-  <!-- Organization Schema (Homepage only) -->
-  {organizationSchema && (
-    <script type="application/ld+json" is:raw set:html={JSON.stringify(organizationSchema, null, 2)} />
+  <!-- Auto BreadcrumbList Schema when page does not include <Breadcrumbs /> -->
+  {autoBreadcrumbSchema && (
+    <script type="application/ld+json" is:raw set:html={JSON.stringify(autoBreadcrumbSchema)} />
   )}
 
-  <!-- Website Schema -->
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "SolversPro",
-      "url": "https://solverspro.com",
-      "description": "Free problem solvers for finance, health, math, and trades.",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://solverspro.com/?q={search_term_string}",
-        "query-input": "required name=search_term_string"
-      }
-    }
-  </script>
+  <!-- Organization & WebSite Schema -->
+  <script type="application/ld+json" is:raw set:html={JSON.stringify(siteGraphSchema)} />
 
   <!-- Per-page head slot (e.g. KaTeX, extra stylesheets) -->
   <slot name="head" />
@@ -275,15 +342,19 @@ const organizationSchema = isHomePage ? {
     }
   </script>
 
-  <!-- Multi-Language Pre-flight Auto-Detection (Japanese Guests & Preferences) -->
+  <!-- Multi-Language Pre-flight Auto-Detection (Bot-Safe & Zero Overhead for Default English) -->
   <script is:inline>
     (function() {
       try {
+        var ua = navigator.userAgent || '';
+        if (/bot|crawl|spider|slurp|bingpreview|lighthouse|gtmetrix|headless|facebookexternalhit|gptbot|oai-searchbot|chatgpt|claudebot|anthropic|perplexity|google-extended|applebot/i.test(ua)) {
+          return;
+        }
+
         var STORAGE_KEY = 'solverspro_lang';
         var stored = localStorage.getItem(STORAGE_KEY);
         var domain = window.location.hostname;
 
-        // Auto-detect Japanese browser visitors if no explicit preference exists
         if (!stored) {
           var navLang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
           if (navLang.toLowerCase().indexOf('ja') === 0) {
@@ -292,34 +363,15 @@ const organizationSchema = isHomePage ? {
           }
         }
 
-        // Apply cookie if non-English language is set
         if (stored && stored !== 'en') {
           document.cookie = 'googtrans=/en/' + stored + '; path=/;';
           if (domain.includes('.')) {
             document.cookie = 'googtrans=/en/' + stored + '; path=/; domain=.' + domain + ';';
           }
         }
-
-        // Asynchronously check Cloudflare edge trace for visitors physically in Japan
-        if (!stored) {
-          fetch('/cdn-cgi/trace')
-            .then(function(res) { return res.text(); })
-            .then(function(trace) {
-              if (!localStorage.getItem(STORAGE_KEY) && /loc=JP/i.test(trace)) {
-                localStorage.setItem(STORAGE_KEY, 'ja');
-                document.cookie = 'googtrans=/en/ja; path=/;';
-                if (domain.includes('.')) {
-                  document.cookie = 'googtrans=/en/ja; path=/; domain=.' + domain + ';';
-                }
-                window.location.reload();
-              }
-            })
-            .catch(function() {});
-        }
       } catch (e) {}
     })();
 
-    // Google Translate Initialization
     function googleTranslateElementInit() {
       if (window.google && window.google.translate) {
         new window.google.translate.TranslateElement({
@@ -336,10 +388,15 @@ const organizationSchema = isHomePage ? {
   <Toast />
   <ActivityTracker />
 
-  <!-- Hidden Google Translate Element & Script (Loaded on Demand / Idle) -->
+  <!-- Hidden Google Translate Element & Script (Loaded strictly on non-EN preference or user interaction) -->
   <div id="google_translate_element" style="display:none;" aria-hidden="true"></div>
   <script is:inline>
     (function() {
+      var ua = navigator.userAgent || '';
+      if (/bot|crawl|spider|slurp|bingpreview|lighthouse|gtmetrix|headless|facebookexternalhit|gptbot|oai-searchbot|chatgpt|claudebot|anthropic|perplexity|google-extended|applebot/i.test(ua)) {
+        return;
+      }
+
       function loadGT() {
         if (window.__gtScriptLoaded) return;
         window.__gtScriptLoaded = true;
@@ -349,15 +406,11 @@ const organizationSchema = isHomePage ? {
         document.body.appendChild(s);
       }
 
-      var stored = localStorage.getItem('solverspro_lang');
+      var stored = null;
+      try { stored = localStorage.getItem('solverspro_lang'); } catch (e) {}
       if (stored && stored !== 'en') {
         loadGT();
       } else {
-        if ('requestIdleCallback' in window) {
-          requestIdleCallback(loadGT, { timeout: 4000 });
-        } else {
-          window.addEventListener('load', function() { setTimeout(loadGT, 2000); });
-        }
         document.addEventListener('pointerdown', function(e) {
           if (e.target && e.target.closest && e.target.closest('.language-switcher-container')) {
             loadGT();
@@ -384,11 +437,11 @@ const organizationSchema = isHomePage ? {
         });
       }
 
-      var observer = new MutationObserver(cleanGoogleUI);
-      if (document.body) {
+      if (stored && stored !== 'en' && document.body) {
+        var observer = new MutationObserver(cleanGoogleUI);
         observer.observe(document.body, { attributes: true, attributeFilter: ['style'], childList: true });
+        cleanGoogleUI();
       }
-      cleanGoogleUI();
     })();
   </script>
 </body>

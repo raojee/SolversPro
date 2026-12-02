@@ -1,28 +1,43 @@
 /**
- * Cloudflare Pages Middleware for AI Agent Markdown Negotiation
- * RFC / Cloudflare Spec: https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/
+ * Cloudflare Pages Middleware for:
+ *  1. Permanent 301 Trailing-Slash & Legacy Route Normalization (eliminates 307 redirects)
+ *  2. AI Agent Markdown Negotiation (Accept: text/markdown)
  */
 
+const LEGACY_REDIRECTS: Record<string, string> = {
+  '/developer-solver-tools': '/developer/',
+  '/math-solver-tools': '/math/',
+  '/health/bmi-calculator': '/health/bmi-calculator-adult/',
+  '/blog/50-free-online-tools-in-one-place': '/blog/80-free-online-tools-in-one-place/',
+  '/blog/70-free-online-tools-in-one-place': '/blog/80-free-online-tools-in-one-place/',
+  '/solve': '/free-ai-solver/',
+  '/search': '/free-ai-solver/',
+  '/solver': '/free-ai-solver/',
+  '/ai-solver': '/free-ai-solver/',
+  '/finance/compound-interest-calculator': '/finance/compound-interest/',
+  '/finance/investment-return-calculator': '/finance/roi-calculator/',
+  '/finance/loan-calculator': '/finance/mortgage-calculator/',
+  '/developer/json-formatter': '/developer/json-tools/',
+  '/developer/base64-encode-decode': '/developer/base64-converter/',
+  '/tools': '/pdf/',
+};
+
 function simpleHtmlToMarkdown(html: string, url: string): string {
-  // Remove scripts, styles, noscript, and svgs
   let clean = html
     .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
     .replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, '')
     .replace(/<noscript\b[^<]*(?:(?!<\/noscript>)<[^<]*)*<\/noscript>/gi, '')
     .replace(/<svg\b[^<]*(?:(?!<\/svg>)<[^<]*)*<\/svg>/gi, '');
 
-  // Extract title and description
   const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
   const title = titleMatch ? titleMatch[1].trim() : 'SolversPro';
 
   const descMatch = html.match(/<meta\s+name=["']description["']\s+content=["']([^"']+)["']/i);
   const description = descMatch ? descMatch[1].trim() : '';
 
-  // Extract main or body content if possible
   const mainMatch = clean.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
   let bodyContent = mainMatch ? mainMatch[1] : (clean.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1] || clean);
 
-  // Convert headings
   bodyContent = bodyContent.replace(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi, '\n\n# $1\n\n');
   bodyContent = bodyContent.replace(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi, '\n\n## $1\n\n');
   bodyContent = bodyContent.replace(/<h3\b[^>]*>([\s\S]*?)<\/h3>/gi, '\n\n### $1\n\n');
@@ -30,25 +45,19 @@ function simpleHtmlToMarkdown(html: string, url: string): string {
   bodyContent = bodyContent.replace(/<h5\b[^>]*>([\s\S]*?)<\/h5>/gi, '\n\n##### $1\n\n');
   bodyContent = bodyContent.replace(/<h6\b[^>]*>([\s\S]*?)<\/h6>/gi, '\n\n###### $1\n\n');
 
-  // Convert paragraphs and line breaks
   bodyContent = bodyContent.replace(/<p\b[^>]*>([\s\S]*?)<\/p>/gi, '\n\n$1\n\n');
   bodyContent = bodyContent.replace(/<br\s*\/?>/gi, '\n');
 
-  // Convert unordered and ordered lists
   bodyContent = bodyContent.replace(/<li\b[^>]*>([\s\S]*?)<\/li>/gi, '\n- $1');
   bodyContent = bodyContent.replace(/<\/?(ul|ol)\b[^>]*>/gi, '\n');
 
-  // Convert links [text](href)
   bodyContent = bodyContent.replace(/<a\b[^>]*href=["']([^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi, '[$2]($1)');
 
-  // Convert code blocks and inline code
   bodyContent = bodyContent.replace(/<pre\b[^>]*><code\b[^>]*>([\s\S]*?)<\/code><\/pre>/gi, '\n```\n$1\n```\n');
   bodyContent = bodyContent.replace(/<code\b[^>]*>([\s\S]*?)<\/code>/gi, '`$1`');
 
-  // Remove any remaining HTML tags
   bodyContent = bodyContent.replace(/<[^>]+>/g, '');
 
-  // Decode common HTML entities
   bodyContent = bodyContent
     .replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<')
@@ -57,7 +66,6 @@ function simpleHtmlToMarkdown(html: string, url: string): string {
     .replace(/&#39;/g, "'")
     .replace(/&nbsp;/g, ' ');
 
-  // Collapse multiple empty lines
   bodyContent = bodyContent.replace(/\n{3,}/g, '\n\n').trim();
 
   let header = `# ${title}\n\n`;
@@ -70,13 +78,46 @@ function simpleHtmlToMarkdown(html: string, url: string): string {
 }
 
 export async function onRequest(context: any) {
-  const request = context.request;
+  const request: Request = context.request;
+  const url = new URL(request.url);
+  const { pathname, search } = url;
+
+  // 1. Canonical 301 normalization for legacy routes & non-trailing-slash page URLs
+  if (request.method === 'GET' || request.method === 'HEAD') {
+    const trimmed = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+    if (LEGACY_REDIRECTS[trimmed]) {
+      return Response.redirect(`${url.origin}${LEGACY_REDIRECTS[trimmed]}${search}`, 301);
+    }
+    if (trimmed.startsWith('/tools/')) {
+      const rest = trimmed.slice('/tools/'.length);
+      return Response.redirect(`${url.origin}/pdf/${rest}/${search}`, 301);
+    }
+
+    const isSpecialEndpoint =
+      pathname === '/' ||
+      pathname.startsWith('/api/') ||
+      pathname.startsWith('/.well-known/') ||
+      pathname.startsWith('/_astro/') ||
+      pathname.startsWith('/cdn-cgi/') ||
+      /\.[a-z0-9]+$/i.test(pathname);
+
+    if (!isSpecialEndpoint && !pathname.endsWith('/')) {
+      return Response.redirect(`${url.origin}${pathname}/${search}`, 301);
+    }
+  }
+
   const acceptHeader = request.headers.get('accept') || '';
+  const response: Response = await context.next();
 
-  // Continue to the next handler
-  const response = await context.next();
+  // Safety net: upgrade any downstream 307/308 canonical trailing-slash redirect to 301
+  if (response.status === 307 || response.status === 308) {
+    const loc = response.headers.get('location');
+    if (loc) {
+      const target = loc.startsWith('http') ? loc : `${url.origin}${loc.startsWith('/') ? '' : '/'}${loc}`;
+      return Response.redirect(target, 301);
+    }
+  }
 
-  // If agent requested markdown and the response is HTML
   if (acceptHeader.includes('text/markdown')) {
     const contentType = response.headers.get('content-type') || '';
     if (contentType.includes('text/html')) {
@@ -96,7 +137,7 @@ export async function onRequest(context: any) {
           statusText: response.statusText,
           headers: newHeaders,
         });
-      } catch (err) {
+      } catch {
         return response;
       }
     }
