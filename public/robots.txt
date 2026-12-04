@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /dashboard/
+Disallow: /cdn-cgi/
 
 # Explicitly permit AI Search & Generative Engine (GEO) crawlers
 User-agent: GPTBot

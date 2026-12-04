@@ -6,7 +6,36 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 
+# Exclude XML sitemaps, manifests, and API endpoints from Google web page indexing (still 100% crawlable/parsed)
+/sitemap.xml
+  X-Robots-Tag: noindex
+
+/sitemap-index.xml
+  X-Robots-Tag: noindex
+
+/sitemap-0.xml
+  X-Robots-Tag: noindex
+
+/sitemap-images.xml
+  X-Robots-Tag: noindex
+
+/BingSiteAuth.xml
+  X-Robots-Tag: noindex
+
+/manifest.json
+  X-Robots-Tag: noindex
+
+/manifest.webmanifest
+  X-Robots-Tag: noindex
+
+/api/*
+  X-Robots-Tag: noindex
+
 # Specific headers for Agentic Discovery & Well-Known endpoints
+# googlebot: noindex keeps JSON/Markdown specs out of GSC "Crawled - currently not indexed" while unrestricted for AI/GEO bots
+/.well-known/*
+  X-Robots-Tag: googlebot: noindex
+
 /.well-known/ard.json
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
@@ -63,16 +92,19 @@
 
 /auth.md
   Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: googlebot: noindex
   Access-Control-Allow-Origin: *
   Access-Control-Allow-Methods: GET, OPTIONS
 
 /llms.txt
   Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: googlebot: noindex
   Access-Control-Allow-Origin: *
   Access-Control-Allow-Methods: GET, OPTIONS
 
 /llms-full.txt
   Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: googlebot: noindex
   Access-Control-Allow-Origin: *
   Access-Control-Allow-Methods: GET, OPTIONS
 
