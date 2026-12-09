@@ -150,6 +150,27 @@ const schema = {
         </div>
       </div>
 
+      <!-- Color Space Math & Practical Frontend Workflow -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">How HEX, RGB &amp; HSL Transformations Work</h2>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+            A 6-digit hexadecimal color (`#RRGGBB`) packs three 8-bit base-16 channels (`00` to `FF`, or `0–255` in decimal). For `#ff6b35`, `ff` = `255` Red, `6b` = `107` Green, and `35` = `53` Blue.
+          </p>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            Converting RGB to cylindrical <strong class="text-zinc-200">HSL (Hue, Saturation, Lightness)</strong> normalizes each channel to `[0, 1]`, computes lightness as `L = (Cmax + Cmin) / 2`, and derives hue angle (`0°–360°`) around the color wheel—making hover states and accessible dark-mode palettes intuitive to tune by adjusting `L%` alone.
+          </p>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">When to Choose HEX vs. RGB vs. HSL in CSS</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">HEX (`#2dd4bf`):</strong> Compact, copy-paste friendly token format for static brand colors, SVG `fill`/`stroke` attributes, and Figma design handoffs.</li>
+            <li><strong class="text-zinc-200">RGB (`rgb(45 212 191 / 0.2)`):</strong> Ideal when pairing dynamic alpha-channel opacity with CSS custom properties or HTML5 `<canvas>` pixel buffers.</li>
+            <li><strong class="text-zinc-200">HSL (`hsl(172 66% 50%)`):</strong> Best for programmatic design systems where primary, hover, border, and surface shades share one `--brand-hue` variable.</li>
+          </ul>
+        </div>
+      </div>
+
       <!-- FAQ Section -->
       <ToolFAQ faqs={[
         {
@@ -170,8 +191,8 @@ const schema = {
         }
       ]} />
 
-      <ToolShare title="Color Converter" url="https://solverspro.com/developer/color-converter" />
-      <SimilarTools category="developer" currentPath="/developer/color-converter" />
+      <ToolShare title="Color Converter" url="https://solverspro.com/developer/color-converter/" />
+      <SimilarTools category="developer" currentPath="/developer/color-converter/" />
     
 
     </div>

@@ -7,196 +7,159 @@ import SearchOverlay from '../../components/SearchOverlay.astro';
 const posts = [
   {
     title: "Introducing Live Weather Radar, Network Jitter & Bufferbloat Diagnostics",
-    description: "Explore SolversPro's newest releases: an AccuWeather-style Live Weather & Radar hub, a dedicated RFC 3550 Network Jitter Test, and a 3-phase Bufferbloat Test.",
+    description: "Technical breakdown of RFC 3550 smoothed interarrival jitter, 3-phase bufferbloat latency under load, and live meteorological radar overlays.",
     date: "November 18, 2026",
-    category: "Product Update",
+    category: "Network & Telemetry",
     readTime: "6 min read",
     href: "/blog/live-weather-radar-jitter-and-bufferbloat-tools/"
   },
   {
-    title: "How SolversPro Is Optimized for AI Search: Our GEO Playbook",
-    description: "How SolversPro uses Generative Engine Optimization (GEO) — JSON-LD, llms.txt, ai-catalog.json and direct-answer content — so AI assistants can find and cite our free tools.",
-    date: "October 23, 2026",
-    category: "Behind the Build",
-    readTime: "6 min read",
-    href: "/blog/how-solverspro-is-optimized-for-ai-search-geo/"
-  },
-  {
     title: "Best Financial Calculator Vendors for SMBs (2026 Comparison)",
-    description: "Discover the best financial calculator vendors for SMBs in 2026. Compare SolversPro, LivePlan, Causal, Calconic, and PlanGuru on pricing, privacy, and core capabilities.",
+    description: "Compare financial modeling and calculator tools for small and mid-sized businesses across pricing, local data privacy, amortization depth, and core workflows.",
     date: "October 10, 2026",
     category: "Finance Guides",
-    readTime: "7 min read",
+    readTime: "8 min read",
     href: "/blog/best-financial-calculator-vendors-for-smbs/"
   },
   {
-    title: "Introducing SolversPro Network Radar: Live Global Internet Traffic, Protocols & DDoS Attack Observatory",
-    description: "Explore SolversPro Network Radar — a free live observatory tracking global internet traffic patterns, IPv6 & HTTP/3 adoption, DDoS threat vectors, and network disruptions across 330+ cities worldwide.",
+    title: "Global Internet Traffic, IPv6/HTTP3 Adoption & DDoS Threat Telemetry Explained",
+    description: "How to read BGP routing anomalies, protocol adoption metrics (IPv6, HTTP/3, TLS 1.3), and layer-3/layer-7 DDoS attack vectors using SolversPro Network Radar.",
     date: "September 28, 2026",
-    category: "Product Update",
-    readTime: "6 min read",
+    category: "Network Engineering",
+    readTime: "7 min read",
     href: "/blog/introducing-solverspro-network-radar/"
   },
   {
-    title: "SolversPro Update: Free Internet Speed Test, New PDF Hub & 80+ Tools",
-    description: "SolversPro just got faster — literally. Meet our new free internet speed test, the rebuilt PDF tools hub, and dozens of new utilities, all running 100% in your browser.",
-    date: "September 23, 2026",
-    category: "Product Update",
-    readTime: "5 min read",
-    href: "/blog/solverspro-update-speed-test-and-pdf-tools/"
-  },
-  {
     title: "Concrete Slab Calculator: How Much Concrete Do You Need?",
-    description: "Learn how to calculate concrete volume in cubic yards for patios, driveways, sheds, and footings. Master the concrete formula and 10% waste estimation.",
-    date: "July 30, 2026",
+    description: "Learn how to calculate concrete volume in cubic yards for patios, driveways, sheds, and footings using standard slab formulas and 10% waste allowances.",
+    date: "August 19, 2026",
     category: "Trades & Construction",
     readTime: "6 min read",
     href: "/blog/concrete-slab-calculator-how-much-concrete-do-you-need/"
   },
   {
     title: "How to Calculate Board Feet for Lumber Projects",
-    description: "Learn how to calculate board feet for woodworking and construction. Master the board foot formula, estimating lumber costs, and planning waste factors.",
-    date: "July 27, 2026",
+    description: "Master nominal vs. actual lumber dimensions, the board-foot volume formula ((T × W × L) / 12), hardwood pricing, and kerf/waste planning.",
+    date: "August 12, 2026",
     category: "Trades & Construction",
     readTime: "6 min read",
     href: "/blog/how-to-calculate-board-feet-for-lumber-projects/"
   },
   {
-    title: "How to Convert Currency Accurately: A Practical Guide for Travel, Business, and Investing",
-    description: "Learn how to use a currency converter effectively, get the best exchange rates, and avoid hidden fees when traveling, freelancing, or investing internationally.",
-    date: "July 22, 2026",
+    title: "How to Convert Currency Accurately: Practical Guide for Travel, Business & Investing",
+    description: "Understand mid-market FX rates versus retail bank markups, dynamic currency conversion (DCC) traps, and multi-currency invoicing.",
+    date: "August 5, 2026",
     category: "Finance Guides",
-    readTime: "6 min read",
+    readTime: "7 min read",
     href: "/blog/how-to-convert-currency-accurately/"
   },
   {
-    title: "How to Convert JSON to Python, Java, Go, and C# in Seconds",
-    description: "Learn how to convert raw JSON payloads into strongly typed classes and data structures across Python, Java, Go, and C# instantly using browser-based tools.",
-    date: "July 22, 2026",
-    category: "Developer Guides",
-    readTime: "6 min read",
-    href: "/blog/how-to-convert-json-to-python-java-go-csharp/"
-  },
-  {
-    title: "IP Subnet Calculator: A Beginner's Guide to Network Addressing",
-    description: "Master IPv4 subnetting, CIDR notation, subnet masks, and network boundaries with our clear beginner's guide and free online network tools.",
-    date: "July 22, 2026",
-    category: "Network Admin",
-    readTime: "6 min read",
-    href: "/blog/ip-subnet-calculator-beginners-guide/"
-  },
-  {
-    title: "Mortgage vs. Simple Interest vs. Compound Interest: Which Calculator Do You Need?",
-    description: "Understand the key differences between mortgage amortization, simple interest, and compound growth, and choose the right financial calculator for your goals.",
-    date: "July 22, 2026",
+    title: "Mortgage vs. Simple Interest vs. Compound Interest: Which Formula Applies?",
+    description: "Understand the mathematical differences between amortizing mortgage schedules, linear simple interest, and exponential compound growth.",
+    date: "July 29, 2026",
     category: "Finance Guides",
     readTime: "6 min read",
     href: "/blog/mortgage-vs-simple-vs-compound-interest-calculators/"
   },
   {
-    title: "How to Merge, Split, and Protect PDFs for Free Online",
-    description: "Discover step-by-step how to merge multiple PDF files, extract page ranges, and encrypt your confidential documents directly in your browser without server uploads.",
-    date: "July 22, 2026",
-    category: "PDF Guides",
-    readTime: "6 min read",
-    href: "/blog/how-to-merge-split-and-protect-pdfs-online/"
-  },
-  {
-    title: "BMI vs. TDEE: Understanding Your Health Metrics",
-    description: "Demystify Body Mass Index and Total Daily Energy Expenditure to calculate your exact caloric needs for weight loss, maintenance, or muscle gain.",
-    date: "July 22, 2026",
-    category: "Health & Fitness",
+    title: "BMI vs. TDEE: Understanding Your Anthropometric & Metabolic Metrics",
+    description: "Compare World Health Organization Body Mass Index screening cutoffs with Mifflin-St Jeor Total Daily Energy Expenditure for nutrition planning.",
+    date: "July 24, 2026",
+    category: "Health & Physiology",
     readTime: "6 min read",
     href: "/blog/bmi-vs-tdee-understanding-your-health-metrics/"
   },
   {
-    title: "10 Developer Tools Every Frontend Engineer Should Bookmark",
-    description: "Streamline your web development workflow with essential browser utilities for CSS beautification, JS formatting, HTML cleanup, and JSON diffing.",
-    date: "July 22, 2026",
-    category: "Developer Tools",
+    title: "IP Subnet Calculator: A Beginner's Guide to IPv4 Addressing & CIDR",
+    description: "Master IPv4 subnetting, CIDR prefix lengths, broadcast addresses, usable host ranges, and binary subnet masks step by step.",
+    date: "July 21, 2026",
+    category: "Network Engineering",
+    readTime: "6 min read",
+    href: "/blog/ip-subnet-calculator-beginners-guide/"
+  },
+  {
+    title: "How to Convert JSON to Typed Models in Python, Java, Go & C#",
+    description: "Map raw REST API JSON payloads into strongly typed Python dataclasses, Java POJOs, Go structs, and C# records without manual boilerplate.",
+    date: "July 17, 2026",
+    category: "Developer Guides",
+    readTime: "6 min read",
+    href: "/blog/how-to-convert-json-to-python-java-go-csharp/"
+  },
+  {
+    title: "How Client-Side PDF Merging, Splitting & Encryption Work in the Browser",
+    description: "Step-by-step workflow for combining PDFs, extracting page ranges, and applying password encryption locally using WebAssembly without server uploads.",
+    date: "July 14, 2026",
+    category: "Document Security",
+    readTime: "5 min read",
+    href: "/blog/how-to-merge-split-and-protect-pdfs-online/"
+  },
+  {
+    title: "10 Browser Developer Utilities Every Frontend Engineer Should Know",
+    description: "Practical debugging workflows for RFC 8259 JSON validation, JWT payload inspection, CSS/JS minification, and regex capture-group testing.",
+    date: "July 11, 2026",
+    category: "Developer Guides",
     readTime: "7 min read",
     href: "/blog/10-developer-tools-every-frontend-engineer-should-bookmark/"
   },
   {
-    title: "Why Developer Solver Tools and Math Solver Tools Are Essential in 2026",
-    description: "Discover how developer solver tools and math solver tools can streamline your workflows. From JSON formatters to matrix and quadratic solvers, explore the best browser-based utilities available today.",
-    date: "July 6, 2026",
-    category: "Guides",
+    title: "Essential Network Administration: Subnetting, ASN Geolocation & Public IP Diagnostics",
+    description: "Practical guide to diagnosing NAT egress IPs, autonomous system numbers (ASNs), and VLAN CIDR allocations.",
+    date: "July 8, 2026",
+    category: "Network Engineering",
     readTime: "5 min read",
-    href: "/blog/developer-and-math-solver-tools-guide/"
+    href: "/blog/essential-network-tools-ip-subnet-calculator/"
   },
   {
-    title: "80+ Free Online Tools in One Place: Discover SolversPro's Comprehensive Toolkit",
-    description: "Discover SolversPro's comprehensive toolkit of over 80 free, browser-based utilities for developers, students, professionals, and everyday users.",
-    date: "March 20, 2024",
-    category: "Product Update",
-    readTime: "4 min read",
-    href: "/blog/80-free-online-tools-in-one-place/"
-  },
-  {
-    title: "Top 5 Free Online PDF Tools for Editing, Merging, and Protecting Documents",
-    description: "Discover the top 5 free online PDF tools that allow you to merge, split, flatten, and protect your PDF documents securely in your browser.",
-    date: "July 20, 2026",
-    category: "Guides",
-    readTime: "5 min read",
-    href: "/blog/top-5-free-online-pdf-tools/"
-  },
-  {
-    title: "How to Calculate ROI and Cash-on-Cash Return for Real Estate",
-    description: "Learn the difference between ROI and Cash-on-Cash Return, and how to use free online financial calculators to analyze your real estate investments.",
-    date: "July 20, 2026",
+    title: "How to Calculate ROI and Cash-on-Cash Return for Real Estate Investments",
+    description: "Learn when to use total Return on Investment versus levered Cash-on-Cash Return with worked rental property examples.",
+    date: "July 3, 2026",
     category: "Finance Guides",
     readTime: "6 min read",
     href: "/blog/how-to-calculate-roi-and-cash-on-cash-return/"
-  },
-  {
-    title: "Essential Network Tools: IP Subnet Calculator and IP Lookup Explained",
-    description: "Understand how to manage IP addresses, calculate subnets, and perform IP lookups using our free suite of online network administration tools.",
-    date: "July 20, 2026",
-    category: "Network Admin",
-    readTime: "4 min read",
-    href: "/blog/essential-network-tools-ip-subnet-calculator/"
   }
 ];
 ---
 
 <BaseLayout
-  title="SolversPro Blog — Developer, PDF, Math & Tech Guides"
-  description="Read the latest tutorials, product updates, and practical guides from SolversPro on calculators, developer tools, PDFs, weather radar, and network testing."
+  title="SolversPro Engineering & Quantitative Guides | Blog"
+  description="In-depth tutorials, worked mathematical formulas, and practical engineering guides across finance, networking, developer formats, construction trades, and PDFs."
   canonical="https://solverspro.com/blog/"
 >
   <Header />
   <SearchOverlay />
-  
+
   <main class="flex-1 py-16 px-6">
     <div class="max-w-4xl mx-auto">
       <div class="mb-12">
-        <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">SolversPro Blog</h1>
-        <p class="text-lg text-zinc-400 max-w-2xl">Guides, updates, and deep dives into making the most of our free online tools.</p>
+        <span class="scifi-badge mb-4 inline-flex">TECHNICAL GUIDES &amp; TUTORIALS</span>
+        <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Engineering &amp; Quantitative Guides</h1>
+        <p class="text-lg text-zinc-400 max-w-3xl leading-relaxed">
+          Practical tutorials, worked formulas, and standards-verified reference articles written by the <a href="/about/" class="text-[#2dd4bf] hover:underline">SolversPro Engineering Team</a> across finance, network diagnostics, software development, health metrics, and construction trades.
+        </p>
       </div>
 
       <div class="grid gap-6">
         {posts.map((post) => (
           <a href={post.href} class="block group">
             <article class="p-6 bg-white/[0.02] border border-white/[0.06] rounded-2xl transition-all hover:bg-white/[0.04] hover:border-[#ff6b35]/30">
-              <div class="flex items-center gap-4 text-xs font-semibold uppercase tracking-wider mb-4">
+              <div class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider mb-3">
                 <span class="text-[#ff6b35]">{post.category}</span>
                 <span class="text-zinc-600">•</span>
                 <span class="text-zinc-500">{post.date}</span>
                 <span class="text-zinc-600">•</span>
                 <span class="text-zinc-500">{post.readTime}</span>
               </div>
-              
+
               <h2 class="text-2xl font-bold text-white mb-3 group-hover:text-[#ff6b35] transition-colors">
                 {post.title}
               </h2>
-              
+
               <p class="text-zinc-400 leading-relaxed mb-4">
                 {post.description}
               </p>
-              
+
               <div class="inline-flex items-center gap-2 text-sm font-semibold text-[#2dd4bf] group-hover:text-[#5eead4] transition-colors">
-                Read Article
+                Read Guide
                 <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
               </div>
             </article>
@@ -205,6 +168,6 @@ const posts = [
       </div>
     </div>
   </main>
-  
+
   <Footer />
 </BaseLayout>

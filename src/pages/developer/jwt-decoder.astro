@@ -163,14 +163,31 @@ const schema = {
         </div>
       </div>
 
+      <!-- JWT Structure & Security Verification Warning -->
+      <div class="mt-10 w-full max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.08] rounded-xl p-6">
+          <h2 class="text-lg font-bold text-white mb-3">Anatomy of an RFC 7519 JSON Web Token</h2>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            A compact JWS token consists of three dot-separated <code class="text-[#2dd4bf] font-mono">Base64URL</code> segments (<code class="font-mono text-zinc-200">header.payload.signature</code>). Unlike standard Base64, Base64URL replaces `+` with `-`, `/` with `_`, and strips trailing `=` padding so tokens travel safely in HTTP `Authorization: Bearer` headers and URL query parameters.
+          </p>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.08] rounded-xl p-6">
+          <h2 class="text-lg font-bold text-white mb-3">Decoding vs. Signature Verification</h2>
+          <ul class="space-y-2 text-sm text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Inspection is not authentication:</strong> Decoding reads the cleartext JSON claims (`sub`, `exp`, `aud`, scopes), whereas backend servers must verify the cryptographic signature against the HMAC secret or RSA/ECDSA JWKS public key.</li>
+            <li><strong class="text-zinc-200">Why client-side matters:</strong> Never paste live production bearer tokens into server-logged tools—decoding locally in your browser keeps active session tokens off third-party networks.</li>
+          </ul>
+        </div>
+      </div>
+
       <ToolFAQ faqs={[
         { question: "Is decoding a JWT safe?", answer: "Yes, decoding a JWT only reads the Base64Url encoded public information. It does not modify or validate the token. Since our tool runs entirely in your browser, your token never leaves your device." },
         { question: "Can I edit the JWT payload?", answer: "Currently, this tool is meant for decoding and inspecting existing tokens. If you edit the payload, the original signature will become invalid." },
         { question: "Why do I see 'Invalid JWT format'?", answer: "A valid JWT must have exactly three parts separated by dots (header.payload.signature) and must be properly Base64Url encoded." }
       ]} />
 
-      <ToolShare title="JWT Token Decoder" url="https://solverspro.com/developer/jwt-decoder" />
-      <SimilarTools category="developer" currentPath="/developer/jwt-decoder" />
+      <ToolShare title="JWT Token Decoder" url="https://solverspro.com/developer/jwt-decoder/" />
+      <SimilarTools category="developer" currentPath="/developer/jwt-decoder/" />
     </div>
   </main>
   <Footer />

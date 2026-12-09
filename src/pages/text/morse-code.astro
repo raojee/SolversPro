@@ -54,6 +54,7 @@ const faqs = [
   description="Translate text to Morse code and Morse code back to text instantly. Includes audio playback using Web Audio API. Free and 100% private."
   canonical="https://solverspro.com/text/morse-code/"
   jsonLd={jsonLd}
+  robots="noindex, follow"
 >
   <Header />
   <SearchOverlay />
@@ -202,8 +203,8 @@ const faqs = [
         <SaveResultButton id="save-morse-btn" />
       </div>
       <ToolFAQ faqs={faqs} />
-      <ToolShare title="Morse Code Translator" url="https://solverspro.com/text/morse-code" />
-      <SimilarTools category="text" currentPath="/text/morse-code" />
+      <ToolShare title="Morse Code Translator" url="https://solverspro.com/text/morse-code/" />
+      <SimilarTools category="text" currentPath="/text/morse-code/" />
     
     </div>
   </main>

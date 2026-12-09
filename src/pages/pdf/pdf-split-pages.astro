@@ -48,6 +48,7 @@ const faqs = [
   description="Split multi-page PDF documents into individual single-page files and download as a ZIP. 100% private, client-side processing. Free online tool."
   canonical="https://solverspro.com/pdf/pdf-split-pages/"
   schema={schema}
+  robots="noindex, follow"
 >
   <Header />
   <SearchOverlay />
@@ -107,6 +108,8 @@ const faqs = [
             ⬇️ Download ZIP
           </a>
         </div>
+      </div>
+
       <!-- Reference Table -->
       <div class="result-surface my-12 p-6 md:p-8 bg-[#0d0d14] border border-white/[0.06] rounded-xl max-w-3xl mx-auto">
         <h2 class="text-xl font-bold text-white mb-4">PDF Page Splitting &amp; File Archiving Reference</h2>
@@ -149,8 +152,8 @@ const faqs = [
       <!-- FAQ Section -->
       <ToolFAQ faqs={faqs} />
 
-      <ToolShare title="Split PDF To Pages" url="https://solverspro.com/pdf/pdf-split-pages" />
-      <SimilarTools category="pdf" currentPath="/pdf/pdf-split-pages" />
+      <ToolShare title="Split PDF To Pages" url="https://solverspro.com/pdf/pdf-split-pages/" />
+      <SimilarTools category="pdf" currentPath="/pdf/pdf-split-pages/" />
     
     </div>
   </main>

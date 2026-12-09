@@ -3,81 +3,102 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SearchOverlay from '../components/SearchOverlay.astro';
-
-const year = new Date().getFullYear();
 ---
 
 <BaseLayout
-  title="Privacy Policy — 100% Client-Side Tools | SolversPro"
-  description="Read the SolversPro Privacy Policy to learn how our 90+ browser-based tools handle local data, third-party APIs, analytics, and zero-storage guarantees."
+  title="Privacy Policy & Cookie Disclosures | SolversPro"
+  description="Read the SolversPro Privacy Policy covering client-side browser processing, Google AdSense advertising cookies, GDPR/CCPA user rights, and third-party APIs."
   canonical="https://solverspro.com/privacy/"
 >
   <Header />
   <SearchOverlay />
-  
+
   <main class="flex-1 py-16 px-6">
     <div class="max-w-4xl mx-auto">
-      <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">Privacy Policy</h1>
-      <p class="text-sm text-zinc-500 mb-10">Effective Date: January 1, {year}</p>
+      <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Privacy Policy</h1>
+      <p class="text-sm text-zinc-500 mb-10">Effective Date: January 1, 2026 &bull; Last Updated: December 9, 2026</p>
 
-      <div class="prose prose-lg text-zinc-400">
+      <div class="prose prose-lg max-w-none text-zinc-400 space-y-6">
         <p>
-          At SolversPro, we take your privacy very seriously. We built this platform to be fast, free, and secure, and part of that commitment means we do not unnecessarily collect, store, or sell your personal data.
-        </p>
-
-        <h2 class="text-2xl font-bold text-white mt-8 mb-4">1. Information We Collect</h2>
-        <p>
-          We deliberately minimize the data we collect. The vast majority of our tools — including our PDF tools, developer utilities, text tools, math and finance calculators, health calculators, and trades calculators — run entirely in your web browser using client-side JavaScript. This means the data you input is processed locally on your device and is <strong>never sent to our servers</strong>.
+          At <strong class="text-white">SolversPro</strong> (<a href="https://solverspro.com/" class="text-[#2dd4bf] hover:underline">https://solverspro.com</a>), protecting your privacy is foundational to how we engineer our tools. We design our utilities so that sensitive files, code payloads, financial numbers, and health calculations remain on your device whenever technically possible. This Privacy Policy explains clearly what data runs locally, which optional or live-data features contact third-party APIs, how advertising and analytics cookies work, and how you can exercise your privacy rights.
         </p>
 
-        <h3 class="text-xl font-bold text-white mt-6 mb-3">1a. AI Solver & Third-Party AI APIs</h3>
+        <h2 class="text-2xl font-bold text-white mt-10 mb-4">1. Client-Side Processing &amp; Data We Do Not Collect</h2>
         <p>
-          For tools requiring artificial intelligence (such as the Universal AI Solver), your text prompts and uploaded images are securely transmitted to Google's Gemini API for processing. We do not store this data on our servers, and it is only used momentarily to generate your solution. Please refer to <a href="https://policies.google.com/privacy" class="text-[#2dd4bf] hover:underline" target="_blank" rel="noopener">Google's Privacy Policy</a> for information on how they handle API data.
+          We do not require user accounts, registration, or personal profiles. Over 90% of our utilities—including our <strong>PDF processors</strong> (merge, split, protect, unlock, flatten, convert), <strong>developer formatters &amp; converters</strong> (JSON, XML, YAML, CSV, JWT, Base64, hashes, regex), <strong>math &amp; statistics solvers</strong>, <strong>finance &amp; mortgage calculators</strong>, <strong>health calculators</strong> (BMI, TDEE), and <strong>trades calculators</strong>—execute 100% locally inside your web browser using JavaScript, Web Crypto APIs, and WebAssembly.
+        </p>
+        <p>
+          Files, code snippets, and numerical inputs entered into these client-side tools are processed strictly in your device's volatile memory (`RAM`) and are <strong>never uploaded to, logged on, or stored by SolversPro servers</strong>.
         </p>
 
-        <h3 class="text-xl font-bold text-white mt-6 mb-3">1b. Network Tools & Speed Test Measurements</h3>
+        <h2 class="text-2xl font-bold text-white mt-10 mb-4">2. Features Using External APIs</h2>
         <p>
-          Certain network tools — including <strong>My IP Checker</strong>, <strong>IP Address Lookup</strong>, and <strong>IP Subnet Calculator</strong> — send requests to third-party geolocation APIs (such as ip-api.com and ipify.org) to retrieve IP address information, location data, and ISP details. Our <strong>Internet Speed Test</strong> performs live measurement requests against Cloudflare's global edge network to calculate bandwidth, ping, and jitter. We do not store your network results or IP address on our servers.
+          Certain tools require live external data or cloud computation to function. When you use those features, only the minimum technical request needed is sent:
+        </p>
+        <ul class="list-disc pl-6 space-y-3">
+          <li>
+            <strong class="text-white">Universal AI Solver:</strong> When you submit a problem or image on <a href="/free-ai-solver/" class="text-[#2dd4bf] hover:underline">/free-ai-solver/</a>, your prompt is transmitted over HTTPS to Google's Gemini API solely to stream back your step-by-step derivation. SolversPro does not persist prompts or uploaded images in any database. Review <a href="https://policies.google.com/privacy" class="text-[#2dd4bf] hover:underline" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a> for details on API handling.
+          </li>
+          <li>
+            <strong class="text-white">Network Diagnostics, Weather &amp; Header/Footer Telemetry:</strong> Live network utilities (<a href="/network/my-ip/" class="text-[#2dd4bf] hover:underline">My IP</a>, <a href="/network/ip-lookup/" class="text-[#2dd4bf] hover:underline">IP Lookup</a>, <a href="/network/jitter-test/" class="text-[#2dd4bf] hover:underline">Jitter Test</a>, <a href="/network/bufferbloat-test/" class="text-[#2dd4bf] hover:underline">Bufferbloat Test</a>, and <a href="/radar/" class="text-[#2dd4bf] hover:underline">Network Radar</a>) and our live weather widget query public meteorological and network endpoints—including Cloudflare edge endpoints, <code>geojs.io</code>, <code>ip-api.com</code>, <code>ipify.org</code>, and <code>open-meteo.com</code>—from your browser to display approximate city weather, air quality, latency, and IP diagnostics. Results are cached temporarily in your browser's <code>sessionStorage</code> and are never stored by SolversPro.
+          </li>
+          <li>
+            <strong class="text-white">Live Currency Exchange Rates:</strong> Our <a href="/finance/currency-converter/" class="text-[#2dd4bf] hover:underline">Currency Converter</a> fetches public reference exchange rate tables without transmitting your entered monetary amounts.
+          </li>
+          <li>
+            <strong class="text-white">Contact Submissions:</strong> When you contact us via <a href="/contact/" class="text-[#2dd4bf] hover:underline">/contact/</a> or email <code>support@solverspro.com</code>, we use your name, email address, and message strictly to reply to your inquiry and resolve reported issues.
+          </li>
+        </ul>
+
+        <h2 class="text-2xl font-bold text-white mt-10 mb-4">3. Google AdSense &amp; Third-Party Advertising Cookies</h2>
+        <p>
+          We partner with <strong>Google AdSense</strong> to display advertisements that support free public access to SolversPro. In accordance with Google Publisher Policies, please note:
+        </p>
+        <ul class="list-disc pl-6 space-y-3">
+          <li>
+            <strong>Third-Party Cookies &amp; Web Beacons:</strong> Third-party vendors, including Google, use cookies, web beacons, and IP addresses to serve ads based on a user's prior visits to this website or other websites on the internet.
+          </li>
+          <li>
+            <strong>Personalized &amp; Non-Personalized Ads:</strong> Google's use of advertising cookies enables Google and its partners to serve ads to users based on their visit to SolversPro and/or other sites on the internet.
+          </li>
+          <li>
+            <strong>How to Opt Out:</strong> Users may opt out of personalized advertising at any time by visiting <a href="https://adssettings.google.com" class="text-[#2dd4bf] hover:underline" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>. Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising by visiting <a href="https://www.aboutads.info/choices/" class="text-[#2dd4bf] hover:underline" target="_blank" rel="noopener noreferrer">www.aboutads.info/choices</a> or <a href="https://www.youronlinechoices.eu/" class="text-[#2dd4bf] hover:underline" target="_blank" rel="noopener noreferrer">www.youronlinechoices.eu</a> (for EEA/UK visitors).
+          </li>
+          <li>
+            <strong>Google Partner Data Disclosure:</strong> To learn more about how Google collects and processes data when you visit sites using Google services, read <a href="https://policies.google.com/technologies/partner-sites" class="text-[#2dd4bf] hover:underline" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a>.
+          </li>
+        </ul>
+
+        <h2 class="text-2xl font-bold text-white mt-10 mb-4">4. Analytics, Local Storage &amp; PWA Caching</h2>
+        <p>
+          We use <strong>Google Analytics 4</strong> (`gtag.js`) to understand aggregate, non-identifying traffic patterns (such as popular calculators, device categories, and page load performance) so we can prioritize engineering improvements. You can block Google Analytics at any time via browser tracking protection or the <a href="https://tools.google.com/dlpage/gaoptout" class="text-[#2dd4bf] hover:underline" target="_blank" rel="noopener noreferrer">Google Analytics Opt-out Browser Add-on</a>.
+        </p>
+        <p>
+          SolversPro also uses browser <code>localStorage</code> solely on your device to remember your preferences (such as Celsius/Fahrenheit units, language preferences, and optional saved calculation history in your local Dashboard) and a Progressive Web App (PWA) service worker to cache static scripts and stylesheets for faster repeat visits. You can clear <code>localStorage</code> and site caches anytime through your browser settings.
         </p>
 
-        <h2 class="text-2xl font-bold text-white mt-8 mb-4">2. Analytics</h2>
+        <h2 class="text-2xl font-bold text-white mt-10 mb-4">5. GDPR (EEA/UK/Switzerland) &amp; CCPA/CPRA Privacy Rights</h2>
         <p>
-          We use <strong>Google Analytics</strong> to collect basic, anonymous usage data (such as pages visited, time spent on the site, and general geographic region) to help us understand how our tools are being used and how we can improve them. Google Analytics may use cookies to collect this information. This data does not personally identify you. You can learn more about how Google uses data at <a href="https://policies.google.com/technologies/partner-sites" class="text-[#2dd4bf] hover:underline" target="_blank" rel="noopener">Google's Partner Sites page</a>.
+          Depending on your jurisdiction, you have specific rights regarding personal data:
+        </p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>EEA, UK &amp; Swiss Visitors (GDPR):</strong> Where required by law, personalized advertising and analytics cookies operate subject to user consent choices managed via Google's Consent Management framework or your browser cookie controls. You have the right to request access to, rectification of, or erasure of any personal correspondence you have sent to us, and to withdraw cookie consent at any time.</li>
+          <li><strong>California Residents (CCPA/CPRA):</strong> SolversPro does not sell personal contact information for monetary consideration. You may opt out of cross-context behavioral advertising cookies via the opt-out links in Section 3 or via browser Global Privacy Control (GPC) signals.</li>
+          <li><strong>Children's Privacy:</strong> SolversPro is a general-audience educational and technical utility suite and does not knowingly collect personal information from children under 13. Even on our pediatric BMI percentile calculator, all inputs remain 100% local in the user's browser.</li>
+        </ul>
+
+        <h2 class="text-2xl font-bold text-white mt-10 mb-4">6. Data Retention &amp; Security</h2>
+        <p>
+          All connections to SolversPro are encrypted via HTTPS with HTTP Strict Transport Security (`HSTS`). Because tool inputs are processed client-side, we retain zero database records of your calculations or files. Support emails sent to us are retained only as long as needed to resolve your request.
         </p>
 
-        <h2 class="text-2xl font-bold text-white mt-8 mb-4">3. Advertising</h2>
+        <h2 class="text-2xl font-bold text-white mt-10 mb-4">7. Updates &amp; Contact Information</h2>
         <p>
-          We use <strong>Google AdSense</strong> to display advertisements on certain pages. Google AdSense may use cookies and web beacons to serve ads based on your prior visits to our website or other websites. You can opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" class="text-[#2dd4bf] hover:underline" target="_blank" rel="noopener">Google Ads Settings</a>.
-        </p>
-
-        <h2 class="text-2xl font-bold text-white mt-8 mb-4">4. Use of Cookies and Local Storage</h2>
-        <p>
-          We use local storage (a feature of your web browser) to save your preferences, such as selected settings in calculators and tool configurations. This data remains on your device and is not transmitted to us.
-        </p>
-        <p>
-          Our site is a <strong>Progressive Web App (PWA)</strong>, which uses a service worker to cache static assets (HTML, CSS, JavaScript, images) for faster loading and offline access. This cached data is stored locally on your device and is not shared with us.
-        </p>
-        <p>
-          Third-party services (Google Analytics, Google AdSense) may set their own cookies as described in sections 2 and 3 above.
-        </p>
-
-        <h2 class="text-2xl font-bold text-white mt-8 mb-4">5. Data Sharing</h2>
-        <p>
-          We do not sell, rent, or trade your personal information to third parties. Beyond the third-party services explicitly described above (Google Gemini API, Google Analytics, Google AdSense, and geolocation APIs for network tools), no user data is shared with external parties. If you contact us via email or our contact form, we will use your provided email address solely to respond to your inquiry.
-        </p>
-
-        <h2 class="text-2xl font-bold text-white mt-8 mb-4">6. Changes to This Policy</h2>
-        <p>
-          We may update this Privacy Policy from time to time as we add new tools and features to SolversPro. We encourage you to review this page periodically for any changes.
-        </p>
-
-        <h2 class="text-2xl font-bold text-white mt-8 mb-4">7. Contact Us</h2>
-        <p>
-          If you have any questions about this Privacy Policy, please contact us via our <a href="/contact/" class="text-[#2dd4bf] hover:underline">Contact Page</a>.
+          We review and update this Privacy Policy whenever new features or third-party integrations are introduced, and update the "Last Updated" date at the top of this page. For any privacy questions, data deletion requests, or compliance inquiries, email us directly at <a href="mailto:support@solverspro.com" class="text-[#2dd4bf] hover:underline">support@solverspro.com</a> or use our <a href="/contact/" class="text-[#2dd4bf] hover:underline">Contact Page</a>.
         </p>
       </div>
     </div>
   </main>
-  
+
   <Footer />
 </BaseLayout>

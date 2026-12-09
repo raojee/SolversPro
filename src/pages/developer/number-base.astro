@@ -208,6 +208,28 @@ const schema = {
         </div>
       </div>
 
+      <!-- Positional Radix Math & Systems Programming Use Cases -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">Positional Radix Conversion Formula</h2>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+            Every positional numeral system represents an integer as a sum of powers of its base (radix `b`): `N = d_k·b^k + ... + d_1·b^1 + d_0·b^0`. Because `16 = 2^4` and `8 = 2^3`, each hexadecimal digit maps cleanly to a 4-bit binary nibble and each octal digit maps to a 3-bit group.
+          </p>
+          <div class="bg-[#1a1a24] rounded-lg p-3 font-mono text-xs text-zinc-300 space-y-1">
+            <div>Decimal <span class="text-[#2dd4bf]">255</span> = 15×16¹ + 15×16⁰ = Hex <span class="text-blue-400">0xFF</span></div>
+            <div>Binary <span class="text-purple-400">1111 1111</span> = Octal <span class="text-yellow-400">0o377</span></div>
+          </div>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">Where Engineers Use Binary, Octal &amp; Hex</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Hexadecimal (Base 16):</strong> Memory addresses, MAC/IPv6 addresses, UTF-8 byte dumps, assembly opcodes, and 24-bit CSS color values.</li>
+            <li><strong class="text-zinc-200">Binary (Base 2):</strong> Bitwise flags, CPU status registers, hardware GPIO masks, and IPv4 CIDR subnet boundaries.</li>
+            <li><strong class="text-zinc-200">Octal (Base 8):</strong> POSIX/Linux `chmod` file permission bitmasks such as `0755` (`rwxr-xr-x`) and `0644` (`rw-r--r--`).</li>
+          </ul>
+        </div>
+      </div>
+
       <!-- FAQ Section -->
       <ToolFAQ faqs={[
         {
@@ -228,8 +250,8 @@ const schema = {
         }
       ]} />
 
-      <ToolShare title="Number Base Converter" url="https://solverspro.com/developer/number-base" />
-      <SimilarTools category="developer" currentPath="/developer/number-base" />
+      <ToolShare title="Number Base Converter" url="https://solverspro.com/developer/number-base/" />
+      <SimilarTools category="developer" currentPath="/developer/number-base/" />
     
     </div>
   </main>

@@ -6,7 +6,8 @@ interface Props {
 }
 
 const { url, title } = Astro.props;
-const encodedUrl = encodeURIComponent(url);
+const canonicalUrl = url.endsWith('/') ? url : `${url}/`;
+const encodedUrl = encodeURIComponent(canonicalUrl);
 const encodedTitle = encodeURIComponent(title);
 
 const shareLinks = [
@@ -92,7 +93,7 @@ const shareLinks = [
         id={`btn-share-${link.id}`}
         class={`w-10 h-10 flex items-center justify-center rounded-xl transition-colors ${link.bg} ${link.hover} ${link.color}`}
         title={link.title}
-        data-url={url}
+        data-url={canonicalUrl}
       >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" set:html={link.icon} />
       </button>

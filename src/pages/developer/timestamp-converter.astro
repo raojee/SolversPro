@@ -202,6 +202,22 @@ const schema = {
         </div>
       </div>
 
+      <!-- Seconds vs Milliseconds & Year 2038 Guidance -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">10-Digit Seconds vs. 13-Digit Milliseconds</h2>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            POSIX systems, JWT `exp`/`iat` claims, Python `time.time()`, and Go/PHP Unix functions use <strong class="text-zinc-200">10-digit seconds</strong> (e.g., `1765248000`), whereas JavaScript `Date.now()` and Java `System.currentTimeMillis()` emit <strong class="text-zinc-200">13-digit milliseconds</strong> (`1765248000000`). Treating milliseconds as seconds shifts dates thousands of years into the future—our converter auto-detects both precisions.
+          </p>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+          <h2 class="text-base font-bold text-white mb-3">UTC Storage &amp; The Year 2038 Overflow (`Y2K38`)</h2>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            Unix timestamps are timezone-independent offsets from `1970-01-01T00:00:00Z`. Legacy schemas storing epoch seconds in a signed 32-bit integer (`INT32`, max `2,147,483,647`) overflow on <strong class="text-zinc-200">January 19, 2038 at 03:14:07 UTC</strong>. Modern databases and APIs should store timestamps as 64-bit `BIGINT` values or ISO 8601 `TIMESTAMPTZ` columns.
+          </p>
+        </div>
+      </div>
+
       <!-- FAQ Section -->
       <ToolFAQ faqs={[
         {
@@ -222,8 +238,8 @@ const schema = {
         }
       ]} />
 
-      <ToolShare title="Unix Timestamp Converter" url="https://solverspro.com/developer/timestamp-converter" />
-      <SimilarTools category="developer" currentPath="/developer/timestamp-converter" />
+      <ToolShare title="Unix Timestamp Converter" url="https://solverspro.com/developer/timestamp-converter/" />
+      <SimilarTools category="developer" currentPath="/developer/timestamp-converter/" />
     </div>
   </main>
   <Footer />

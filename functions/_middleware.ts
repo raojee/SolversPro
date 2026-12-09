@@ -1,6 +1,6 @@
 /**
  * Cloudflare Pages Middleware for:
- *  1. Permanent 301 Trailing-Slash & Legacy Route Normalization (eliminates 307 redirects)
+ *  1. Permanent 301 Trailing-Slash & Legacy Route Normalization (avoiding 301 -> 404 chains)
  *  2. AI Agent Markdown Negotiation (Accept: text/markdown)
  */
 
@@ -21,6 +21,21 @@ const LEGACY_REDIRECTS: Record<string, string> = {
   '/developer/base64-encode-decode': '/developer/base64-converter/',
   '/tools': '/pdf/',
 };
+
+const VALID_PDF_TOOLS = new Set([
+  'images-to-pdf',
+  'pdf-compose',
+  'pdf-flatten',
+  'pdf-merger',
+  'pdf-preflight',
+  'pdf-protect',
+  'pdf-remove-password',
+  'pdf-split-pages',
+  'pdf-split-range',
+  'pdf-to-html',
+  'pdf-to-images',
+  'pdf-to-text',
+]);
 
 function simpleHtmlToMarkdown(html: string, url: string): string {
   let clean = html
@@ -82,7 +97,7 @@ export async function onRequest(context: any) {
   const url = new URL(request.url);
   const { pathname, search } = url;
 
-  // 1. Canonical 301 normalization for legacy routes & non-trailing-slash page URLs
+  // 1. Canonical 301 normalization for known legacy routes
   if (request.method === 'GET' || request.method === 'HEAD') {
     const trimmed = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
     if (LEGACY_REDIRECTS[trimmed]) {
@@ -90,7 +105,9 @@ export async function onRequest(context: any) {
     }
     if (trimmed.startsWith('/tools/')) {
       const rest = trimmed.slice('/tools/'.length);
-      return Response.redirect(`${url.origin}/pdf/${rest}/${search}`, 301);
+      if (VALID_PDF_TOOLS.has(rest)) {
+        return Response.redirect(`${url.origin}/pdf/${rest}/${search}`, 301);
+      }
     }
 
     const isSpecialEndpoint =
@@ -101,8 +118,15 @@ export async function onRequest(context: any) {
       pathname.startsWith('/cdn-cgi/') ||
       /\.[a-z0-9]+$/i.test(pathname);
 
+    // Only redirect /path -> /path/ if /path/ actually exists (prevents 301 -> 404 Redirect Errors in GSC)
     if (!isSpecialEndpoint && !pathname.endsWith('/')) {
-      return Response.redirect(`${url.origin}${pathname}/${search}`, 301);
+      if (context.env?.ASSETS) {
+        const probeUrl = new URL(`${pathname}/`, url.origin);
+        const probeResp = await context.env.ASSETS.fetch(new Request(probeUrl.toString(), { method: 'HEAD' }));
+        if (probeResp.status >= 200 && probeResp.status < 400) {
+          return Response.redirect(`${url.origin}${pathname}/${search}`, 301);
+        }
+      }
     }
   }
 

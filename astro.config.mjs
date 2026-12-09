@@ -17,15 +17,15 @@ import imageSitemapPlugin from './scripts/generate-image-sitemap.mjs';
 // ---------------------------------------------------------------------------
 const LASTMOD_MAP = {
   // ── Static / Informational ──────────────────────────────────────────────
-  'https://solverspro.com/':                              '2026-07-20',
-  'https://solverspro.com/all-tools/':                   '2026-07-20',
-  'https://solverspro.com/about/':                       '2026-06-01',
-  'https://solverspro.com/docs/':                        '2026-07-15',
-  'https://solverspro.com/faq/':                         '2026-06-15',
-  'https://solverspro.com/privacy/':                     '2026-05-01',
-  'https://solverspro.com/terms/':                       '2026-05-01',
-  'https://solverspro.com/contact/':                     '2026-05-01',
-  'https://solverspro.com/free-ai-solver/':              '2026-10-28',
+  'https://solverspro.com/':                              '2026-12-09',
+  'https://solverspro.com/all-tools/':                   '2026-12-09',
+  'https://solverspro.com/about/':                       '2026-12-09',
+  'https://solverspro.com/docs/':                        '2026-12-04',
+  'https://solverspro.com/faq/':                         '2026-12-09',
+  'https://solverspro.com/privacy/':                     '2026-12-09',
+  'https://solverspro.com/terms/':                       '2026-12-09',
+  'https://solverspro.com/contact/':                     '2026-12-09',
+  'https://solverspro.com/free-ai-solver/':              '2026-12-04',
 
   // ── Category Hubs ───────────────────────────────────────────────────────
   'https://solverspro.com/developer/':                   '2026-07-10',
@@ -145,26 +145,50 @@ const LASTMOD_MAP = {
   'https://solverspro.com/security/password-generator/': '2026-12-04',
 
   // ── Blog Posts ──────────────────────────────────────────────────────────
-  'https://solverspro.com/blog/solverspro-update-speed-test-and-pdf-tools/':                  '2026-09-23',
-  'https://solverspro.com/blog/80-free-online-tools-in-one-place/':                          '2026-09-23',
-  'https://solverspro.com/blog/developer-and-math-solver-tools-guide/':                       '2026-12-04',
+  'https://solverspro.com/blog/how-to-calculate-roi-and-cash-on-cash-return/':                '2026-07-03',
   'https://solverspro.com/blog/essential-network-tools-ip-subnet-calculator/':                '2026-07-08',
-  'https://solverspro.com/blog/how-to-calculate-roi-and-cash-on-cash-return/':                '2026-12-04',
-  'https://solverspro.com/blog/top-5-free-online-pdf-tools/':                                 '2026-07-01',
-  'https://solverspro.com/blog/how-to-convert-json-to-python-java-go-csharp/':                '2026-07-22',
-  'https://solverspro.com/blog/ip-subnet-calculator-beginners-guide/':                       '2026-07-22',
-  'https://solverspro.com/blog/mortgage-vs-simple-vs-compound-interest-calculators/':         '2026-07-22',
-  'https://solverspro.com/blog/how-to-merge-split-and-protect-pdfs-online/':                  '2026-07-22',
-  'https://solverspro.com/blog/bmi-vs-tdee-understanding-your-health-metrics/':               '2026-07-22',
-  'https://solverspro.com/blog/10-developer-tools-every-frontend-engineer-should-bookmark/': '2026-07-22',
-  'https://solverspro.com/blog/how-to-convert-currency-accurately/':                           '2026-07-22',
-  'https://solverspro.com/blog/how-to-calculate-board-feet-for-lumber-projects/':             '2026-07-27',
-  'https://solverspro.com/blog/concrete-slab-calculator-how-much-concrete-do-you-need/':     '2026-07-30',
-  'https://solverspro.com/blog/introducing-solverspro-network-radar/':                        '2026-10-25',
-  'https://solverspro.com/blog/best-financial-calculator-vendors-for-smbs/':                  '2026-10-26',
-  'https://solverspro.com/blog/how-solverspro-is-optimized-for-ai-search-geo/':               '2026-10-27',
-  'https://solverspro.com/blog/live-weather-radar-jitter-and-bufferbloat-tools/':             '2026-12-01',
+  'https://solverspro.com/blog/10-developer-tools-every-frontend-engineer-should-bookmark/': '2026-07-11',
+  'https://solverspro.com/blog/how-to-merge-split-and-protect-pdfs-online/':                  '2026-07-14',
+  'https://solverspro.com/blog/how-to-convert-json-to-python-java-go-csharp/':                '2026-07-17',
+  'https://solverspro.com/blog/ip-subnet-calculator-beginners-guide/':                       '2026-07-21',
+  'https://solverspro.com/blog/bmi-vs-tdee-understanding-your-health-metrics/':               '2026-07-24',
+  'https://solverspro.com/blog/mortgage-vs-simple-vs-compound-interest-calculators/':         '2026-07-29',
+  'https://solverspro.com/blog/how-to-convert-currency-accurately/':                           '2026-08-05',
+  'https://solverspro.com/blog/how-to-calculate-board-feet-for-lumber-projects/':             '2026-08-12',
+  'https://solverspro.com/blog/concrete-slab-calculator-how-much-concrete-do-you-need/':     '2026-08-19',
+  'https://solverspro.com/blog/introducing-solverspro-network-radar/':                        '2026-09-28',
+  'https://solverspro.com/blog/best-financial-calculator-vendors-for-smbs/':                  '2026-10-10',
+  'https://solverspro.com/blog/live-weather-radar-jitter-and-bufferbloat-tools/':             '2026-11-18',
 };
+
+// Pages carrying robots="noindex, follow" must be excluded from XML sitemaps
+const NOINDEX_PATHS = new Set([
+  '/dashboard/',
+  '/404/',
+  // Self-promotional / release-note blog posts excluded from search indexation
+  '/blog/how-solverspro-is-optimized-for-ai-search-geo/',
+  '/blog/80-free-online-tools-in-one-place/',
+  '/blog/solverspro-update-speed-test-and-pdf-tools/',
+  '/blog/top-5-free-online-pdf-tools/',
+  '/blog/developer-and-math-solver-tools-guide/',
+  // Micro-variant utility clones kept accessible to users via navigation, excluded from search index
+  '/developer/csv-escape/',
+  '/developer/html-escape/',
+  '/developer/json-escape/',
+  '/developer/sql-escape/',
+  '/developer/xml-escape/',
+  '/developer/xml-csv/',
+  '/developer/xml-yaml/',
+  '/developer/xml-diff/',
+  '/developer/json-to-csharp/',
+  '/developer/json-to-go/',
+  '/developer/json-to-java/',
+  '/pdf/pdf-split-pages/',
+  '/pdf/pdf-preflight/',
+  '/text/lorem-ipsum/',
+  '/text/morse-code/',
+  '/text/number-to-words/',
+]);
 
 // ---------------------------------------------------------------------------
 // Priority + changefreq mapping by URL pattern
@@ -197,9 +221,12 @@ export default defineConfig({
   output: 'static',
   integrations: [
     sitemap({
-      // Exclude private local-storage dashboard from sitemap
-      filter: (page) =>
-        !page.includes('/dashboard'),
+      // Exclude private dashboard and all noindex pages from XML sitemap
+      filter: (page) => {
+        const rel = page.replace('https://solverspro.com', '');
+        const norm = rel.endsWith('/') ? rel : `${rel}/`;
+        return !NOINDEX_PATHS.has(norm);
+      },
 
       serialize(item) {
         // Use the per-URL date if available; otherwise omit lastmod rather

@@ -9,7 +9,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import InputField from '../../components/InputField.astro';
 import SelectField from '../../components/SelectField.astro';
 import CalculateButton from '../../components/CalculateButton.astro';
-import FAQAccordion from '../../components/FAQAccordion.astro';
+import ToolFAQ from '../../components/ToolFAQ.astro';
 import SaveResultButton from '../../components/SaveResultButton.astro';
 
 const schema = {
@@ -136,6 +136,8 @@ const faqItems = [
           <p class="text-white">ROI = (Net Profit / Amount Invested) × 100</p>
           <p class="text-white mt-2">Annualized ROI = [(1 + ROI/100) ^ (1/Years) - 1] × 100</p>
         </div>
+      </div>
+
       <!-- Reference Table -->
       <div class="result-surface mb-12 p-6 md:p-8 bg-[#0d0d14] border border-white/[0.06] rounded-xl max-w-3xl mx-auto">
         <h2 class="text-2xl font-bold text-white mb-4">Historical Asset Class ROI Benchmarks</h2>
@@ -180,12 +182,38 @@ const faqItems = [
         </div>
       </div>
 
-      <div class="mb-12 max-w-3xl mx-auto">
-        <h2 class="text-2xl font-bold text-white mb-6">Frequently Asked Questions</h2>
-        <FAQAccordion items={faqItems} />
+      <!-- Worked Financial Examples & Metric Comparison -->
+      <div class="mb-12 max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-6 bg-[#0d0d14] border border-white/[0.06] rounded-xl">
+          <h2 class="text-lg font-bold text-white mb-3">Worked Example: Total vs. Annualized ROI</h2>
+          <p class="text-sm text-zinc-400 leading-relaxed mb-3">
+            Suppose you invest <strong class="text-white">$10,000</strong> into an index fund and sell it <strong class="text-white">3 years</strong> later for <strong class="text-white">$13,310</strong> (after brokerage fees):
+          </p>
+          <ul class="space-y-2 text-xs text-zinc-300 font-mono bg-white/[0.02] p-3.5 rounded-lg border border-white/[0.05]">
+            <li>Net Profit = $13,310 − $10,000 = <span class="text-[#2dd4bf]">$3,310</span></li>
+            <li>Total ROI = ($3,310 / $10,000) × 100 = <span class="text-white">33.10%</span></li>
+            <li>Annualized ROI = (1.331^(1/3) − 1) × 100 = <span class="text-[#2dd4bf]">10.00%/yr</span></li>
+          </ul>
+          <p class="text-xs text-zinc-400 leading-relaxed mt-3">
+            Notice that annualized ROI (`10.00%`) is lower than a naive division (`33.10% / 3 = 11.03%`) because annual returns compound geometrically over multi-year holding periods.
+          </p>
+        </div>
+
+        <div class="p-6 bg-[#0d0d14] border border-white/[0.06] rounded-xl">
+          <h2 class="text-lg font-bold text-white mb-3">ROI vs. CAGR vs. Cash-on-Cash Return</h2>
+          <ul class="space-y-2.5 text-sm text-zinc-400 leading-relaxed">
+            <li><strong class="text-white">Total ROI:</strong> Best for single-period capital projects, ad-spend campaigns, or quick flips where holding duration is under 12 months.</li>
+            <li><strong class="text-white">Annualized ROI (CAGR):</strong> Essential when comparing two investments held for different durations (e.g., a 25% gain in 18 months vs. a 40% gain over 4 years).</li>
+            <li><strong class="text-white">Cash-on-Cash Return:</strong> For leveraged real estate with mortgages, pair total ROI with our <a href="/finance/cash-on-cash-return/" class="text-[#2dd4bf] hover:underline">Cash-on-Cash Return Calculator</a> to measure annual pre-tax cash flow relative to actual out-of-pocket down payment.</li>
+          </ul>
+        </div>
       </div>
-      <ToolShare title="ROI Calculator" url="https://solverspro.com/finance/roi-calculator" />
-      <SimilarTools category="finance" currentPath="/finance/roi-calculator" />
+
+      <div class="mb-12 max-w-3xl mx-auto">
+        <ToolFAQ faqs={faqItems} />
+      </div>
+      <ToolShare title="ROI Calculator" url="https://solverspro.com/finance/roi-calculator/" />
+      <SimilarTools category="finance" currentPath="/finance/roi-calculator/" />
     
 
     </div>

@@ -18,7 +18,7 @@ interface Props {
 
 const {
   title = 'SolversPro — Solve Anything. Instantly.',
-  description = 'Free problem solvers for finance, health, math, and trades. No signup. No ads. 100% private.',
+  description = 'Free browser-based calculators, developer utilities, PDF processors, and network tools for finance, health, math, and trades. No signup. 100% client-side privacy.',
   canonical,
   ogImage = '/og-image.png',
   ogType,
@@ -30,7 +30,8 @@ const {
 
 const customSchema = schema || jsonLd;
 
-const cleanCurrentUrl = `${Astro.url.origin}${Astro.url.pathname}`;
+const prodOrigin = Astro.site ? Astro.site.origin : 'https://solverspro.com';
+const cleanCurrentUrl = `${prodOrigin}${Astro.url.pathname}`;
 const rawCanonical = canonical || cleanCurrentUrl;
 const canonicalUrl = rawCanonical.endsWith('/') || /\.[a-z0-9]+$/i.test(rawCanonical)
   ? rawCanonical
@@ -205,18 +206,16 @@ const siteGraphSchema = {
         'height': 512,
       },
       'sameAs': [
-        'https://twitter.com/solverspro_com',
-        'https://github.com/solverspro',
+        'https://x.com/solverspro_com',
+        'https://github.com/raojee/SolversPro',
       ],
-      ...(isHomePage ? {
-        'contactPoint': {
-          '@type': 'ContactPoint',
-          'email': 'support@solverspro.com',
-          'contactType': 'customer support',
-          'areaServed': 'Worldwide',
-          'availableLanguage': 'English',
-        },
-      } : {}),
+      'contactPoint': {
+        '@type': 'ContactPoint',
+        'email': 'support@solverspro.com',
+        'contactType': 'customer support',
+        'areaServed': 'Worldwide',
+        'availableLanguage': 'English',
+      },
     },
     {
       '@type': 'WebSite',

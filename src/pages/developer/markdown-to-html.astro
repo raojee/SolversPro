@@ -170,6 +170,22 @@ This is a **markdown** preview.
         </div>
       </div>
 
+      <!-- CommonMark vs GFM & XSS Sanitization Notes -->
+      <div class="mt-10 w-full max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.08] rounded-xl p-6">
+          <h2 class="text-lg font-bold text-white mb-3">CommonMark vs. GitHub Flavored Markdown (GFM)</h2>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            Core CommonMark standardizes headings, emphasis, blockquotes, lists, and fenced code blocks across parsers. GitHub Flavored Markdown extends CommonMark with pipe-delimited `<table>` grids, `- [x]` interactive task lists, `~~strikethrough~~` (`<del>`), and automatic bare-URL linking—ideal for technical READMEs, static site blogs, and CMS migrations.
+          </p>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.08] rounded-xl p-6">
+          <h2 class="text-lg font-bold text-white mb-3">Production HTML Output &amp; XSS Safety</h2>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            Because the Markdown specification permits inline raw HTML tags, rendering untrusted user-submitted Markdown directly into the DOM can expose applications to Cross-Site Scripting (`XSS`) via `javascript:` links or inline event handlers. Always pass untrusted HTML output through an allowlist sanitizer such as `DOMPurify` before injecting it into production web pages.
+          </p>
+        </div>
+      </div>
+
       <!-- FAQ Section with Schema.org JSON-LD -->
       <ToolFAQ faqs={[
         { question: "Does this Markdown converter support GitHub Flavored Markdown (GFM)?", answer: "Yes. The converter supports standard GFM extensions including task lists, autolinked URLs, strikethrough text, and tabular Markdown." },
@@ -177,8 +193,8 @@ This is a **markdown** preview.
         { question: "Can I preview the visual output and copy the raw HTML code?", answer: "Yes. You can switch between the Raw HTML Code tab to copy source markup and the Preview tab for immediate rendered visual inspection." }
       ]} />
 
-      <ToolShare title="Markdown to HTML Converter" url="https://solverspro.com/developer/markdown-to-html" />
-      <SimilarTools category="developer" currentPath="/developer/markdown-to-html" />
+      <ToolShare title="Markdown to HTML Converter" url="https://solverspro.com/developer/markdown-to-html/" />
+      <SimilarTools category="developer" currentPath="/developer/markdown-to-html/" />
     </div>
   </main>
   <Footer />

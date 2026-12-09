@@ -142,14 +142,31 @@ const schema = {
         </div>
       </div>
 
+      <!-- Base64 Overhead Math & Security Caveats -->
+      <div class="mt-10 w-full max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.08] rounded-xl p-6">
+          <h2 class="text-lg font-bold text-white mb-3">3-Byte to 4-Character Padding &amp; Size Overhead</h2>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            RFC 4648 Base64 groups every three 8-bit input bytes (`24 bits`) into four 6-bit indices (`4 × 6 = 24 bits`). Because 3 bytes expand into 4 ASCII characters, Base64 increases payload size by approximately <strong class="text-zinc-200">33.3%</strong> (`4/3 × n`, rounded up to a multiple of 4 using `=` padding when `n mod 3 ≠ 0`).
+          </p>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.08] rounded-xl p-6">
+          <h2 class="text-lg font-bold text-white mb-3">Encoding vs. Encryption &amp; UTF-8 Safety</h2>
+          <ul class="space-y-2 text-sm text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Not encryption:</strong> Base64 offers zero confidentiality—anyone can decode HTTP Basic Auth headers or data URIs instantaneously.</li>
+            <li><strong class="text-zinc-200">Unicode-safe pipeline:</strong> Native browser <code class="font-mono text-rose-400">btoa()</code> throws a `DOMException` on multi-byte Unicode characters; our encoder converts text through `TextEncoder` UTF-8 bytes first so non-Latin scripts and emojis round-trip cleanly.</li>
+          </ul>
+        </div>
+      </div>
+
       <ToolFAQ faqs={[
         { question: "What is Base64 encoding used for?", answer: "Base64 is used to encode binary data into a text-based format. Developers commonly use it to embed images in CSS/HTML or to pass data safely in URLs and JSON payloads." },
         { question: "Is this Base64 converter secure?", answer: "Yes! All encoding and decoding operations happen locally via your browser's native JavaScript APIs. We never send your text or data over the network." },
         { question: "Does this tool support UTF-8 characters?", answer: "Yes, our converter automatically handles UTF-8 encoding so you can safely convert text containing emojis and special characters to Base64." }
       ]} />
 
-      <ToolShare title="Base64 Encoder & Decoder" url="https://solverspro.com/developer/base64-converter" />
-      <SimilarTools category="developer" currentPath="/developer/base64-converter" />
+      <ToolShare title="Base64 Encoder & Decoder" url="https://solverspro.com/developer/base64-converter/" />
+      <SimilarTools category="developer" currentPath="/developer/base64-converter/" />
     </div>
   </main>
   <Footer />
