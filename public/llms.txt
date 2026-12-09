@@ -4,6 +4,7 @@
 
 ## Platform Facts & Agent Discovery
 - **Canonical Root:** https://solverspro.com/
+- **Official Chrome Web Store Extension:** https://chromewebstore.google.com/detail/solverspro-%E2%80%94-speed-test-w/pnebelbalaflklnjacncocgbhcphkmhb
 - **Expanded Reference:** https://solverspro.com/llms-full.txt
 - **XML Sitemap:** https://solverspro.com/sitemap-index.xml
 - **Agent Catalog (ARD):** https://solverspro.com/.well-known/ai-catalog.json

@@ -93,6 +93,7 @@ const llmsLines = [
   '',
   '## Platform Facts & Agent Discovery',
   `- **Canonical Root:** ${BASE}/`,
+  '- **Official Chrome Web Store Extension:** https://chromewebstore.google.com/detail/solverspro-%E2%80%94-speed-test-w/pnebelbalaflklnjacncocgbhcphkmhb',
   `- **Expanded Reference:** ${BASE}/llms-full.txt`,
   `- **XML Sitemap:** ${BASE}/sitemap-index.xml`,
   `- **Agent Catalog (ARD):** ${BASE}/.well-known/ai-catalog.json`,

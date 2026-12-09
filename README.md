@@ -9,6 +9,7 @@
 **Solve Anything. Instantly. 100% Client-Side Browser Tools for Developers, Engineers, Analysts & Creators — Zero Sign-Ups, Zero File Uploads.**
 
 [![Live Platform](https://img.shields.io/badge/Live_Platform-solverspro.com-ff6b35?style=for-the-badge&logo=cloudflare&logoColor=white)](https://solverspro.com/)
+[![Chrome Web Store](https://img.shields.io/badge/Chrome_Extension-Install_Free-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/solverspro-%E2%80%94-speed-test-w/pnebelbalaflklnjacncocgbhcphkmhb)
 [![Speed Test](https://img.shields.io/badge/Speed_Test-speed.solverspro.com-2dd4bf?style=for-the-badge)](https://speed.solverspro.com/)
 [![Tools Suite](https://img.shields.io/badge/Suite-90%2B_Browser_Tools-3b82f6?style=for-the-badge)](https://solverspro.com/all-tools/)
 [![Privacy](https://img.shields.io/badge/Privacy-100%25_Client--Side-10b981?style=for-the-badge)](https://solverspro.com/privacy/)
@@ -187,6 +188,7 @@ GEMINI_API_KEY=your_google_ai_studio_key_here
 ## Connect with SolversPro
 
 - **Official Website:** [https://solverspro.com/](https://solverspro.com/)
+- **Official Chrome Extension:** [Install Free from Chrome Web Store](https://chromewebstore.google.com/detail/solverspro-%E2%80%94-speed-test-w/pnebelbalaflklnjacncocgbhcphkmhb)
 - **All 90+ Tools Directory:** [https://solverspro.com/all-tools/](https://solverspro.com/all-tools/)
 - **Edge Speed Test:** [https://speed.solverspro.com/](https://speed.solverspro.com/)
 - **Documentation & Guides:** [https://solverspro.com/docs/](https://solverspro.com/docs/) · [Blog](https://solverspro.com/blog/)
