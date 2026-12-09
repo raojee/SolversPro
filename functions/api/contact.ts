@@ -54,13 +54,14 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
       return Response.json({ success: false, error: 'Please provide a message of at least 10 characters.' }, { status: 400 });
     }
 
-    // 1. Deliver via Web3Forms if configured in Cloudflare environment
-    if (env.WEB3FORMS_ACCESS_KEY) {
+    // 1. Deliver via Web3Forms
+    const web3Key = env.WEB3FORMS_ACCESS_KEY || '659c8998-2aaa-46fd-8d0f-d11cbed64517';
+    if (web3Key) {
       const upstream = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          access_key: env.WEB3FORMS_ACCESS_KEY,
+          access_key: web3Key,
           subject: `[SolversPro ${topic}] Message from ${name}`,
           from_name: 'SolversPro Contact Form',
           name,
