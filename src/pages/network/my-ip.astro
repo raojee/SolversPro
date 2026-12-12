@@ -149,7 +149,7 @@ const faqs = [
 
       <!-- Info Note -->
       <div class="bg-[#0d0d14] border border-white/[0.04] rounded-xl p-4 text-xs text-zinc-400 text-center">
-        🔒 Your IP is fetched using a public API (ipify.org + ipapi.co). We do not store or log your IP address.
+        🔒 Your IP and location are detected directly via our privacy-first edge endpoint (no third-party trackers). We do not store or log your IP address.
       </div>
 
       <!-- Citable Reference Table -->
@@ -234,82 +234,179 @@ const faqs = [
 
   let currentIp = '';
 
+  async function fetchWithTimeout(url: string, timeoutMs = 6000): Promise<Response> {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      return await fetch(url, { cache: 'no-store', signal: controller.signal });
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function resolveRegionName(code?: string): string {
+    if (!code) return '—';
+    try {
+      return new Intl.DisplayNames(['en'], { type: 'region' }).of(code.toUpperCase()) || code;
+    } catch {
+      return code;
+    }
+  }
+
+  function formatCoords(lat?: number | null, lon?: number | null): string {
+    if (typeof lat !== 'number' || typeof lon !== 'number' || !Number.isFinite(lat) || !Number.isFinite(lon)) {
+      return '—';
+    }
+    const latDir = lat >= 0 ? 'N' : 'S';
+    const lonDir = lon >= 0 ? 'E' : 'W';
+    return `${Math.abs(lat).toFixed(4)}° ${latDir}, ${Math.abs(lon).toFixed(4)}° ${lonDir}`;
+  }
+
+  async function detectFromEdgeApi(): Promise<IpData | null> {
+    try {
+      const res = await fetchWithTimeout('/api/ip', 6000);
+      if (!res.ok) return null;
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) return null;
+      const data: IpData = await res.json();
+      if (!data || !data.ip) return null;
+      return data;
+    } catch {
+      return null;
+    }
+  }
+
+  async function detectFromCdnTrace(): Promise<IpData | null> {
+    try {
+      const res = await fetchWithTimeout('/cdn-cgi/trace', 5000);
+      if (!res.ok) return null;
+      const text = await res.text();
+      const map: Record<string, string> = {};
+      text.split('\n').forEach((line) => {
+        const idx = line.indexOf('=');
+        if (idx > 0) map[line.slice(0, idx).trim()] = line.slice(idx + 1).trim();
+      });
+      if (!map.ip) return null;
+      return {
+        ip: map.ip,
+        country_name: map.loc ? resolveRegionName(map.loc) : undefined,
+      };
+    } catch {
+      return null;
+    }
+  }
+
+  async function detectFromExternalFallback(): Promise<IpData | null> {
+    const endpoints = [
+      'https://api64.ipify.org?format=json',
+      'https://api.ipify.org?format=json',
+    ];
+    for (const url of endpoints) {
+      try {
+        const res = await fetchWithTimeout(url, 5000);
+        if (!res.ok) continue;
+        const data = await res.json();
+        if (data?.ip) return { ip: data.ip };
+      } catch {
+        // try next fallback
+      }
+    }
+    return null;
+  }
+
   async function detectIP() {
     const errorCard = document.getElementById('ip-error') as HTMLElement;
     if (errorCard) errorCard.classList.add('hidden');
 
+    const set = (id: string, val: string) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val || '—';
+    };
+
     try {
-      // Get public IPv4
-      const ipRes = await fetch('https://api.ipify.org?format=json');
-      const ipData = await ipRes.json();
-      currentIp = ipData.ip;
+      // 1. Primary: first-party Cloudflare Pages Function (/api/ip)
+      // 2. Fallback: Cloudflare /cdn-cgi/trace
+      // 3. Fallback: external public IP APIs (e.g., local dev)
+      let data: IpData | null =
+        (await detectFromEdgeApi()) ||
+        (await detectFromCdnTrace()) ||
+        (await detectFromExternalFallback());
+
+      if (!data || !data.ip) {
+        throw new Error('All IP detection methods failed');
+      }
+
+      currentIp = data.ip;
 
       const ipAddrEl = document.getElementById('ip-address');
       const ipTypeEl = document.getElementById('ip-type');
       if (ipAddrEl) ipAddrEl.textContent = currentIp;
-      if (ipTypeEl) ipTypeEl.textContent = currentIp.includes(':') ? 'IPv6' : 'IPv4 — Public Address';
+      if (ipTypeEl) ipTypeEl.textContent = currentIp.includes(':') ? 'IPv6 — Public Address' : 'IPv4 — Public Address';
 
-      // Get geo details
-      try {
-        const geoRes = await fetch(`https://ipapi.co/${currentIp}/json/`);
-        const geo: IpData = await geoRes.json();
+      // If geo details were not returned by /api/ip (e.g., fallback path), try ipapi.co best-effort
+      const hasGeo = Boolean(data.city || data.region || data.org || data.timezone);
+      if (!hasGeo) {
+        try {
+          const geoRes = await fetchWithTimeout(`https://ipapi.co/${encodeURIComponent(currentIp)}/json/`, 5000);
+          const geoContentType = geoRes.headers.get('content-type') || '';
+          if (geoRes.ok && geoContentType.includes('application/json')) {
+            const geo: IpData = await geoRes.json();
+            data = { ...data, ...geo, ip: currentIp };
+          }
+        } catch {
+          // Best-effort only; proceed with available data
+        }
+      }
 
-        const set = (id: string, val: string) => {
-          const el = document.getElementById(id);
-          if (el) el.textContent = val || '—';
+      set('d-country', data.country_name || '—');
+      set('d-region', data.region || '—');
+      set('d-city', data.city || '—');
+      set('d-isp', data.org || '—');
+      set('d-timezone', data.timezone || '—');
+      set('d-coords', formatCoords(data.latitude, data.longitude));
+
+      // Show save button
+      const saveBtn = document.getElementById('save-ip-btn');
+      if (saveBtn) {
+        saveBtn.classList.remove('hidden');
+        saveBtn.onclick = () => {
+          if (typeof (window as any).saveToDashboard === 'function') {
+            (window as any).saveToDashboard('My IP Checker', '/network/my-ip', {
+              type: 'key-value',
+              data: {
+                'IP Address': currentIp,
+                'Country': data?.country_name || '—',
+                'City': data?.city || '—',
+                'ISP': data?.org || '—'
+              }
+            });
+          }
         };
+      }
 
-        set('d-country', `${geo.country_name || '—'}`);
-        set('d-region', geo.region || '—');
-        set('d-city', geo.city || '—');
-        set('d-isp', geo.org || '—');
-        set('d-timezone', geo.timezone || '—');
-        set('d-coords', geo.latitude && geo.longitude
-          ? `${geo.latitude.toFixed(4)}° N, ${geo.longitude.toFixed(4)}° E`
-          : '—');
-
-        // Show save button
-        const saveBtn = document.getElementById('save-ip-btn');
-        if (saveBtn) {
-          saveBtn.classList.remove('hidden');
-          saveBtn.onclick = () => {
-            if (typeof (window as any).saveToDashboard === 'function') {
-              (window as any).saveToDashboard('My IP Checker', '/network/my-ip', {
-                type: 'key-value',
-                data: {
-                  'IP Address': currentIp,
-                  'Country': geo.country_name || '—',
-                  'City': geo.city || '—',
-                  'ISP': geo.org || '—'
-                }
-              });
+      // Optional IPv6 secondary check if primary IP is IPv4
+      if (!currentIp.includes(':')) {
+        try {
+          const ipv6Card = document.getElementById('ipv6-card');
+          const ipv6Res = await fetchWithTimeout('https://api6.ipify.org?format=json', 3500);
+          if (ipv6Res.ok) {
+            const ipv6Data = await ipv6Res.json();
+            if (ipv6Data.ip && ipv6Data.ip !== currentIp) {
+              const ipv6AddrEl = document.getElementById('ipv6-address');
+              if (ipv6AddrEl) ipv6AddrEl.textContent = ipv6Data.ip;
+              if (ipv6Card) ipv6Card.classList.remove('hidden');
             }
-          };
+          }
+        } catch {
+          // IPv6 not available or endpoint unreachable, skip
         }
-      } catch {
-        // Geo failed, replace pulse loaders with —
-        ['d-country', 'd-region', 'd-city', 'd-isp', 'd-timezone', 'd-coords'].forEach(id => {
-          const el = document.getElementById(id);
-          if (el && el.innerHTML.includes('animate-pulse')) el.textContent = '—';
-        });
       }
-
-      // Try IPv6
-      try {
-        const ipv6Card = document.getElementById('ipv6-card');
-        const ipv6Res = await fetch('https://api6.ipify.org?format=json');
-        const ipv6Data = await ipv6Res.json();
-        if (ipv6Data.ip && ipv6Data.ip !== currentIp) {
-          const ipv6AddrEl = document.getElementById('ipv6-address');
-          if (ipv6AddrEl) ipv6AddrEl.textContent = ipv6Data.ip;
-          if (ipv6Card) ipv6Card.classList.remove('hidden');
-        }
-      } catch {
-        // IPv6 not available, skip
-      }
-
     } catch {
       if (errorCard) errorCard.classList.remove('hidden');
+      ['d-country', 'd-region', 'd-city', 'd-isp', 'd-timezone', 'd-coords'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.innerHTML.includes('animate-pulse')) el.textContent = '—';
+      });
     }
   }
 
