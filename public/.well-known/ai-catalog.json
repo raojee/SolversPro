@@ -3,7 +3,7 @@
   "host": {
     "displayName": "SolversPro",
     "identifier": "did:web:solverspro.com",
-    "documentationUrl": "https://solverspro.com/docs",
+    "documentationUrl": "https://solverspro.com/docs/",
     "logoUrl": "https://solverspro.com/favicon.svg"
   },
   "entries": [

@@ -3,7 +3,7 @@ name: developer-tools
 description: Format, validate, and convert developer data formats including JSON, XML, YAML, Base64, and JWTs using SolversPro.
 version: 1.0.0
 author: SolversPro Team
-homepage: https://solverspro.com/developer
+homepage: https://solverspro.com/developer/
 license: MIT
 ---
 

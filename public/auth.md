@@ -3,7 +3,7 @@ title: SolversPro Agent Authentication & Registration
 version: 1.0.0
 last_updated: 2026-09-15
 issuer: https://solverspro.com
-docs: https://solverspro.com/docs
+docs: https://solverspro.com/docs/
 contact: support@solverspro.com
 ---
 
@@ -52,7 +52,7 @@ Authorization: Bearer <TOKEN_OR_API_KEY>
 
 ### Obtaining Credentials
 To register an agent or request increased rate limits:
-1. Visit [SolversPro Contact](https://solverspro.com/contact) or [Documentation](https://solverspro.com/docs).
+1. Visit [SolversPro Contact](https://solverspro.com/contact/) or [Documentation](https://solverspro.com/docs/).
 2. For open automated agent testing, free tier requests are permitted without registration subject to fair-use rate limiting (60 requests/minute per IP).
 
 ## Supported Scopes
