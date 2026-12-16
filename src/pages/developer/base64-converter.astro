@@ -147,14 +147,14 @@ const schema = {
         <div class="bg-[#0d0d14] border border-white/[0.08] rounded-xl p-6">
           <h2 class="text-lg font-bold text-white mb-3">3-Byte to 4-Character Padding &amp; Size Overhead</h2>
           <p class="text-sm text-zinc-400 leading-relaxed">
-            RFC 4648 Base64 groups every three 8-bit input bytes (`24 bits`) into four 6-bit indices (`4 × 6 = 24 bits`). Because 3 bytes expand into 4 ASCII characters, Base64 increases payload size by approximately <strong class="text-zinc-200">33.3%</strong> (`4/3 × n`, rounded up to a multiple of 4 using `=` padding when `n mod 3 ≠ 0`).
+            RFC 4648 Base64 groups every three 8-bit input bytes (<code>24 bits</code>) into four 6-bit indices (<code>4 × 6 = 24 bits</code>). Because 3 bytes expand into 4 ASCII characters, Base64 increases payload size by approximately <strong class="text-zinc-200">33.3%</strong> (<code>4/3 × n</code>, rounded up to a multiple of 4 using <code>=</code> padding when <code>n mod 3 ≠ 0</code>).
           </p>
         </div>
         <div class="bg-[#0d0d14] border border-white/[0.08] rounded-xl p-6">
           <h2 class="text-lg font-bold text-white mb-3">Encoding vs. Encryption &amp; UTF-8 Safety</h2>
           <ul class="space-y-2 text-sm text-zinc-400 leading-relaxed">
             <li><strong class="text-zinc-200">Not encryption:</strong> Base64 offers zero confidentiality—anyone can decode HTTP Basic Auth headers or data URIs instantaneously.</li>
-            <li><strong class="text-zinc-200">Unicode-safe pipeline:</strong> Native browser <code class="font-mono text-rose-400">btoa()</code> throws a `DOMException` on multi-byte Unicode characters; our encoder converts text through `TextEncoder` UTF-8 bytes first so non-Latin scripts and emojis round-trip cleanly.</li>
+            <li><strong class="text-zinc-200">Unicode-safe pipeline:</strong> Native browser <code class="font-mono text-rose-400">btoa()</code> throws a <code>DOMException</code> on multi-byte Unicode characters; our encoder converts text through <code>TextEncoder</code> UTF-8 bytes first so non-Latin scripts and emojis round-trip cleanly.</li>
           </ul>
         </div>
       </div>

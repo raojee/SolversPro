@@ -175,13 +175,13 @@ This is a **markdown** preview.
         <div class="bg-[#0d0d14] border border-white/[0.08] rounded-xl p-6">
           <h2 class="text-lg font-bold text-white mb-3">CommonMark vs. GitHub Flavored Markdown (GFM)</h2>
           <p class="text-sm text-zinc-400 leading-relaxed">
-            Core CommonMark standardizes headings, emphasis, blockquotes, lists, and fenced code blocks across parsers. GitHub Flavored Markdown extends CommonMark with pipe-delimited `<table>` grids, `- [x]` interactive task lists, `~~strikethrough~~` (`<del>`), and automatic bare-URL linking—ideal for technical READMEs, static site blogs, and CMS migrations.
+            Core CommonMark standardizes headings, emphasis, blockquotes, lists, and fenced code blocks across parsers. GitHub Flavored Markdown extends CommonMark with pipe-delimited <code>&lt;table&gt;</code> grids, <code>- [x]</code> interactive task lists, <code>~~strikethrough~~</code> (<code>&lt;del&gt;</code>), and automatic bare-URL linking—ideal for technical READMEs, static site blogs, and CMS migrations.
           </p>
         </div>
         <div class="bg-[#0d0d14] border border-white/[0.08] rounded-xl p-6">
           <h2 class="text-lg font-bold text-white mb-3">Production HTML Output &amp; XSS Safety</h2>
           <p class="text-sm text-zinc-400 leading-relaxed">
-            Because the Markdown specification permits inline raw HTML tags, rendering untrusted user-submitted Markdown directly into the DOM can expose applications to Cross-Site Scripting (`XSS`) via `javascript:` links or inline event handlers. Always pass untrusted HTML output through an allowlist sanitizer such as `DOMPurify` before injecting it into production web pages.
+            Because the Markdown specification permits inline raw HTML tags, rendering untrusted user-submitted Markdown directly into the DOM can expose applications to Cross-Site Scripting (<code>XSS</code>) via <code>javascript:</code> links or inline event handlers. Always pass untrusted HTML output through an allowlist sanitizer such as <code>DOMPurify</code> before injecting it into production web pages.
           </p>
         </div>
       </div>

@@ -207,13 +207,13 @@ const schema = {
         <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
           <h2 class="text-base font-bold text-white mb-3">10-Digit Seconds vs. 13-Digit Milliseconds</h2>
           <p class="text-xs text-zinc-400 leading-relaxed">
-            POSIX systems, JWT `exp`/`iat` claims, Python `time.time()`, and Go/PHP Unix functions use <strong class="text-zinc-200">10-digit seconds</strong> (e.g., `1765248000`), whereas JavaScript `Date.now()` and Java `System.currentTimeMillis()` emit <strong class="text-zinc-200">13-digit milliseconds</strong> (`1765248000000`). Treating milliseconds as seconds shifts dates thousands of years into the future—our converter auto-detects both precisions.
+            POSIX systems, JWT <code>exp</code>/<code>iat</code> claims, Python <code>time.time()</code>, and Go/PHP Unix functions use <strong class="text-zinc-200">10-digit seconds</strong> (e.g., <code>1765248000</code>), whereas JavaScript <code>Date.now()</code> and Java <code>System.currentTimeMillis()</code> emit <strong class="text-zinc-200">13-digit milliseconds</strong> (<code>1765248000000</code>). Treating milliseconds as seconds shifts dates thousands of years into the future—our converter auto-detects both precisions.
           </p>
         </div>
         <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
-          <h2 class="text-base font-bold text-white mb-3">UTC Storage &amp; The Year 2038 Overflow (`Y2K38`)</h2>
+          <h2 class="text-base font-bold text-white mb-3">UTC Storage &amp; The Year 2038 Overflow (Y2K38)</h2>
           <p class="text-xs text-zinc-400 leading-relaxed">
-            Unix timestamps are timezone-independent offsets from `1970-01-01T00:00:00Z`. Legacy schemas storing epoch seconds in a signed 32-bit integer (`INT32`, max `2,147,483,647`) overflow on <strong class="text-zinc-200">January 19, 2038 at 03:14:07 UTC</strong>. Modern databases and APIs should store timestamps as 64-bit `BIGINT` values or ISO 8601 `TIMESTAMPTZ` columns.
+            Unix timestamps are timezone-independent offsets from <code>1970-01-01T00:00:00Z</code>. Legacy schemas storing epoch seconds in a signed 32-bit integer (<code>INT32</code>, max <code>2,147,483,647</code>) overflow on <strong class="text-zinc-200">January 19, 2038 at 03:14:07 UTC</strong>. Modern databases and APIs should store timestamps as 64-bit <code>BIGINT</code> values or ISO 8601 <code>TIMESTAMPTZ</code> columns.
           </p>
         </div>
       </div>

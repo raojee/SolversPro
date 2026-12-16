@@ -168,13 +168,13 @@ const schema = {
         <div class="bg-[#0d0d14] border border-white/[0.08] rounded-xl p-6">
           <h2 class="text-lg font-bold text-white mb-3">Anatomy of an RFC 7519 JSON Web Token</h2>
           <p class="text-sm text-zinc-400 leading-relaxed">
-            A compact JWS token consists of three dot-separated <code class="text-[#2dd4bf] font-mono">Base64URL</code> segments (<code class="font-mono text-zinc-200">header.payload.signature</code>). Unlike standard Base64, Base64URL replaces `+` with `-`, `/` with `_`, and strips trailing `=` padding so tokens travel safely in HTTP `Authorization: Bearer` headers and URL query parameters.
+            A compact JWS token consists of three dot-separated <code class="text-[#2dd4bf] font-mono">Base64URL</code> segments (<code class="font-mono text-zinc-200">header.payload.signature</code>). Unlike standard Base64, Base64URL replaces <code>+</code> with <code>-</code>, <code>/</code> with <code>_</code>, and strips trailing <code>=</code> padding so tokens travel safely in HTTP <code>Authorization: Bearer</code> headers and URL query parameters.
           </p>
         </div>
         <div class="bg-[#0d0d14] border border-white/[0.08] rounded-xl p-6">
           <h2 class="text-lg font-bold text-white mb-3">Decoding vs. Signature Verification</h2>
           <ul class="space-y-2 text-sm text-zinc-400 leading-relaxed">
-            <li><strong class="text-zinc-200">Inspection is not authentication:</strong> Decoding reads the cleartext JSON claims (`sub`, `exp`, `aud`, scopes), whereas backend servers must verify the cryptographic signature against the HMAC secret or RSA/ECDSA JWKS public key.</li>
+            <li><strong class="text-zinc-200">Inspection is not authentication:</strong> Decoding reads the cleartext JSON claims (<code>sub</code>, <code>exp</code>, <code>aud</code>, scopes), whereas backend servers must verify the cryptographic signature against the HMAC secret or RSA/ECDSA JWKS public key.</li>
             <li><strong class="text-zinc-200">Why client-side matters:</strong> Never paste live production bearer tokens into server-logged tools—decoding locally in your browser keeps active session tokens off third-party networks.</li>
           </ul>
         </div>
