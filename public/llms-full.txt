@@ -48,7 +48,7 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 ### Free AI Solver — Step-by-Step AI Problem Solver
 - URL: https://solverspro.com/free-ai-solver/
 - Summary: Type any math, science, or logic problem for an instant, step-by-step solution. Our free AI-powered universal solver breaks down complex problems fast.
-- Sections: How the SolversPro Free AI Solver Works | Tips for Getting the Most Accurate Step-by-Step Solutions | Product | Company | Legal
+- Sections: How the SolversPro Free AI Solver Works | Worked Examples | When to Use the AI Solver vs. Deterministic Calculators | Tips for Getting the Most Accurate Step-by-Step Solutions | Frequently Asked Questions
 
 ### Privacy Policy & Cookie Disclosures
 - URL: https://solverspro.com/privacy/
@@ -222,7 +222,7 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 ### Unix Timestamp Converter
 - URL: https://solverspro.com/developer/timestamp-converter/
 - Summary: Convert Unix timestamps to readable dates or dates to Unix timestamps. Supports seconds and milliseconds. Free and private — runs entirely in your browser.
-- Sections: Timestamp → Human Date | Human Date → Timestamp | Unix Timestamp Conversion Intervals Reference | 10-Digit Seconds vs. 13-Digit Milliseconds | UTC Storage & The Year 2038 Overflow (`Y2K38`)
+- Sections: Timestamp → Human Date | Human Date → Timestamp | Unix Timestamp Conversion Intervals Reference | 10-Digit Seconds vs. 13-Digit Milliseconds | UTC Storage & The Year 2038 Overflow (Y2K38)
 
 ### UUID v4 Generator
 - URL: https://solverspro.com/developer/uuid-generator/

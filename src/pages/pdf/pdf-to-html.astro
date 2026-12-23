@@ -192,22 +192,57 @@ const faqs = [
     const pdf = await window.pdfjsLib.getDocument({ data: buffer }).promise;
     const total = pdf.numPages;
 
+    const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     let bodyHtml = '';
     for (let i = 1; i <= total; i++) {
       statusText.textContent = `Converting page ${i} of ${total}...`;
       progressFill.style.width = `${20 + (i / total) * 75}%`;
       const page = await pdf.getPage(i);
       const content = await page.getTextContent();
-      const pageText = content.items.map(item => {
-        const s = item.str;
-        if (!s.trim()) return '';
-        return `<span style="font-size:${Math.round(item.height || 12)}px">${s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</span>`;
-      }).join(' ');
+      const items = content.items.filter(it => it.str && it.str.trim());
+      const heights = items.map(it => Math.round(it.height || 12)).sort((a, b) => a - b);
+      const medianH = heights.length ? heights[Math.floor(heights.length / 2)] : 12;
 
-      bodyHtml += `<div class="pdf-page" id="page-${i}">
-  <h2 class="page-header">Page ${i}</h2>
-  <div class="page-content">${pageText}</div>
-</div>\n`;
+      // Group text runs into visual lines by vertical Y coordinate
+      const lines = [];
+      for (const it of items) {
+        const y = Math.round((it.transform && it.transform[5]) || 0);
+        const h = Math.round(it.height || medianH);
+        const prev = lines[lines.length - 1];
+        if (prev && Math.abs(prev.y - y) <= Math.max(4, h * 0.5)) {
+          prev.text += (prev.text.endsWith(' ') ? '' : ' ') + it.str;
+          prev.maxH = Math.max(prev.maxH, h);
+        } else {
+          lines.push({ y, maxH: h, text: it.str.trim() });
+        }
+      }
+
+      // Emit semantic <h1>, <h2>, <p>, and <br> blocks based on font size and vertical spacing
+      let pageBlocks = '';
+      let paraLines = [];
+      const flushPara = () => {
+        if (!paraLines.length) return;
+        pageBlocks += `    <p>${paraLines.map(esc).join('<br>\n      ')}</p>\n`;
+        paraLines = [];
+      };
+      for (let li = 0; li < lines.length; li++) {
+        const cur = lines[li];
+        const prev = li > 0 ? lines[li - 1] : null;
+        const gap = prev ? Math.abs(prev.y - cur.y) : 0;
+        if (cur.maxH >= medianH * 1.6) {
+          flushPara();
+          pageBlocks += `    <h1>${esc(cur.text)}</h1>\n`;
+        } else if (cur.maxH >= medianH * 1.25) {
+          flushPara();
+          pageBlocks += `    <h2>${esc(cur.text)}</h2>\n`;
+        } else {
+          if (prev && gap > medianH * 1.8) flushPara();
+          paraLines.push(cur.text);
+        }
+      }
+      flushPara();
+
+      bodyHtml += `  <section class="page" id="page-${i}">\n${pageBlocks}  </section>\n`;
     }
 
     generatedHTML = `<!DOCTYPE html>
@@ -215,18 +250,17 @@ const faqs = [
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${file.name.replace('.pdf','')}</title>
+<title>${esc(file.name.replace(/\.pdf$/i, ''))}</title>
 <style>
   body { font-family: Georgia, serif; max-width: 860px; margin: 0 auto; padding: 40px 20px; color: #1a1a1a; background: #fff; line-height: 1.6; }
-  .pdf-page { margin-bottom: 48px; padding-bottom: 32px; border-bottom: 1px solid #e5e7eb; }
-  .pdf-page:last-child { border-bottom: none; }
-  .page-header { font-size: 11px; font-family: monospace; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 16px; }
-  .page-content { font-size: 14px; line-height: 1.8; }
+  section.page { margin-bottom: 48px; padding-bottom: 32px; border-bottom: 1px solid #e5e7eb; page-break-after: always; }
+  section.page:last-child { border-bottom: none; page-break-after: auto; }
+  h1, h2 { font-weight: 700; color: #111827; margin: 1.25rem 0 0.75rem; }
+  p { line-height: 1.6; margin: 1rem 0; }
 </style>
 </head>
 <body>
-${bodyHtml}
-</body>
+${bodyHtml}</body>
 </html>`;
 
     progressFill.style.width = '100%';

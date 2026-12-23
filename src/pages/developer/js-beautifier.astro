@@ -165,73 +165,132 @@ const faqs = [
   const indentSelect = document.getElementById('indent-size') as HTMLSelectElement;
 
   function formatJS(js: string, indentString: string): string {
-    let formatted = '';
-    let indentLevel = 0;
-    
-    // Very basic formatting for demonstration/simple minified code
-    // A robust solution would use an AST parser like Babel
-    js = js.replace(/\s+/g, ' ')
-           .replace(/{\s+/g, '{')
-           .replace(/}\s+/g, '}')
-           .replace(/;\s+/g, ';')
-           .replace(/,\s+/g, ',');
-           
-    let inString = false;
-    let stringChar = '';
+    // Token-aware JS formatter preserving strings, template literals, comments, and regex literals
+    let out = '';
+    let indent = 0;
+    let i = 0;
+    let parenDepth = 0;
+    let lastNonWs = '';
+    const len = js.length;
+    const regexPrevTokens = new Set(['', '(', '[', '{', ',', ';', ':', '=', '!', '?', '&', '|', '^', '~', '+', '-', '*', '%', '<', '>', '\n']);
 
-    for (let i = 0; i < js.length; i++) {
-      const char = js.charAt(i);
-      
-      if ((char === '"' || char === "'" || char === '`') && js.charAt(i-1) !== '\\') {
-         if (!inString) {
-             inString = true;
-             stringChar = char;
-         } else if (char === stringChar) {
-             inString = false;
-         }
-         formatted += char;
-         continue;
-      }
-      
-      if (inString) {
-         formatted += char;
-         continue;
+    const nl = () => {
+      out = out.replace(/[ \t]+$/, '');
+      if (out.length && !out.endsWith('\n')) out += '\n';
+      out += indentString.repeat(indent);
+    };
+
+    while (i < len) {
+      const ch = js[i];
+      const next = js[i + 1] || '';
+
+      if (ch === '/' && next === '/') {
+        const end = js.indexOf('\n', i);
+        out += end === -1 ? js.slice(i) : js.slice(i, end);
+        i = end === -1 ? len : end;
+        if (i < len) { i++; nl(); }
+        lastNonWs = '\n';
+        continue;
       }
 
-      if (char === '{' || char === '[') {
-        formatted += ' ' + char + '\n';
-        indentLevel++;
-        formatted += indentString.repeat(indentLevel);
-      } else if (char === '}' || char === ']') {
-        indentLevel = Math.max(0, indentLevel - 1);
-        formatted = formatted.trimEnd() + '\n' + indentString.repeat(indentLevel) + char;
-        // Don't add newline after closing brace if it's followed by else or catch or comma or semicolon
-        if (char === '}') {
-            const nextTokens = js.slice(i + 1).trim();
-            if (nextTokens.startsWith('else') || nextTokens.startsWith('catch')) {
-                formatted += ' ';
-            } else if (nextTokens.startsWith(',') || nextTokens.startsWith(';')) {
-                // let it fall through
-            } else {
-                formatted += '\n' + indentString.repeat(indentLevel);
-            }
-        }
-      } else if (char === ';') {
-        formatted += ';\n' + indentString.repeat(indentLevel);
-      } else if (char === ',') {
-        // format arrays/objects slightly better
-        if (js.charAt(i+1) !== ' ') {
-            formatted += ', ';
-        } else {
-            formatted += ',';
-        }
-      } else {
-        formatted += char;
+      if (ch === '/' && next === '*') {
+        const end = js.indexOf('*/', i + 2);
+        out += end === -1 ? js.slice(i) : js.slice(i, end + 2);
+        i = end === -1 ? len : end + 2;
+        lastNonWs = '*';
+        continue;
       }
+
+      if (ch === '"' || ch === "'" || ch === '`') {
+        const quote = ch;
+        let j = i + 1;
+        while (j < len) {
+          if (js[j] === '\\') { j += 2; continue; }
+          if (js[j] === quote) { j++; break; }
+          j++;
+        }
+        out += js.slice(i, j);
+        i = j;
+        lastNonWs = quote;
+        continue;
+      }
+
+      const trailingWord = out.match(/\b(return|case|throw|in|of|typeof|void|delete|new|else|do)\s*$/);
+      if (ch === '/' && next !== '/' && next !== '*' && (regexPrevTokens.has(lastNonWs) || trailingWord)) {
+        let j = i + 1;
+        let inClass = false;
+        while (j < len) {
+          if (js[j] === '\\') { j += 2; continue; }
+          if (js[j] === '[') inClass = true;
+          else if (js[j] === ']') inClass = false;
+          else if (js[j] === '/' && !inClass) {
+            j++;
+            while (j < len && /[a-z]/i.test(js[j])) j++;
+            break;
+          } else if (js[j] === '\n') {
+            break;
+          }
+          j++;
+        }
+        out += js.slice(i, j);
+        i = j;
+        lastNonWs = '/';
+        continue;
+      }
+
+      if (/\s/.test(ch)) {
+        while (i < len && /\s/.test(js[i])) i++;
+        if (out.length && !/[\s(\[{!~]$/.test(out)) out += ' ';
+        continue;
+      }
+
+      if (ch === '(') { parenDepth++; out += '('; lastNonWs = '('; i++; continue; }
+      if (ch === ')') { parenDepth = Math.max(0, parenDepth - 1); out = out.replace(/[ \t]+$/, '') + ')'; lastNonWs = ')'; i++; continue; }
+
+      if (ch === '{') {
+        if (out.length && !/[\s(\[{]$/.test(out)) out += ' ';
+        out += '{';
+        indent++;
+        nl();
+        lastNonWs = '{';
+        i++;
+        continue;
+      }
+
+      if (ch === '}') {
+        indent = Math.max(0, indent - 1);
+        out = out.replace(/[ \t]+$/, '');
+        if (!out.endsWith('\n')) out += '\n';
+        out += indentString.repeat(indent) + '}';
+        lastNonWs = '}';
+        i++;
+        const rest = js.slice(i).trimStart();
+        if (/^(else|catch|finally)\b/.test(rest)) out += ' ';
+        else if (!rest.startsWith(';') && !rest.startsWith(',') && !rest.startsWith(')') && !rest.startsWith('}') && rest.length > 0) nl();
+        continue;
+      }
+
+      if (ch === ';' && parenDepth === 0) {
+        out = out.replace(/[ \t]+$/, '') + ';';
+        lastNonWs = ';';
+        i++;
+        if (js.slice(i).trimStart().length > 0) nl();
+        continue;
+      }
+
+      if (ch === ',') {
+        out = out.replace(/[ \t]+$/, '') + ', ';
+        lastNonWs = ',';
+        i++;
+        continue;
+      }
+
+      out += ch;
+      lastNonWs = ch;
+      i++;
     }
-    
-    // cleanup empty lines
-    return formatted.replace(/\n\s*\n/g, '\n').trim();
+
+    return out.trim();
   }
 
   document.getElementById('btn-format')?.addEventListener('click', () => {

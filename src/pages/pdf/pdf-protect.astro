@@ -179,6 +179,7 @@ const faqs = [
 
 <script>
   import { PDFDocument } from 'pdf-lib';
+  import { encryptPDF, AlreadyEncryptedError, PasswordEncodingError } from '@pdfsmaller/pdf-encrypt-lite';
 
   let pdfBytes: Uint8Array | null = null;
 
@@ -233,29 +234,33 @@ const faqs = [
     downloadSection.classList.add('hidden');
 
     try {
-      const doc = await PDFDocument.load(pdfBytes!);
       const checks = document.querySelectorAll('.perm-check') as NodeListOf<HTMLInputElement>;
       const perms: Record<string, boolean> = {};
       checks.forEach(c => { perms[c.dataset.perm!] = c.checked; });
 
-      const saved = await doc.save({
-        userPassword: userPw,
+      // Real RC4 128-bit PDF encryption with ISO 32000 permission flags
+      const encrypted = await encryptPDF(pdfBytes!, userPw, {
         ownerPassword: ownerPw || userPw + '_owner',
-        permissions: {
-          printing: perms['printing'] ? 'highResolution' : undefined,
-          modifying: perms['modifying'],
-          copying: perms['copying'],
-          annotating: perms['annotating'],
-        } as any
+        allowPrinting: !!perms['printing'],
+        allowHighQualityPrint: !!perms['printing'],
+        allowModifying: !!perms['modifying'],
+        allowCopying: !!perms['copying'],
+        allowAnnotating: !!perms['annotating'],
       });
 
-      const blob = new Blob([saved], { type: 'application/pdf' });
+      const blob = new Blob([encrypted], { type: 'application/pdf' });
       downloadLink.href = URL.createObjectURL(blob);
       downloadLink.download = 'protected.pdf';
       statusEl.classList.add('hidden');
       downloadSection.classList.remove('hidden');
-    } catch (e) {
-      statusEl.textContent = '❌ Error protecting PDF. The file may already be encrypted.';
+    } catch (e: any) {
+      if (e instanceof AlreadyEncryptedError || e?.code === 'ALREADY_ENCRYPTED') {
+        statusEl.textContent = '❌ This PDF is already encrypted. Unlock it first before re-encrypting.';
+      } else if (e instanceof PasswordEncodingError || e?.code === 'UNSUPPORTED_PASSWORD_CHARACTER') {
+        statusEl.textContent = '❌ Password contains unsupported characters for standard PDF encryption. Use standard Latin/ASCII characters.';
+      } else {
+        statusEl.textContent = '❌ Error encrypting PDF. Please verify the file is a valid unencrypted PDF.';
+      }
     }
   });
 </script>

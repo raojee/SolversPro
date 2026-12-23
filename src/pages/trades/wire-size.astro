@@ -201,28 +201,29 @@ const faqItems = [
 </BaseLayout>
 
 <script>
+  // NEC Table 310.16 (75°C column) + NEC 240.4(D) small conductor limits
   const awgTable = [
-    { size: "14 AWG", cm: 4110 },
-    { size: "12 AWG", cm: 6530 },
-    { size: "10 AWG", cm: 10380 },
-    { size: "8 AWG", cm: 16510 },
-    { size: "6 AWG", cm: 26240 },
-    { size: "4 AWG", cm: 41740 },
-    { size: "3 AWG", cm: 52620 },
-    { size: "2 AWG", cm: 66360 },
-    { size: "1 AWG", cm: 83690 },
-    { size: "1/0 AWG", cm: 105600 },
-    { size: "2/0 AWG", cm: 133100 },
-    { size: "3/0 AWG", cm: 167800 },
-    { size: "4/0 AWG", cm: 211600 },
-    { size: "250 kcmil", cm: 250000 },
-    { size: "300 kcmil", cm: 300000 },
-    { size: "350 kcmil", cm: 350000 },
-    { size: "400 kcmil", cm: 400000 },
-    { size: "500 kcmil", cm: 500000 },
-    { size: "600 kcmil", cm: 600000 },
-    { size: "750 kcmil", cm: 750000 },
-    { size: "1000 kcmil", cm: 1000000 }
+    { size: "14 AWG", cm: 4110, cuAmp: 15, alAmp: 0 },
+    { size: "12 AWG", cm: 6530, cuAmp: 20, alAmp: 15 },
+    { size: "10 AWG", cm: 10380, cuAmp: 30, alAmp: 25 },
+    { size: "8 AWG", cm: 16510, cuAmp: 50, alAmp: 40 },
+    { size: "6 AWG", cm: 26240, cuAmp: 65, alAmp: 50 },
+    { size: "4 AWG", cm: 41740, cuAmp: 85, alAmp: 65 },
+    { size: "3 AWG", cm: 52620, cuAmp: 100, alAmp: 75 },
+    { size: "2 AWG", cm: 66360, cuAmp: 115, alAmp: 90 },
+    { size: "1 AWG", cm: 83690, cuAmp: 130, alAmp: 100 },
+    { size: "1/0 AWG", cm: 105600, cuAmp: 150, alAmp: 120 },
+    { size: "2/0 AWG", cm: 133100, cuAmp: 175, alAmp: 135 },
+    { size: "3/0 AWG", cm: 167800, cuAmp: 200, alAmp: 155 },
+    { size: "4/0 AWG", cm: 211600, cuAmp: 230, alAmp: 180 },
+    { size: "250 kcmil", cm: 250000, cuAmp: 255, alAmp: 205 },
+    { size: "300 kcmil", cm: 300000, cuAmp: 285, alAmp: 230 },
+    { size: "350 kcmil", cm: 350000, cuAmp: 310, alAmp: 250 },
+    { size: "400 kcmil", cm: 400000, cuAmp: 335, alAmp: 270 },
+    { size: "500 kcmil", cm: 500000, cuAmp: 380, alAmp: 310 },
+    { size: "600 kcmil", cm: 600000, cuAmp: 420, alAmp: 340 },
+    { size: "750 kcmil", cm: 750000, cuAmp: 475, alAmp: 385 },
+    { size: "1000 kcmil", cm: 1000000, cuAmp: 545, alAmp: 445 }
   ];
 
   document.getElementById('wire-form')?.addEventListener('submit', () => {
@@ -233,6 +234,14 @@ const faqItems = [
     const material = (document.querySelector('select[name="material"]') as HTMLSelectElement).value;
     const phase = (document.querySelector('select[name="phase"]') as HTMLSelectElement).value;
 
+    if (current <= 0 || length <= 0 || voltage <= 0 || dropPct <= 0 || dropPct >= 100) {
+      document.getElementById('res-awg')!.textContent = "Invalid Input";
+      document.getElementById('res-vd')!.textContent = "N/A";
+      document.getElementById('res-cm')!.textContent = "Enter positive values";
+      document.getElementById('results-section')?.classList.remove('hidden');
+      return;
+    }
+
     const btn = document.getElementById('calc-btn');
     btn?.setAttribute('data-loading', 'true');
 
@@ -240,16 +249,18 @@ const faqItems = [
       const K = material === 'cu' ? 12.9 : 21.2;
       const phaseFactor = phase === '1' ? 2 : 1.732;
       const maxVd = voltage * (dropPct / 100);
-      
       const reqCM = (K * current * length * phaseFactor) / maxVd;
 
       let chosenAwg = "Out of Range";
       let chosenCM = 0;
 
+      // Enforce BOTH voltage drop circular mils AND NEC 75°C minimum ampacity
       for (let i = 0; i < awgTable.length; i++) {
-        if (awgTable[i].cm >= reqCM) {
-          chosenAwg = awgTable[i].size;
-          chosenCM = awgTable[i].cm;
+        const entry = awgTable[i];
+        const ampacity = material === 'cu' ? entry.cuAmp : entry.alAmp;
+        if (entry.cm >= reqCM && ampacity >= current) {
+          chosenAwg = entry.size;
+          chosenCM = entry.cm;
           break;
         }
       }

@@ -4,7 +4,27 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SearchOverlay from '../components/SearchOverlay.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ToolFAQ from '../components/ToolFAQ.astro';
 import UniversalSolver from '../components/react/UniversalSolver.jsx';
+
+const faqs = [
+  {
+    question: "How does the SolversPro Free AI Solver work?",
+    answer: "You enter a math, physics, finance, or engineering problem (or upload an image of an equation) and the solver streams a step-by-step derivation from Google Gemini formatted with KaTeX mathematical notation."
+  },
+  {
+    question: "Does the AI Solver run locally in my browser like other SolversPro tools?",
+    answer: "No. Unlike our deterministic client-side calculators (which execute 100% in your browser), the Free AI Solver sends your prompt or uploaded image over HTTPS to Google's Gemini API to generate the step-by-step derivation. SolversPro does not store your prompts or images in any database."
+  },
+  {
+    question: "Can the AI Solver make mistakes?",
+    answer: "Yes. Large language models can make arithmetic or sign errors on complex problems. Always verify critical calculations using our deterministic calculators (such as the Scientific, Matrix, Quadratic, or Mortgage calculators) or an independent check."
+  },
+  {
+    question: "Is there a sign-up requirement or cost?",
+    answer: "No. The Free AI Solver requires no account or login and is free to use."
+  }
+];
 
 // Since this page handles no post requests itself, it can be static,
 // but the API endpoint /api/solve.ts requires SSR to build if we export POST.
@@ -102,13 +122,69 @@ const schema = {
           </div>
 
           <div class="p-6 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+            <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
+            <div class="space-y-4 text-sm text-zinc-400">
+              <div class="p-4 rounded-lg bg-[#0d0d14] border border-white/[0.06]">
+                <p class="font-semibold text-white mb-1">1. Calculus — Integration by Parts</p>
+                <p class="font-mono text-xs text-[#2dd4bf] mb-2">Prompt: Integrate x * e^(2x) dx step by step</p>
+                <p>Set <code>u = x</code> (<code>du = dx</code>) and <code>dv = e^(2x) dx</code> (<code>v = (1/2)e^(2x)</code>). Applying <code>∫u dv = uv − ∫v du</code> yields <code>(1/2)x·e^(2x) − (1/4)e^(2x) + C</code>.</p>
+              </div>
+              <div class="p-4 rounded-lg bg-[#0d0d14] border border-white/[0.06]">
+                <p class="font-semibold text-white mb-1">2. Physics — Projectile Kinematics</p>
+                <p class="font-mono text-xs text-[#2dd4bf] mb-2">Prompt: A ball is launched at 20 m/s at 30 degrees above horizontal. Find flight time and range (g = 9.81 m/s²).</p>
+                <p>Vertical component <code>v_y = 20·sin(30°) = 10 m/s</code>; total flight time <code>t = 2·v_y / g = 20 / 9.81 ≈ 2.04 s</code>; horizontal range <code>R = 20·cos(30°)·2.04 ≈ 35.3 m</code>.</p>
+              </div>
+              <div class="p-4 rounded-lg bg-[#0d0d14] border border-white/[0.06]">
+                <p class="font-semibold text-white mb-1">3. Finance — Compound Growth &amp; Annuity Check</p>
+                <p class="font-mono text-xs text-[#2dd4bf] mb-2">Prompt: What is the future value of $5,000 invested at 7% APR compounded monthly for 10 years?</p>
+                <p>Using <code>FV = P(1 + r/n)^(nt)</code>: <code>5000 × (1 + 0.07/12)^120 ≈ $10,048.31</code>. For instant sensitivity tables, cross-check in our <a href="/finance/compound-interest/" class="text-[#2dd4bf] hover:underline">Compound Interest Calculator</a>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+            <h2 class="text-xl font-bold text-white mb-3">When to Use the AI Solver vs. Deterministic Calculators</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs border-collapse text-zinc-300">
+                <thead>
+                  <tr class="border-b border-white/[0.08] text-zinc-400 font-mono uppercase">
+                    <th class="py-2.5 px-3">Criterion</th>
+                    <th class="py-2.5 px-3">Free AI Solver</th>
+                    <th class="py-2.5 px-3">SolversPro Deterministic Tools</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-white/[0.05]">
+                  <tr>
+                    <td class="py-2.5 px-3 font-semibold text-white">Best For</td>
+                    <td class="py-2.5 px-3">Word problems, symbolic calculus, proofs, photo equations</td>
+                    <td class="py-2.5 px-3">Exact arithmetic, mortgage tables, CDC BMI, NEC wire sizing, JSON/PDF</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-semibold text-white">Execution</td>
+                    <td class="py-2.5 px-3">Cloud API (Google Gemini over HTTPS; not stored by SolversPro)</td>
+                    <td class="py-2.5 px-3">100% local in your browser (zero server upload)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-semibold text-white">Verification</td>
+                    <td class="py-2.5 px-3">Verify steps &amp; final arithmetic independently</td>
+                    <td class="py-2.5 px-3">Deterministic formula output (IEEE 754)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-xl bg-white/[0.02] border border-white/[0.06]">
             <h2 class="text-xl font-bold text-white mb-4">Tips for Getting the Most Accurate Step-by-Step Solutions</h2>
             <ul class="list-disc list-inside space-y-2 text-sm text-zinc-400 leading-relaxed">
               <li><strong class="text-zinc-200">Use explicit parentheses:</strong> Write <code class="text-[#2dd4bf]">Integrate (x^2 + 1) / (x - 1) dx</code> so numerators and denominators are unambiguous.</li>
               <li><strong class="text-zinc-200">Specify the target variable or method:</strong> Include instructions such as <em>"Solve for x over the real numbers"</em>, <em>"Use integration by parts"</em>, or <em>"Show the truth table"</em>.</li>
               <li><strong class="text-zinc-200">Include units for science and trade problems:</strong> Specify whether angles are in degrees or radians, and include metric or imperial units for physics and construction queries.</li>
+              <li><strong class="text-zinc-200">Verify critical outputs:</strong> AI derivations are educational aids and can contain calculation slips — always cross-check financial, medical, or engineering numbers with our dedicated <a href="/all-tools/" class="text-[#2dd4bf] hover:underline">deterministic calculators</a>.</li>
             </ul>
           </div>
+
+          <ToolFAQ faqs={faqs} />
         </section>
 
       </div>

@@ -57,14 +57,14 @@ const schema = {
             <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-400">Plain Text</h2>
             <button id="btn-escape" class="px-3 py-1.5 text-xs font-semibold bg-[#2dd4bf]/20 hover:bg-[#2dd4bf]/30 text-[#2dd4bf] rounded transition-colors border border-[#2dd4bf]/30">Escape &rarr;</button>
           </div>
-          <textarea id="input-raw" class="flex-1 w-full p-4 bg-[#1a1a24] border border-white/[0.06] rounded-b-xl focus:ring-1 focus:ring-[#ff6b35] focus:outline-none font-mono text-sm text-zinc-300 resize-none min-h-[350px]" placeholder='Line 1&#10;Line 2 with "quotes" and \backslashes\&#10;Tab	here' spellcheck="false"></textarea>
+          <textarea id="input-raw" class="flex-1 w-full p-4 bg-[#1a1a24] border border-white/[0.06] rounded-b-xl focus:ring-1 focus:ring-[#ff6b35] focus:outline-none font-mono text-sm text-zinc-300 resize-none min-h-[350px]" placeholder={'Line 1\nLine 2 with "quotes" and \\backslashes\\\nTab\there'} spellcheck="false"></textarea>
         </div>
         <div class="flex-1 flex flex-col gap-4">
           <div class="flex justify-between items-center bg-[#0d0d14] px-4 py-3 border border-white/[0.06] rounded-t-xl border-b-0">
             <button id="btn-unescape" class="px-3 py-1.5 text-xs font-semibold bg-[#ff6b35]/20 hover:bg-[#ff8c5a]/30 text-[#ff6b35] rounded transition-colors border border-[#ff6b35]/30">&larr; Unescape</button>
             <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-400">JSON Escaped</h2>
           </div>
-          <textarea id="input-escaped" class="flex-1 w-full p-4 bg-[#1a1a24] border border-white/[0.06] rounded-b-xl focus:ring-1 focus:ring-[#2dd4bf] focus:outline-none font-mono text-sm text-zinc-300 resize-none min-h-[350px]" placeholder='Line 1\nLine 2 with \"quotes\" and \\backslashes\\\nTab\there' spellcheck="false"></textarea>
+          <textarea id="input-escaped" class="flex-1 w-full p-4 bg-[#1a1a24] border border-white/[0.06] rounded-b-xl focus:ring-1 focus:ring-[#2dd4bf] focus:outline-none font-mono text-sm text-zinc-300 resize-none min-h-[350px]" placeholder={'Line 1\\nLine 2 with \\"quotes\\" and \\\\backslashes\\\\\\nTab\\there'} spellcheck="false"></textarea>
         </div>
       </div>
       <div id="error-msg" class="hidden mt-4 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-sm font-mono"></div>
@@ -148,7 +148,7 @@ const schema = {
       <ToolFAQ faqs={[
         {
           question: "Which characters are escaped for JSON strings?",
-          answer: "Double quotes (\"), backslashes (\\), newlines (\n), carriage returns (\r), tabs (\t), backspaces (\b), and form feeds (\f)."
+          answer: 'Double quotes (\\"), backslashes (\\\\), newlines (\\n), carriage returns (\\r), tabs (\\t), backspaces (\\b), and form feeds (\\f).'
         },
         {
           question: "Does this tool support unicode escape sequences?",

@@ -144,12 +144,18 @@
     if (!resultsContainer) return;
 
     if (filtered.length === 0 && q) {
-      resultsContainer.innerHTML = `
-        <li class="text-center py-12 font-mono">
-          <p class="text-lg mb-2 text-white">No tools found for '${query}'</p>
-          <p class="text-sm text-zinc-500">Try checking your spelling or use fewer keywords.</p>
-        </li>
-      `;
+      resultsContainer.innerHTML = '';
+      const li = document.createElement('li');
+      li.className = 'text-center py-12 font-mono';
+      const p1 = document.createElement('p');
+      p1.className = 'text-lg mb-2 text-white';
+      p1.textContent = `No tools found for '${query}'`;
+      const p2 = document.createElement('p');
+      p2.className = 'text-sm text-zinc-500';
+      p2.textContent = 'Try checking your spelling or use fewer keywords.';
+      li.appendChild(p1);
+      li.appendChild(p2);
+      resultsContainer.appendChild(li);
       return;
     }
 

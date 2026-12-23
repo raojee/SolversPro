@@ -202,10 +202,20 @@ const faqs = [
   dropZone.addEventListener('drop', async (e) => { e.preventDefault(); const f = e.dataTransfer?.files[0]; if(f?.type==='application/pdf') await extractText(f); });
   fileInput.addEventListener('change', async () => { if(fileInput.files?.[0]) await extractText(fileInput.files[0]); });
 
-  document.getElementById('copy-btn').addEventListener('click', () => {
-    copyToClipboard(textOutput.value);
-    document.getElementById('copy-btn').textContent = '✅ Copied!';
-    setTimeout(() => { document.getElementById('copy-btn').textContent = '📋 Copy'; }, 2000);
+  document.getElementById('copy-btn').addEventListener('click', async () => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(textOutput.value);
+      } else {
+        textOutput.select();
+        document.execCommand('copy');
+      }
+      document.getElementById('copy-btn').textContent = '✅ Copied!';
+      setTimeout(() => { document.getElementById('copy-btn').textContent = '📋 Copy'; }, 2000);
+    } catch {
+      document.getElementById('copy-btn').textContent = '❌ Copy failed';
+      setTimeout(() => { document.getElementById('copy-btn').textContent = '📋 Copy'; }, 2000);
+    }
   });
 
   document.getElementById('download-btn').addEventListener('click', () => {

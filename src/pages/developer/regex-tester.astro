@@ -251,7 +251,7 @@ const schema = {
     if (!pattern) return null;
     try {
       const flags = getFlags();
-      const r = new RegExp(pattern, flags.includes('g') ? flags : 'g' + flags.replace('g', ''));
+      const r = new RegExp(pattern, flags);
       regexError.classList.add('hidden');
       return r;
     } catch (e: any) {
@@ -284,11 +284,17 @@ const schema = {
     }
 
     const matches: RegExpExecArray[] = [];
+    const MAX_MATCHES = 5000;
     let m: RegExpExecArray | null;
     regex.lastIndex = 0;
     while ((m = regex.exec(text)) !== null) {
       matches.push(m);
-      if (!regex.flags.includes('g')) break;
+      if (!regex.flags.includes('g') || matches.length >= MAX_MATCHES) break;
+      // Prevent infinite loop on zero-length matches (e.g. a*, ^, \b)
+      if (m[0].length === 0) {
+        if (regex.lastIndex >= text.length) break;
+        regex.lastIndex++;
+      }
     }
 
     matchCount.textContent = matches.length > 0 ? `${matches.length} match${matches.length !== 1 ? 'es' : ''}` : 'No matches';
@@ -315,6 +321,7 @@ const schema = {
     matchList.innerHTML = matches.map((match, idx) => {
       const color = HIGHLIGHT_COLORS[idx % HIGHLIGHT_COLORS.length].split(' ')[1];
       const groups = match.slice(1);
+      const named = match.groups ? Object.entries(match.groups) : [];
       return `<div class="bg-white/[0.03] border border-white/[0.06] rounded-lg p-3">
         <div class="flex justify-between items-center mb-2">
           <span class="text-xs font-bold ${color}">Match ${idx + 1}</span>
@@ -322,6 +329,7 @@ const schema = {
         </div>
         <div class="font-mono text-xs text-zinc-300 bg-[#0d0d14] rounded px-3 py-2 mb-2 break-all">${escapeHtml(match[0] || '(empty)')}</div>
         ${groups.length ? groups.map((g, gi) => `<div class="text-xs text-zinc-500 font-mono">Group ${gi + 1}: <span class="text-zinc-300">${g !== undefined ? escapeHtml(g) : '<em>undefined</em>'}</span></div>`).join('') : ''}
+        ${named.length ? named.map(([k, v]) => `<div class="text-xs text-zinc-500 font-mono">Named <span class="text-[#2dd4bf]">${escapeHtml(k)}</span>: <span class="text-zinc-300">${v !== undefined ? escapeHtml(v) : '<em>undefined</em>'}</span></div>`).join('') : ''}
       </div>`;
     }).join('');
   }
