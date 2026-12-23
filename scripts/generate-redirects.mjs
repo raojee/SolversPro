@@ -30,6 +30,7 @@ const LEGACY_PAIRS = [
   ['/health/bmi-calculator', '/health/bmi-calculator-adult/'],
   ['/blog/50-free-online-tools-in-one-place', '/blog/80-free-online-tools-in-one-place/'],
   ['/blog/70-free-online-tools-in-one-place', '/blog/80-free-online-tools-in-one-place/'],
+  ['/blog/ip-subnet-calculator-beginners-guide', '/blog/essential-network-tools-ip-subnet-calculator/'],
   ['/solve', '/free-ai-solver/'],
   ['/search', '/free-ai-solver/'],
   ['/solver', '/free-ai-solver/'],

@@ -51,7 +51,8 @@ const faqs = [
       <p class="text-zinc-300 text-lg leading-relaxed mt-3">SolversPro Text Hub offers free, privacy-first string and typography utilities for word counting, case conversions, regex testing, diff comparisons, Morse code translation, and Lorem Ipsum generation.</p>
       <p class="text-zinc-400 text-lg max-w-2xl mt-2">Handy text utilities for writers, developers, and communicators. All tools run locally in your browser.</p>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+    <h2 class="sr-only">Text Utilities</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
       {tools.map(tool => <ToolCard {...tool} />)}
     </div>
 

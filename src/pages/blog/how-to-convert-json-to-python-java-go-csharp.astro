@@ -25,7 +25,7 @@ const schema = {
     }
   },
   "datePublished": "2026-07-17",
-  "dateModified": "2026-07-22",
+  "dateModified": "2026-12-23",
   "image": "https://solverspro.com/og-image.png"
 };
 ---
@@ -99,37 +99,139 @@ const schema = {
           Automated code generator tools parse the structural AST (Abstract Syntax Tree) of your JSON and emit error-free, language-idiomatic source code instantly.
         </p>
 
+        <h2 class="text-2xl font-bold mt-12 mb-6">Sample API Payload Used in This Guide</h2>
+        <p>
+          To compare how each language models nested objects, arrays, numbers, and nullable fields, consider this typical e-commerce order response:
+        </p>
+        <pre class="bg-[#0d0d14] border border-white/[0.08] rounded-xl p-4 overflow-x-auto text-sm text-zinc-200"><code>{`{
+  "order_id": "ORD-2026-8841",
+  "total_usd": 149.95,
+  "is_paid": true,
+  "coupon_code": null,
+  "items": [
+    { "sku": "USB-C-100W", "qty": 2, "unit_price": 49.95 }
+  ]
+}`}</code></pre>
+
+        <h2 class="text-2xl font-bold mt-12 mb-6">Cross-Language JSON Type Mapping Reference</h2>
+        <div class="overflow-x-auto my-6">
+          <table class="w-full text-left text-sm border-collapse text-zinc-300">
+            <thead>
+              <tr class="border-b border-white/10 text-zinc-400 font-mono text-xs uppercase">
+                <th class="py-2.5 px-3">JSON Type</th>
+                <th class="py-2.5 px-3">Python 3.10+</th>
+                <th class="py-2.5 px-3">Java 17+</th>
+                <th class="py-2.5 px-3">Go</th>
+                <th class="py-2.5 px-3">C# (.NET)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/[0.06] font-mono text-xs">
+              <tr><td class="py-2 px-3 text-white">string</td><td class="py-2 px-3">str</td><td class="py-2 px-3">String</td><td class="py-2 px-3">string</td><td class="py-2 px-3">string</td></tr>
+              <tr><td class="py-2 px-3 text-white">number (int)</td><td class="py-2 px-3">int</td><td class="py-2 px-3">int / long</td><td class="py-2 px-3">int / int64</td><td class="py-2 px-3">int / long</td></tr>
+              <tr><td class="py-2 px-3 text-white">number (float)</td><td class="py-2 px-3">float / Decimal</td><td class="py-2 px-3">double / BigDecimal</td><td class="py-2 px-3">float64</td><td class="py-2 px-3">double / decimal</td></tr>
+              <tr><td class="py-2 px-3 text-white">boolean</td><td class="py-2 px-3">bool</td><td class="py-2 px-3">boolean</td><td class="py-2 px-3">bool</td><td class="py-2 px-3">bool</td></tr>
+              <tr><td class="py-2 px-3 text-white">null / optional</td><td class="py-2 px-3">Optional[T]</td><td class="py-2 px-3">@Nullable T</td><td class="py-2 px-3">*T (pointer)</td><td class="py-2 px-3">T?</td></tr>
+              <tr><td class="py-2 px-3 text-white">array</td><td class="py-2 px-3">list[T]</td><td class="py-2 px-3">List&lt;T&gt;</td><td class="py-2 px-3">[]T</td><td class="py-2 px-3">List&lt;T&gt;</td></tr>
+            </tbody>
+          </table>
+        </div>
+
         <h2 class="text-2xl font-bold mt-12 mb-6">1. Converting JSON to Python Dataclasses</h2>
         <p>
-          Modern Python (3.7+) introduced <code>@dataclass</code> decorator support, allowing developers to write clean, strongly typed data models without third-party dependencies.
+          Modern Python (3.10+) pairs <code>@dataclass</code> with built-in generic collections (<code>list[Item]</code>) and <code>Optional[str]</code>. For financial figures like <code>total_usd</code>, consider swapping <code>float</code> for <code>decimal.Decimal</code> after generation to avoid binary floating-point rounding drift.
         </p>
+        <pre class="bg-[#0d0d14] border border-white/[0.08] rounded-xl p-4 overflow-x-auto text-sm text-zinc-200"><code>{`from dataclasses import dataclass
+from typing import Optional
+
+@dataclass
+class OrderItem:
+    sku: str
+    qty: int
+    unit_price: float
+
+@dataclass
+class Order:
+    order_id: str
+    total_usd: float
+    is_paid: bool
+    coupon_code: Optional[str]
+    items: list[OrderItem]`}</code></pre>
         <p>
-          Using our free <a href="/developer/json-to-python/">JSON to Python Dataclass Converter</a>, you can paste any nested JSON object and instantly receive type-annotated dataclasses. The converter automatically detects primitives, lists, optional fields, and nested structures, wrapping them in reusable dataclass modules.
+          Generate this automatically in your browser with the <a href="/developer/json-to-python/">JSON to Python Dataclass Generator</a> (or generate TypeScript interfaces with <a href="/developer/json-to-typescript/">JSON to TypeScript</a>).
         </p>
 
         <h2 class="text-2xl font-bold mt-12 mb-6">2. Converting JSON to Java POJOs and Records</h2>
         <p>
-          Java developers working with Spring Boot, Jackson, or Gson often need Plain Old Java Objects (POJOs) equipped with proper getters, setters, or Java 17+ <code>record</code> syntax.
+          In Java 17+ with Jackson, immutable <code>record</code> types cut boilerplate while <code>@JsonProperty</code> maps <code>snake_case</code> JSON keys cleanly to Java <code>camelCase</code> accessors:
         </p>
+        <pre class="bg-[#0d0d14] border border-white/[0.08] rounded-xl p-4 overflow-x-auto text-sm text-zinc-200"><code>{`import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.List;
+
+public record OrderItem(String sku, int qty, @JsonProperty("unit_price") double unitPrice) {}
+
+public record Order(
+    @JsonProperty("order_id") String orderId,
+    @JsonProperty("total_usd") double totalUsd,
+    @JsonProperty("is_paid") boolean isPaid,
+    @JsonProperty("coupon_code") String couponCode,
+    List<OrderItem> items
+) {}`}</code></pre>
         <p>
-          Our online <a href="/developer/json-to-java/">JSON to Java POJO Converter</a> analyzes your JSON schema and generates standard Java classes complete with Jackson <code>@JsonProperty</code> annotations, handling list generics and nested inner classes automatically.
+          You can also generate classic getter/setter POJOs locally using our <a href="/developer/json-to-java/">JSON to Java POJO Converter</a>.
         </p>
 
         <h2 class="text-2xl font-bold mt-12 mb-6">3. Converting JSON to Go Structs</h2>
         <p>
-          Go requires precise struct tag annotations (such as <code>`json:"user_id"`</code>) for unmarshaling JSON data with the <code>encoding/json</code> package.
+          Go's <code>encoding/json</code> package requires exported (<code>PascalCase</code>) struct fields paired with exact struct tags. Use pointer types (<code>*string</code>) when you need to distinguish JSON <code>null</code> from an empty string <code>""</code>:
         </p>
+        <pre class="bg-[#0d0d14] border border-white/[0.08] rounded-xl p-4 overflow-x-auto text-sm text-zinc-200"><code>{`type OrderItem struct {
+    SKU       string  \`json:"sku"\`
+    Qty       int     \`json:"qty"\`
+    UnitPrice float64 \`json:"unit_price"\`
+}
+
+type Order struct {
+    OrderID    string      \`json:"order_id"\`
+    TotalUSD   float64     \`json:"total_usd"\`
+    IsPaid     bool        \`json:"is_paid"\`
+    CouponCode *string     \`json:"coupon_code"\`
+    Items      []OrderItem \`json:"items"\`
+}`}</code></pre>
         <p>
-          With our browser-based <a href="/developer/json-to-go/">JSON to Go Struct Converter</a>, you get idiomatic Go structs formatted with proper field capitalization and accurate struct tags in a single click.
+          Generate Go structs instantly via our <a href="/developer/json-to-go/">JSON to Go Struct Converter</a>.
         </p>
 
         <h2 class="text-2xl font-bold mt-12 mb-6">4. Converting JSON to C# Classes</h2>
         <p>
-          C# developers building ASP.NET Core applications or working with <code>System.Text.Json</code> or <code>Newtonsoft.Json</code> need C# classes with <code>[JsonPropertyName]</code> attributes.
+          In .NET 8+ with <code>System.Text.Json</code>, annotate properties with <code>[JsonPropertyName]</code> and enable nullable reference types (<code>string?</code>) so deserialization catches unexpected nulls at compile time:
         </p>
+        <pre class="bg-[#0d0d14] border border-white/[0.08] rounded-xl p-4 overflow-x-auto text-sm text-zinc-200"><code>{`using System.Text.Json.Serialization;
+
+public sealed class OrderItem
+{
+    [JsonPropertyName("sku")] public string Sku { get; set; } = "";
+    [JsonPropertyName("qty")] public int Qty { get; set; }
+    [JsonPropertyName("unit_price")] public decimal UnitPrice { get; set; }
+}
+
+public sealed class Order
+{
+    [JsonPropertyName("order_id")] public string OrderId { get; set; } = "";
+    [JsonPropertyName("total_usd")] public decimal TotalUsd { get; set; }
+    [JsonPropertyName("is_paid")] public bool IsPaid { get; set; }
+    [JsonPropertyName("coupon_code")] public string? CouponCode { get; set; }
+    [JsonPropertyName("items")] public List<OrderItem> Items { get; set; } = new();
+}`}</code></pre>
         <p>
-          Using our <a href="/developer/json-to-csharp/">JSON to C# Class Converter</a>, you can convert raw API payloads into C# classes or C# 9 records instantly.
+          Build .NET model classes directly in your browser using our <a href="/developer/json-to-csharp/">JSON to C# Class Converter</a>.
         </p>
+
+        <h2 class="text-2xl font-bold mt-12 mb-6">Common Edge Cases to Review After Generation</h2>
+        <ul>
+          <li><strong>Money &amp; high-precision decimals:</strong> JSON has only one <code>number</code> type; upgrade currency fields from <code>float</code>/<code>double</code> to <code>Decimal</code> (Python), <code>BigDecimal</code> (Java), or <code>decimal</code> (C#).</li>
+          <li><strong>Empty arrays &amp; <code>null</code> samples:</strong> A single sample containing <code>"tags": []</code> gives a generator no element type. Feed a representative payload with at least one populated item per array.</li>
+          <li><strong>Date strings:</strong> ISO 8601 timestamps like <code>"2026-07-17T12:00:00Z"</code> infer as <code>string</code>; map them to <code>datetime</code>, <code>Instant</code>, <code>time.Time</code>, or <code>DateTimeOffset</code> where needed.</li>
+        </ul>
 
         <div class="bg-white/[0.02] border border-white/[0.06] rounded-xl p-8 my-12">
           <h3 class="text-xl font-bold text-white mb-4 mt-0">Why 100% Client-Side Conversion Matters</h3>

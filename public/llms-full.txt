@@ -2,7 +2,7 @@
 
 Canonical Origin: https://solverspro.com/
 Concise Index: https://solverspro.com/llms.txt
-Total Indexed Pages: 102
+Total Indexed Pages: 101
 Agent Discovery Endpoints: /.well-known/ai-catalog.json | /.well-known/ard.json | /.well-known/agent-card.json | /.well-known/mcp/server-card.json | /api/openapi.json
 
 ## Architecture & Privacy Model
@@ -85,7 +85,7 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 ### Network Tools — Speed, Jitter & IP
 - URL: https://solverspro.com/network/
 - Summary: Free online network tools: run an internet speed test, network jitter test, bufferbloat test, live global internet radar, IP subnet calculator, and IP lookup.
-- Sections: Free Internet Speed Test — Check Broadband, WiFi & Network Speed | Frequently Asked Questions | Product | Company | Legal
+- Sections: Network and Speed Tools | Free Internet Speed Test — Check Broadband, WiFi & Network Speed | Frequently Asked Questions | Product | Company
 
 ### PDF Tools — Free Merge, Split & Convert PDF
 - URL: https://solverspro.com/pdf/
@@ -110,7 +110,7 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 ### Text Tools — Word Counter & Case Converter
 - URL: https://solverspro.com/text/
 - Summary: Free online text tools: Word Counter, Morse Code Translator, URL Encoder/Decoder, Case Converter, and Lorem Ipsum Generator. Runs locally in your browser.
-- Sections: Client-Side Text Processing & Formatting Guide | Frequently Asked Questions | Product | Company | Legal
+- Sections: Text Utilities | Client-Side Text Processing & Formatting Guide | Frequently Asked Questions | Product | Company
 
 ### Trades Calculators — Construction & Electrical
 - URL: https://solverspro.com/trades/
@@ -244,7 +244,7 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 ### Compose PDF — Online Document Creator
 - URL: https://solverspro.com/pdf/pdf-compose/
 - Summary: Compose clean, formatted PDF documents online in your browser. Set headings, font sizes, line spacing, and page numbers. 100% private with instant download.
-- Sections: Typography & Layout Standard Settings | Frequently Asked Questions | Share & Embed | Similar Tools | Product
+- Sections: PDF Settings | Typography & Layout Standard Settings | Frequently Asked Questions | Share & Embed | Similar Tools
 
 ### Flatten PDF — Static Text & Forms
 - URL: https://solverspro.com/pdf/pdf-flatten/
@@ -301,7 +301,7 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 ### 3x3 Matrix Calculator — Determinant & Inverse
 - URL: https://solverspro.com/math/matrix-calculator/
 - Summary: Calculate the determinant of a 3x3 matrix, inverse, and transpose instantly online. Free step-by-step 3x3 determinant solver with no signup required.
-- Sections: 3x3 Matrix Properties & Invertibility Reference | Frequently Asked Questions | Share & Embed | Similar Tools | Product
+- Sections: Result | 3x3 Matrix Properties & Invertibility Reference | Frequently Asked Questions | Share & Embed | Similar Tools
 
 ### Percentage Calculator — Instant Results
 - URL: https://solverspro.com/math/percentage-calculator/
@@ -380,12 +380,12 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 ### IP Address Lookup — Geolocation & ISP
 - URL: https://solverspro.com/network/ip-lookup/
 - Summary: Look up any IPv4 or IPv6 address to find its geolocation, ISP, ASN, timezone, and more. Free, fast, and accurate IP intelligence tool.
-- Sections: IP Intelligence & Geolocation Parameter Reference | Frequently Asked Questions | Share & Embed | Similar Tools | Product
+- Sections: 🖧 Network Details | IP Intelligence & Geolocation Parameter Reference | Frequently Asked Questions | Share & Embed | Similar Tools
 
 ### IP Subnet Calculator — CIDR & IPv4 Network Mask
 - URL: https://solverspro.com/network/ip-subnet-calculator/
 - Summary: Calculate network address, broadcast address, subnet mask, host range, and usable hosts for any IPv4 subnet. Supports CIDR notation. Free & browser-based.
-- Sections: IPv4 Subnet Prefix & Capacity Reference | Frequently Asked Questions | Share & Embed | Similar Tools | Product
+- Sections: Binary Representation | IPv4 Subnet Prefix & Capacity Reference | Frequently Asked Questions | Share & Embed | Similar Tools
 
 ### Network Jitter Test — Ping & Stability
 - URL: https://solverspro.com/network/jitter-test/
@@ -424,7 +424,7 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 ### Concrete Slab Calculator — Free Tool
 - URL: https://solverspro.com/trades/concrete-slab/
 - Summary: Free concrete slab calculator. Calculate cubic yards, bags needed, and cost for any slab, footing, or wall. No signup required.
-- Sections: The Formula | Residential Concrete Slab Specification & Volume Guide | Frequently Asked Questions | Share & Embed | Similar Tools
+- Sections: Bags Needed (Pre-Mixed) | The Formula | Residential Concrete Slab Specification & Volume Guide | Frequently Asked Questions | Share & Embed
 
 ### Room Paint & Gallon Calculator (Free)
 - URL: https://solverspro.com/trades/paint-calculator/
@@ -434,12 +434,12 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 ### Solar Panel Calculator
 - URL: https://solverspro.com/trades/solar-panel/
 - Summary: Determine the solar system size and number of solar panels you need based on your daily energy usage and local peak sun hours.
-- Sections: Regional Peak Sun Hours & System Output Reference | Frequently Asked Questions | Share & Embed | Similar Tools | Product
+- Sections: Required Number of Panels | Regional Peak Sun Hours & System Output Reference | Frequently Asked Questions | Share & Embed | Similar Tools
 
 ### Wire Size & Voltage Drop Calculator
 - URL: https://solverspro.com/trades/wire-size/
 - Summary: Calculate the correct AWG wire size and check voltage drop based on load, distance, and material using NEC approximations.
-- Sections: NEC Conductor Ampacity & Cross-Section Reference | Frequently Asked Questions | Share & Embed | Similar Tools | Product
+- Sections: Recommended Wire Size | NEC Conductor Ampacity & Cross-Section Reference | Frequently Asked Questions | Share & Embed | Similar Tools
 
 ## HEALTH Tools
 
@@ -456,7 +456,7 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 ### TDEE Calculator — Calorie & Metabolism
 - URL: https://solverspro.com/health/tdee-calculator/
 - Summary: Free TDEE calculator using the Mifflin-St Jeor equation. Calculate your daily calorie needs for weight loss, maintenance, or muscle gain. No signup required.
-- Sections: How It Works | Mifflin-St Jeor Equation | Physical Activity Level Multipliers | Frequently Asked Questions | Share & Embed
+- Sections: Daily Calorie Targets | How It Works | Mifflin-St Jeor Equation | Physical Activity Level Multipliers | Frequently Asked Questions
 
 ## QR Tools
 
@@ -477,7 +477,7 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 ### 10 Essential Frontend Developer Tools | SolversPro Blog
 - URL: https://solverspro.com/blog/10-developer-tools-every-frontend-engineer-should-bookmark/
 - Summary: Streamline your web development workflow with essential browser utilities for CSS beautification, JS formatting, HTML cleanup, and JSON diffing.
-- Sections: 1. CSS Beautifier & Formatter | 2. JavaScript Beautifier & Formatter | 3. HTML Beautifier & Formatter | 4. JSON Diff & Structural Comparison | 5. Color Converter (HEX, RGB, HSL)
+- Sections: Quick Reference: 10 Frontend Utilities by Workflow | 1. JSON Formatter & Validator | 2. JSON Diff & Structural Comparison | 3. JWT Token Decoder (Client-Side) | 4. Regex Tester & Debugger
 
 ### Best Financial Calculators for SMBs (2026)
 - URL: https://solverspro.com/blog/best-financial-calculator-vendors-for-smbs/
@@ -487,7 +487,7 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 ### BMI vs. TDEE Health Metrics Guide | SolversPro Blog
 - URL: https://solverspro.com/blog/bmi-vs-tdee-understanding-your-health-metrics/
 - Summary: Demystify Body Mass Index and Total Daily Energy Expenditure to calculate your exact caloric needs for weight loss, maintenance, or muscle gain.
-- Sections: 1. Body Mass Index (BMI): Assessing Weight-to-Height Ratio | 2. Total Daily Energy Expenditure (TDEE): Caloric Maintenance | How to Combine BMI and TDEE for Results | Try Our Free Health & Fitness Calculators | Frequently Asked Questions
+- Sections: 1. Body Mass Index (BMI): Assessing Weight-to-Height Ratio | 2. Total Daily Energy Expenditure (TDEE) & Mifflin-St Jeor Equation | How to Combine BMI and TDEE for Results | Try Our Free Health & Fitness Calculators | Frequently Asked Questions
 
 ### Concrete Slab Calculator Guide | SolversPro Blog
 - URL: https://solverspro.com/blog/concrete-slab-calculator-how-much-concrete-do-you-need/
@@ -507,7 +507,7 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 ### Calculate ROI and Cash-on-Cash Return | SolversPro Blog
 - URL: https://solverspro.com/blog/how-to-calculate-roi-and-cash-on-cash-return/
 - Summary: Learn the difference between ROI and Cash-on-Cash Return, and how to easily analyze your real estate investments using free online financial calculators.
-- Sections: What is Return on Investment (ROI)? | What is Cash-on-Cash Return? | Which Metric Should You Use? | Other Essential Finance Calculators | Product
+- Sections: What is Return on Investment (ROI)? | What is Cash-on-Cash Return? | ROI vs. Annualized ROI (CAGR) vs. Cash-on-Cash Return | Why Real Estate Cash Flow Often Overstates True Returns | Which Metric Should You Use?
 
 ### How to Convert Currency Accurately | SolversPro Blog
 - URL: https://solverspro.com/blog/how-to-convert-currency-accurately/
@@ -517,22 +517,17 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 ### Convert JSON to Python, Java, Go & C# | SolversPro Blog
 - URL: https://solverspro.com/blog/how-to-convert-json-to-python-java-go-csharp/
 - Summary: Learn how to convert raw JSON payloads into strongly typed classes and data structures across Python, Java, Go, and C# instantly using free browser-based tools.
-- Sections: The Hidden Cost of Manual Data Transfer Objects (DTOs) | 1. Converting JSON to Python Dataclasses | 2. Converting JSON to Java POJOs and Records | 3. Converting JSON to Go Structs | 4. Converting JSON to C# Classes
+- Sections: The Hidden Cost of Manual Data Transfer Objects (DTOs) | Sample API Payload Used in This Guide | Cross-Language JSON Type Mapping Reference | 1. Converting JSON to Python Dataclasses | 2. Converting JSON to Java POJOs and Records
 
 ### Merge, Split & Protect PDFs Online | SolversPro Blog
 - URL: https://solverspro.com/blog/how-to-merge-split-and-protect-pdfs-online/
 - Summary: Learn step-by-step how to merge multiple PDFs, extract page ranges, and password-protect confidential documents directly in your browser without uploads.
-- Sections: Step 1: How to Merge Multiple PDFs into One Document | Step 2: How to Split PDFs and Extract Specific Pages | Step 3: How to Password-Protect Confidential PDFs | Complete PDF Utilities Suite | Frequently Asked Questions
+- Sections: Which Client-Side PDF Tool Should You Use? | Step 1: How to Merge Multiple PDFs into One Document | Step 2: How to Split PDFs by Page Range vs. Individual Pages | Step 3: How to Password-Protect Confidential PDFs | Complete PDF Utilities Suite
 
 ### Introducing SolversPro Network Radar | SolversPro Blog
 - URL: https://solverspro.com/blog/introducing-solverspro-network-radar/
 - Summary: Explore SolversPro Network Radar—a free live observatory tracking global internet traffic, IPv6 and HTTP/3 adoption, DDoS vectors, and network outages.
 - Sections: Powered by Global Edge Telemetry Across 330+ Cities | Key Telemetry Pillars Explored | Deep-Dive Filtering: 200+ Countries & Dual-Month Date Picker | Who Is SolversPro Network Radar Built For? | How to Get Started
-
-### IP Subnet Calculator Beginner’s Guide | SolversPro Blog
-- URL: https://solverspro.com/blog/ip-subnet-calculator-beginners-guide/
-- Summary: Master IPv4 subnetting, CIDR notation, subnet masks, and network boundaries with our clear beginner's guide and free online network tools.
-- Sections: What is Subnetting and Why Do We Need It? | Understanding CIDR Notation and Subnet Masks | How to Calculate Subnets Instantly | Inspecting Network Traffic & IP Geolocation | Explore Free Network Administration Tools
 
 ### Live Weather, Jitter & Bufferbloat Tools
 - URL: https://solverspro.com/blog/live-weather-radar-jitter-and-bufferbloat-tools/

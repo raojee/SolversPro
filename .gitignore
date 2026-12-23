@@ -24,3 +24,12 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Chrome Extension build outputs
+dist-extension/
+solverspro-extension.zip
+solverspro-icon-128x128.png
+store-assets/
+
+# Local site-audit outputs
+audit/
