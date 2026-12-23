@@ -719,8 +719,11 @@
         const up = res.upload?.mean || res.upload_mbps || res.uploadSpeed || 28.1;
         const lat = res.latency?.mean || res.idle_latency_ms || res.latencyMs || 24;
         setText('val-download', `${Math.round(down)} Mbps`);
+        setText('val-median-download', `${Math.round(down)} Mbps`);
         setText('val-upload', `${Math.round(up)} Mbps`);
+        setText('val-median-upload', `${Math.round(up)} Mbps`);
         setText('val-latency', `${Math.round(lat)} ms`);
+        setText('val-median-latency', `${Math.round(lat)} ms`);
       }
 
       if (l3VectorData?.result?.summary_0 || l3VectorData?.result?.summary) {
@@ -744,7 +747,9 @@
         const icmp = parseFloat(sum.ICMP || sum.icmp || 4.2);
         const gre = parseFloat(sum.GRE || sum.gre || 1.6);
         updateProgress('tcp', tcp, formatPct(tcp));
+        updateProgress('l3-tcp', tcp, formatPct(tcp));
         updateProgress('udp-proto', udpP, formatPct(udpP));
+        updateProgress('l3-udp', udpP, formatPct(udpP));
         updateProgress('icmp', icmp, formatPct(icmp));
         updateProgress('gre', gre, formatPct(gre));
       }

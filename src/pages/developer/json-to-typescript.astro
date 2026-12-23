@@ -200,12 +200,13 @@ const schema = {
   function inferType(val: any, key: string, interfaces: Map<string, string>): string {
     if (val === null) return 'null';
     if (Array.isArray(val)) {
-      if (val.length === 0) return 'any[]';
-      const itemType = inferType(val[0], key, interfaces);
-      return `${itemType}[]`;
+      if (val.length === 0) return 'unknown[]';
+      const elemTypes = Array.from(new Set(val.map((item: any) => inferType(item, key, interfaces))));
+      if (elemTypes.length === 1) return `${elemTypes[0]}[]`;
+      return `(${elemTypes.join(' | ')})[]`;
     }
     if (typeof val === 'object') {
-      const name = 'I' + toInterfaceName(key);
+      const name = toInterfaceName(key) || 'NestedObject';
       generateInterface(val, name, interfaces);
       return name;
     }
@@ -233,7 +234,7 @@ const schema = {
         return;
       }
       const root = Array.isArray(parsed) ? (parsed[0] || {}) : parsed;
-      generateInterface(root, 'IRootObject', interfaces);
+      generateInterface(root, 'RootObject', interfaces);
       outEl.value = Array.from(interfaces.values()).reverse().join('\n\n');
       outEl.classList.add('ring-2','ring-[#2dd4bf]','border-[#2dd4bf]');
       setTimeout(() => outEl.classList.remove('ring-2','ring-[#2dd4bf]','border-[#2dd4bf]'), 500);

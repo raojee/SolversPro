@@ -172,44 +172,117 @@ const faqs = [
   const indentSelect = document.getElementById('indent-size') as HTMLSelectElement;
 
   function formatCSS(css: string, indentString: string): string {
-    let formatted = '';
-    let indentLevel = 0;
-    
-    // Strip all formatting
-    css = css.replace(/\s+/g, ' ')
-             .replace(/{\s+/g, '{')
-             .replace(/}\s+/g, '}')
-             .replace(/;\s+/g, ';')
-             .replace(/\/\*.*?\*\//g, ''); // strip comments for simple version
-             
-    for (let i = 0; i < css.length; i++) {
-      const char = css.charAt(i);
-      
-      if (char === '{') {
-        formatted += ' {\n';
-        indentLevel++;
-        formatted += indentString.repeat(indentLevel);
-      } else if (char === '}') {
-        indentLevel = Math.max(0, indentLevel - 1);
-        formatted = formatted.trimEnd() + '\n' + indentString.repeat(indentLevel) + '}\n\n';
-        formatted += indentString.repeat(indentLevel);
-      } else if (char === ';') {
-        formatted += ';\n' + indentString.repeat(indentLevel);
-      } else if (char === ':') {
-        // Space after colon if not already there, unless it's a pseudo-selector (roughly checked)
-        if (indentLevel > 0) {
-           formatted += ': ';
-           // skip following space if any
-           if (css.charAt(i+1) === ' ') i++;
-        } else {
-           formatted += ':';
-        }
-      } else {
-        formatted += char;
+    // Token-aware CSS formatter preserving comments, strings, url(...), and pseudo-selectors inside @media
+    let out = '';
+    let indent = 0;
+    let i = 0;
+    let parenDepth = 0;
+    const len = css.length;
+
+    const nl = () => {
+      out = out.replace(/[ \t]+$/, '');
+      if (out.length && !out.endsWith('\n')) out += '\n';
+      out += indentString.repeat(indent);
+    };
+
+    while (i < len) {
+      const ch = css[i];
+      const next = css[i + 1] || '';
+
+      // Preserve /* ... */ comments verbatim
+      if (ch === '/' && next === '*') {
+        const end = css.indexOf('*/', i + 2);
+        const slice = end === -1 ? css.slice(i) : css.slice(i, end + 2);
+        if (out.length && !out.endsWith('\n') && !out.endsWith(' ')) out += ' ';
+        out += slice;
+        i = end === -1 ? len : end + 2;
+        if (i < len) nl();
+        continue;
       }
+
+      // Preserve quoted strings verbatim
+      if (ch === '"' || ch === "'") {
+        const q = ch;
+        let j = i + 1;
+        while (j < len) {
+          if (css[j] === '\\') { j += 2; continue; }
+          if (css[j] === q) { j++; break; }
+          j++;
+        }
+        out += css.slice(i, j);
+        i = j;
+        continue;
+      }
+
+      // Preserve url(...) verbatim so https:// colons are untouched
+      if (css.slice(i, i + 4).toLowerCase() === 'url(') {
+        const end = css.indexOf(')', i + 4);
+        const slice = end === -1 ? css.slice(i) : css.slice(i, end + 1);
+        out += slice;
+        i = end === -1 ? len : end + 1;
+        continue;
+      }
+
+      if (ch === '(') { parenDepth++; out += '('; i++; continue; }
+      if (ch === ')') { parenDepth = Math.max(0, parenDepth - 1); out += ')'; i++; continue; }
+
+      if (/\s/.test(ch)) {
+        while (i < len && /\s/.test(css[i])) i++;
+        if (out.length && !/[\s({]$/.test(out)) out += ' ';
+        continue;
+      }
+
+      if (ch === '{') {
+        out = out.replace(/[ \t]+$/, '') + ' {';
+        indent++;
+        nl();
+        i++;
+        continue;
+      }
+
+      if (ch === '}') {
+        indent = Math.max(0, indent - 1);
+        out = out.replace(/[ \t]+$/, '');
+        if (!out.endsWith('\n')) out += '\n';
+        out += indentString.repeat(indent) + '}';
+        i++;
+        if (css.slice(i).trimStart().length > 0) {
+          out += indent === 0 ? '\n\n' : '\n' + indentString.repeat(indent);
+        }
+        continue;
+      }
+
+      if (ch === ';' && parenDepth === 0) {
+        out = out.replace(/[ \t]+$/, '') + ';';
+        i++;
+        if (css.slice(i).trimStart().length > 0 && css.slice(i).trimStart()[0] !== '}') {
+          nl();
+        }
+        continue;
+      }
+
+      if (ch === ':') {
+        // Distinguish property: value vs selector:hover / ::before
+        const rest = css.slice(i + 1);
+        const nextBrace = rest.indexOf('{');
+        const nextSemi = rest.indexOf(';');
+        const nextClose = rest.indexOf('}');
+        const isSelector = nextBrace !== -1 && (nextSemi === -1 || nextBrace < nextSemi) && (nextClose === -1 || nextBrace < nextClose);
+        if (isSelector || next === ':' || parenDepth > 0) {
+          out += ':';
+        } else {
+          out = out.replace(/[ \t]+$/, '') + ': ';
+          while (i + 1 < len && css[i + 1] === ' ') i++;
+        }
+        i++;
+        continue;
+      }
+
+      out += ch;
+      i++;
     }
-    
-    return formatted.trim();
+
+    return out.trim();
   }
 
   document.getElementById('btn-format')?.addEventListener('click', () => {

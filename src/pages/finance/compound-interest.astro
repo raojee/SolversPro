@@ -203,27 +203,24 @@ const relatedTools = [
  </div>
 
  <!-- Utility Buttons -->
- <div class="flex flex-wrap gap-3 mt-6 pt-6" style="border-top: 1px solid var(--color-border);">
+ <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-white/[0.08]">
  <button
  id="copy-results"
- class="util-btn flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg border transition-all hover:bg-sky-light hover:border-sky"
- style="border-color: #e5e7eb; border-radius: 8px;"
+ class="util-btn flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg border border-white/[0.12] text-zinc-300 transition-all hover:bg-white/[0.06] hover:border-[#2dd4bf] hover:text-white cursor-pointer"
  >
  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
  <span>Copy</span>
  </button>
  <button
  id="share-results"
- class="util-btn flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg border transition-all hover:bg-sky-light hover:border-sky"
- style="border-color: #e5e7eb; border-radius: 8px;"
+ class="util-btn flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg border border-white/[0.12] text-zinc-300 transition-all hover:bg-white/[0.06] hover:border-[#2dd4bf] hover:text-white cursor-pointer"
  >
  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
  <span>Share</span>
  </button>
  <button
  id="toggle-chart"
- class="util-btn flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg border transition-all hover:bg-sky-light hover:border-sky"
- style="border-color: #e5e7eb; border-radius: 8px;"
+ class="util-btn flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg border border-white/[0.12] text-zinc-300 transition-all hover:bg-white/[0.06] hover:border-[#2dd4bf] hover:text-white cursor-pointer"
  >
  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
  <span>Chart</span>
@@ -462,7 +459,7 @@ const relatedTools = [
  <tr>
  <td class="text-left">${row.year}</td>
  <td style="text-align: right;">${formatCurrency(row.invested)}</td>
- <td style="text-align: right; color: var(--color-sky);">${formatCurrency(row.interest)}</td>
+ <td style="text-align: right; color: #2dd4bf;">${formatCurrency(row.interest)}</td>
  <td style="text-align: right; font-weight: 600;">${formatCurrency(row.total)}</td>
  </tr>
  `).join('');
@@ -566,9 +563,9 @@ const relatedTools = [
  const val = maxVal - (maxVal / numGridLines) * i;
  gridLines.push(`
  <line x1="${padding.left}" y1="${y}" x2="${width - padding.right}" y2="${y}"
- stroke="var(--color-border)" stroke-dasharray="4,4" stroke-width="1" opacity="0.5"/>
+ stroke="#3f3f46" stroke-dasharray="4,4" stroke-width="1" opacity="0.6"/>
  <text x="${padding.left - 10}" y="${y + 4}" text-anchor="end"
- fill="var(--color-ink-muted)" font-size="11" font-family="Inter, sans-serif">
+ fill="#a1a1aa" font-size="11" font-family="Inter, sans-serif">
  ${formatCurrency(val)}
  </text>
  `);
@@ -581,7 +578,7 @@ const relatedTools = [
  if (i === 0) continue;
  xLabels.push(`
  <text x="${xScale(i)}" y="${height - 8}" text-anchor="middle"
- fill="var(--color-ink-muted)" font-size="11" font-family="Inter, sans-serif">
+ fill="#a1a1aa" font-size="11" font-family="Inter, sans-serif">
  Year ${i}
  </text>
  `);
@@ -590,9 +587,9 @@ const relatedTools = [
  svg.innerHTML = `
  ${gridLines.join('')}
  ${xLabels.join('')}
- <path d="${investedPath}" fill="none" stroke="var(--color-border)" stroke-width="2"/>
- <path d="${interestPath}" fill="none" stroke="var(--color-sky)" stroke-width="2"/>
- <path d="${totalPath}" fill="none" stroke="var(--color-ink)" stroke-width="2.5"/>
+ <path d="${investedPath}" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-dasharray="5,3"/>
+ <path d="${interestPath}" fill="none" stroke="#2dd4bf" stroke-width="2.5"/>
+ <path d="${totalPath}" fill="none" stroke="#ff6b35" stroke-width="3"/>
  `;
 
  // Show chart container

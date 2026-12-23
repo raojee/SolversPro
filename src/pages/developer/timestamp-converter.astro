@@ -316,10 +316,12 @@ const schema = {
   // Date → Timestamp
   function convertDate() {
     const raw = (document.getElementById('inp-date') as HTMLInputElement).value;
+    const tz = (document.getElementById('inp-tz') as HTMLSelectElement).value;
     const results = document.getElementById('date-results')!;
     if (!raw) { results.classList.add('hidden'); return; }
 
-    const d = new Date(raw);
+    // Respect UTC vs Local timezone selection (datetime-local omits offset)
+    const d = tz === 'utc' ? new Date(`${raw}Z`) : new Date(raw);
     if (isNaN(d.getTime())) { results.classList.add('hidden'); return; }
 
     const ms = d.getTime();
