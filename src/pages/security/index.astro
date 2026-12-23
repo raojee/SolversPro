@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import SearchOverlay from '../../components/SearchOverlay.astro';
 import ToolCard from '../../components/ToolCard.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 
@@ -15,7 +16,7 @@ const faqItems = [
   },
   {
     question: "What makes a password truly strong?",
-    answer: "A strong password is at least 16 characters long and combines uppercase letters, lowercase letters, numbers, and symbols. It should have no recognizable dictionary words, personal information, or predictable patterns. Our tool measures password entropy (bits of randomness) to give you an objective strength rating."
+    answer: "A strong password is at least 16 characters long and combines uppercase letters, lowercase letters, numbers, and symbols with no dictionary words or personal information. Increasing length raises combinatorial entropy exponentially: 16 random characters from a 94-character ASCII set yield ~105 bits of entropy."
   },
   {
     question: "Should I use a password manager with generated passwords?",
@@ -61,7 +62,8 @@ const relatedTools = [
   }
   </script>
   <Header />
-  <div class="container mx-auto px-4 py-12 max-w-6xl">
+  <SearchOverlay />
+  <main id="main-content" class="flex-1 container mx-auto px-4 py-12 max-w-6xl">
     <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Security Tools' }]} />
 
     <div class="mb-8 mt-4">
@@ -71,28 +73,45 @@ const relatedTools = [
         </div>
         <div>
           <h1 class="text-3xl md:text-4xl font-bold text-white">Security Tools</h1>
-          <p class="text-zinc-300 text-lg leading-relaxed mt-3">SolversPro Security Hub provides free, client-side cryptographic tools including CSPRNG password generation with zero server storage or telemetry.</p>
-          <p class="text-zinc-500 mt-1">Privacy-first utilities that run entirely in your browser — zero server uploads.</p>
+          <p class="text-zinc-300 text-lg leading-relaxed mt-3">SolversPro Security Hub provides free, client-side cryptographic utilities including CSPRNG password generation powered by <code>crypto.getRandomValues()</code> with zero server uploads.</p>
+          <p class="text-zinc-500 mt-1">All password generation and hashing runs locally in your browser's RAM.</p>
         </div>
       </div>
     </div>
 
     <!-- Rich intro content -->
     <div class="prose prose-invert max-w-none mb-10 text-zinc-300">
-      <h2>Browser-Based Security Utilities</h2>
+      <h2>Browser-Based Security &amp; Cryptographic Utilities</h2>
       <p>
-        Cybersecurity starts with good fundamentals: strong, unique passwords for every account and a solid understanding of how cryptographic tools work. Our free security utilities are built with a privacy-first philosophy — every computation runs locally inside your browser using the Web Cryptography API. No inputs are ever transmitted to a server.
+        Credential hygiene starts with unique, high-entropy passwords for every account and verifiable cryptographic primitives. Every security utility on SolversPro executes locally inside your browser using the W3C Web Cryptography API (<code>window.crypto</code>)—generated passwords, hashes, and tokens are never transmitted to or logged on any server.
       </p>
+      <h3>Password Entropy Reference (E = L × log₂(R))</h3>
       <p>
-        Whether you're a developer, a system administrator, or just someone who wants to protect their online accounts, our tools help you generate secure credentials, verify data integrity, and understand the cryptographic building blocks behind modern authentication.
+        Combinatorial password entropy depends on character pool size (<strong>R</strong>) and password length (<strong>L</strong>). Following NIST SP 800-63B guidance, length matters far more than ad-hoc symbol substitutions:
       </p>
+      <div class="overflow-x-auto not-prose my-6">
+        <table class="w-full text-left text-xs border-collapse text-zinc-300">
+          <thead>
+            <tr class="border-b border-white/10 text-zinc-400 font-mono uppercase">
+              <th class="py-2.5 px-3">Character Set (Pool Size R)</th>
+              <th class="py-2.5 px-3">8 Chars</th>
+              <th class="py-2.5 px-3">12 Chars</th>
+              <th class="py-2.5 px-3">16 Chars</th>
+              <th class="py-2.5 px-3">24 Chars</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/[0.06] font-mono">
+            <tr><td class="py-2 px-3 font-sans text-white">Digits only (0–9, R = 10)</td><td class="py-2 px-3 text-rose-400">26.6 bits</td><td class="py-2 px-3 text-amber-400">39.9 bits</td><td class="py-2 px-3 text-amber-400">53.2 bits</td><td class="py-2 px-3 text-emerald-400">79.7 bits</td></tr>
+            <tr><td class="py-2 px-3 font-sans text-white">Lowercase letters (a–z, R = 26)</td><td class="py-2 px-3 text-amber-400">37.6 bits</td><td class="py-2 px-3 text-amber-400">56.4 bits</td><td class="py-2 px-3 text-emerald-400">75.2 bits</td><td class="py-2 px-3 text-[#2dd4bf]">112.8 bits</td></tr>
+            <tr><td class="py-2 px-3 font-sans text-white">Alphanumeric (a–z, A–Z, 0–9, R = 62)</td><td class="py-2 px-3 text-amber-400">47.6 bits</td><td class="py-2 px-3 text-emerald-400">71.5 bits</td><td class="py-2 px-3 text-[#2dd4bf]">95.3 bits</td><td class="py-2 px-3 text-[#2dd4bf]">142.9 bits</td></tr>
+            <tr><td class="py-2 px-3 font-sans text-white">Full Printable ASCII (R = 94)</td><td class="py-2 px-3 text-amber-400">52.4 bits</td><td class="py-2 px-3 text-emerald-400">78.7 bits</td><td class="py-2 px-3 text-[#2dd4bf]">104.9 bits</td><td class="py-2 px-3 text-[#2dd4bf]">157.3 bits</td></tr>
+          </tbody>
+        </table>
+      </div>
       <h3>Tools in This Category</h3>
       <ul class="list-disc pl-5 space-y-1">
-        <li><strong>Random Password Generator:</strong> Create passwords of any length using custom character sets (uppercase, lowercase, numbers, symbols). See real-time entropy scores so you know exactly how strong your password is.</li>
+        <li><strong>Random Password Generator:</strong> Create single or bulk CSPRNG passwords with customizable length, character sets, and real-time strength feedback via <code>crypto.getRandomValues()</code>.</li>
       </ul>
-      <p>
-        All security tools on SolversPro use cryptographically secure random number generation (CSPRNG) via <code>crypto.getRandomValues()</code> — the same standard used by operating systems to seed secure key material. Your generated passwords and hashes are never logged, stored, or transmitted anywhere.
-      </p>
     </div>
 
     <!-- Tools grid -->
@@ -120,6 +139,6 @@ const relatedTools = [
         ))}
       </div>
     </section>
-  </div>
+  </main>
   <Footer />
 </BaseLayout>

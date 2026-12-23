@@ -105,7 +105,7 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 ### Security Tools — Password Generator & Crypto
 - URL: https://solverspro.com/security/
 - Summary: Free privacy-first security tools. Generate cryptographically secure random passwords with custom length and character sets locally in your browser.
-- Sections: Browser-Based Security Utilities | Related Tools | Frequently Asked Questions | Product | Company
+- Sections: Browser-Based Security & Cryptographic Utilities | Related Tools | Frequently Asked Questions | Product | Company
 
 ### Text Tools — Word Counter & Case Converter
 - URL: https://solverspro.com/text/
@@ -303,9 +303,9 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 - Summary: Calculate the determinant of a 3x3 matrix, inverse, and transpose instantly online. Free step-by-step 3x3 determinant solver with no signup required.
 - Sections: Result | 3x3 Matrix Properties & Invertibility Reference | Frequently Asked Questions | Share & Embed | Similar Tools
 
-### Percentage Calculator — Instant Results
+### Percentage Calculator — % Of, Increase & Change
 - URL: https://solverspro.com/math/percentage-calculator/
-- Summary: Free percentage calculator with 3 modes: find a percentage of a number, calculate what percent X is of Y, and compute percentage increase or decrease.
+- Summary: Free percentage calculator with 3 instant modes: X% of Y, what percent X is of Y, and percentage increase/decrease with step-by-step formulas. No signup.
 - Sections: What is X% of Y? | X is what percent of Y? | Percentage Increase / Decrease | How to Use | Common Use Cases
 
 ### Quadratic Equation Solver — Roots & Vertex
@@ -323,9 +323,9 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 - Summary: Free online scientific calculator with trigonometry, logarithms, exponents, and constants. Perfect for STEM students. No signup required.
 - Sections: Scientific Function Syntax & Calculation Reference | Frequently Asked Questions | Share & Embed | Similar Tools | Product
 
-### Statistics Calculator — Mean, Median & Mode
+### Statistics Calculator — Mean, Median, Mode & SD
 - URL: https://solverspro.com/math/statistics-calculator/
-- Summary: Free statistics calculator to compute mean, median, mode, variance, and standard deviation for any dataset. Instant results with clear formula breakdowns.
+- Summary: Free statistics calculator for mean, median, mode, sample & population variance (s², σ²), and standard deviation. Instant dataset results in your browser.
 - Sections: How to Use This Statistics Calculator | Worked Example: Step-by-Step Calculation | Core Concepts of Descriptive Statistics | Descriptive Statistics Metric Reference | Frequently Asked Questions
 
 ### Unit Converter — Length, Weight & Temp
@@ -443,9 +443,9 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 
 ## HEALTH Tools
 
-### Adult BMI Calculator — Women & Men
+### BMI Calculator for Men & Women (Adult WHO)
 - URL: https://solverspro.com/health/bmi-calculator-adult/
-- Summary: Calculate your adult Body Mass Index (BMI) instantly for women and men, view WHO weight categories, and check healthy weight ranges—100% private.
+- Summary: Free adult BMI calculator for men and women (metric & imperial). Check your Body Mass Index, WHO healthy weight range, and formula breakdown privately.
 - Sections: How to Use | Common Use Cases | WHO Adult BMI Weight Categories | How to Calculate BMI for Women | Frequently Asked Questions
 
 ### Child & Teen BMI Calculator (Ages 2–19)

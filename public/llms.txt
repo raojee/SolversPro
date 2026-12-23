@@ -78,11 +78,11 @@
 - [Age Calculator — Exact Age & Birthday](https://solverspro.com/math/age-calculator/): Free chronological age calculator to find your exact age in years, months, days, and minutes, plus a live countdown to your next birthday in your browser.
 - [Geometry Calculator — Area & Volume](https://solverspro.com/math/geometry-calculator/): Calculate area, perimeter, circumference, surface area, and volume for 2D and 3D shapes. Free, instant, and browser-based geometry tool.
 - [3x3 Matrix Calculator — Determinant & Inverse](https://solverspro.com/math/matrix-calculator/): Calculate the determinant of a 3x3 matrix, inverse, and transpose instantly online. Free step-by-step 3x3 determinant solver with no signup required.
-- [Percentage Calculator — Instant Results](https://solverspro.com/math/percentage-calculator/): Free percentage calculator with 3 modes: find a percentage of a number, calculate what percent X is of Y, and compute percentage increase or decrease.
+- [Percentage Calculator — % Of, Increase & Change](https://solverspro.com/math/percentage-calculator/): Free percentage calculator with 3 instant modes: X% of Y, what percent X is of Y, and percentage increase/decrease with step-by-step formulas. No signup.
 - [Quadratic Equation Solver — Roots & Vertex](https://solverspro.com/math/quadratic-solver/): Free online quadratic equation solver. Instantly find the roots, discriminant, and vertex of any quadratic function with step-by-step arithmetic.
 - [Random Number Generator — Ints & Decimals](https://solverspro.com/math/random-number-generator/): Generate random numbers within a specific range instantly. Support for multiple numbers, decimals, and custom separators. Free and browser-based.
 - [Scientific Calculator — Trig & Logs](https://solverspro.com/math/scientific-calculator/): Free online scientific calculator with trigonometry, logarithms, exponents, and constants. Perfect for STEM students. No signup required.
-- [Statistics Calculator — Mean, Median & Mode](https://solverspro.com/math/statistics-calculator/): Free statistics calculator to compute mean, median, mode, variance, and standard deviation for any dataset. Instant results with clear formula breakdowns.
+- [Statistics Calculator — Mean, Median, Mode & SD](https://solverspro.com/math/statistics-calculator/): Free statistics calculator for mean, median, mode, sample & population variance (s², σ²), and standard deviation. Instant dataset results in your browser.
 - [Unit Converter — Length, Weight & Temp](https://solverspro.com/math/unit-converter/): Instantly convert between metric and imperial units for length, weight, temperature, area, and volume. Fast, free, and 100% client-side in your browser.
 
 ## FINANCE Tools
@@ -114,7 +114,7 @@
 - [Wire Size & Voltage Drop Calculator](https://solverspro.com/trades/wire-size/): Calculate the correct AWG wire size and check voltage drop based on load, distance, and material using NEC approximations.
 
 ## HEALTH Tools
-- [Adult BMI Calculator — Women & Men](https://solverspro.com/health/bmi-calculator-adult/): Calculate your adult Body Mass Index (BMI) instantly for women and men, view WHO weight categories, and check healthy weight ranges—100% private.
+- [BMI Calculator for Men & Women (Adult WHO)](https://solverspro.com/health/bmi-calculator-adult/): Free adult BMI calculator for men and women (metric & imperial). Check your Body Mass Index, WHO healthy weight range, and formula breakdown privately.
 - [Child & Teen BMI Calculator (Ages 2–19)](https://solverspro.com/health/bmi-calculator-child/): Free BMI percentile calculator for children and teens ages 2–19 using official CDC growth chart data. Fast, accurate, and 100% private in your browser.
 - [TDEE Calculator — Calorie & Metabolism](https://solverspro.com/health/tdee-calculator/): Free TDEE calculator using the Mifflin-St Jeor equation. Calculate your daily calorie needs for weight loss, maintenance, or muscle gain. No signup required.
 

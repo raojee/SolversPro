@@ -115,19 +115,19 @@
       execute: async function(params) {
         const query = (params.query || '').toLowerCase();
         const catalog = [
-          { name: 'Mortgage Calculator', url: '/finance/mortgage-calculator', category: 'finance' },
-          { name: 'Compound Interest', url: '/finance/compound-interest', category: 'finance' },
-          { name: 'JSON Tools', url: '/developer/json-tools', category: 'developer' },
-          { name: 'XML Tools', url: '/developer/xml-tools', category: 'developer' },
-          { name: 'Base64 Converter', url: '/developer/base64-converter', category: 'developer' },
-          { name: 'JWT Decoder', url: '/developer/jwt-decoder', category: 'developer' },
-          { name: 'BMI Calculator', url: '/health/bmi-calculator-adult', category: 'health' },
-          { name: 'TDEE Calculator', url: '/health/tdee-calculator', category: 'health' },
-          { name: 'Concrete Slab Calculator', url: '/trades/concrete-slab-calculator', category: 'trades' },
-          { name: 'Lumber Board Feet', url: '/trades/board-feet-calculator', category: 'trades' },
-          { name: 'Scientific Calculator', url: '/math/scientific-calculator', category: 'math' },
-          { name: 'Quadratic Solver', url: '/math/quadratic-solver', category: 'math' },
-          { name: 'Unit Converter', url: '/math/unit-converter', category: 'math' }
+          { name: 'Mortgage Calculator', url: '/finance/mortgage-calculator/', category: 'finance' },
+          { name: 'Compound Interest', url: '/finance/compound-interest/', category: 'finance' },
+          { name: 'JSON Tools', url: '/developer/json-tools/', category: 'developer' },
+          { name: 'XML Tools', url: '/developer/xml-tools/', category: 'developer' },
+          { name: 'Base64 Converter', url: '/developer/base64-converter/', category: 'developer' },
+          { name: 'JWT Decoder', url: '/developer/jwt-decoder/', category: 'developer' },
+          { name: 'BMI Calculator', url: '/health/bmi-calculator-adult/', category: 'health' },
+          { name: 'TDEE Calculator', url: '/health/tdee-calculator/', category: 'health' },
+          { name: 'Concrete Slab Calculator', url: '/trades/concrete-slab/', category: 'trades' },
+          { name: 'Lumber Board Feet', url: '/trades/board-feet/', category: 'trades' },
+          { name: 'Scientific Calculator', url: '/math/scientific-calculator/', category: 'math' },
+          { name: 'Quadratic Solver', url: '/math/quadratic-solver/', category: 'math' },
+          { name: 'Unit Converter', url: '/math/unit-converter/', category: 'math' }
         ];
         const matches = catalog.filter(t => t.name.toLowerCase().includes(query) || t.category.includes(query));
         return { count: matches.length, tools: matches };

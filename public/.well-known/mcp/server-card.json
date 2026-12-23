@@ -1,13 +1,17 @@
 {
   "$schema": "https://modelcontextprotocol.io/schema/server-card.json",
   "serverInfo": {
-    "name": "SolversPro MCP Server",
-    "version": "1.0.0",
-    "description": "Unified MCP server providing mathematical solvers, financial calculators, health metrics, and developer tools."
+    "name": "SolversPro WebMCP & Solver API",
+    "version": "1.1.0",
+    "description": "Browser-native WebMCP tools (/scripts/webmcp.js) and REST text-streaming AI solver endpoint (/api/solve). Note: /api/solve is a plain HTTP POST streaming endpoint, not a JSON-RPC MCP server."
   },
   "transport": {
-    "type": "streamable-http",
-    "endpoint": "https://solverspro.com/api/solve"
+    "type": "webmcp-client",
+    "script": "https://solverspro.com/scripts/webmcp.js",
+    "restEndpoints": {
+      "solve": "https://solverspro.com/api/solve",
+      "openapi": "https://solverspro.com/api/openapi.json"
+    }
   },
   "capabilities": {
     "tools": {

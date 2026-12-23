@@ -16,7 +16,7 @@
       "type": "skill",
       "description": "Format, validate, and convert developer data formats including JSON, XML, YAML, Base64, and JWTs using SolversPro.",
       "url": "https://solverspro.com/.well-known/agent-skills/developer-tools/SKILL.md",
-      "sha256": "118a55cacf24b7683ad83e03b191d2f4574961e31f3471a3b7ebc038a143e130"
+      "sha256": "6774230c2dadcf74668f65facc25b7d2cfc3dbeeb58bdc6f8cf5cc97637459c9"
     }
   ]
 }
