@@ -786,11 +786,12 @@
       return;
     }
 
+    const escH = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     list.innerHTML = outages.slice(0, 5).map(o => {
       const type = (o.type || 'OUTAGE').toUpperCase();
-      const scope = o.scope || o.asName || o.locations?.[0] || 'Regional Network';
-      const desc = o.description || o.reason || 'Observed connectivity degradation';
-      const time = o.startDate ? new Date(o.startDate).toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Recent';
+      const scope = escH(o.scope || o.asName || o.locations?.[0] || 'Regional Network');
+      const desc = escH(o.description || o.reason || 'Observed connectivity degradation');
+      const time = escH(o.startDate ? new Date(o.startDate).toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Recent');
       const isOutage = type.includes('OUTAGE') || type.includes('OFFLINE');
 
       return `

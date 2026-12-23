@@ -67,7 +67,7 @@ export function generateImageSitemap(outDir = 'dist/client') {
       }
 
       const url = `https://solverspro.com/${category}/${slug}/`;
-      toolsMap.set(slug, { slug, category, title, description, url });
+      toolsMap.set(slug, { slug, category, title, description, url, content });
     }
   }
 
@@ -83,12 +83,13 @@ export function generateImageSitemap(outDir = 'dist/client') {
 
     const nameWithoutExt = path.basename(imgFile, ext);
 
-    // Match exact slug or slug with suffix (e.g. json-to-python, json-to-python-1, json-to-python_2)
-    for (const [slug] of toolsMap.entries()) {
+    // Match exact slug or slug with suffix ONLY if the image is actually rendered in the page source
+    for (const [slug, tool] of toolsMap.entries()) {
       if (
-        nameWithoutExt === slug ||
-        nameWithoutExt.startsWith(`${slug}-`) ||
-        nameWithoutExt.startsWith(`${slug}_`)
+        (nameWithoutExt === slug ||
+          nameWithoutExt.startsWith(`${slug}-`) ||
+          nameWithoutExt.startsWith(`${slug}_`)) &&
+        tool.content.includes(`/images/tools/${imgFile}`)
       ) {
         if (!toolImagesMap.has(slug)) {
           toolImagesMap.set(slug, []);

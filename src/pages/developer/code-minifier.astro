@@ -160,7 +160,7 @@ const schema = {
 
       <!-- FAQ Section with Schema.org JSON-LD -->
       <ToolFAQ faqs={[
-        { question: "Does minifying code change how it behaves in the browser?", answer: "No. Minification only strips non-functional characters such as formatting whitespace, line returns, and developer comments. The parsed AST and execution logic remain 100% identical." },
+        { question: "Does minifying code change how it behaves in the browser?", answer: "For HTML, CSS, and semicolon-terminated JavaScript, minification strips comments and unnecessary whitespace while preserving string literals and regexes. Always test minified scripts if your code relies on Automatic Semicolon Insertion (ASI)." },
         { question: "Is my source code uploaded to any external server during minification?", answer: "No. All minification algorithms execute entirely inside your local browser sandbox via JavaScript. Your source code never leaves your device." },
         { question: "What is the difference between code minification and compression (Gzip/Brotli)?", answer: "Minification optimizes the plain text code structure before transmission. Gzip and Brotli apply dictionary and Huffman encoding during network transit. Using both together yields maximum bandwidth savings." }
       ]} />
@@ -205,14 +205,86 @@ const schema = {
   }
 
   function minifyJS(code: string) {
-    // Note: Basic regex JS minification is prone to errors, but acceptable for simple tools.
-    // Removes single line comments, multi line comments, and multiple spaces.
-    return code
-      .replace(/\/\*[\s\S]*?\*\//g, '') // multiline comments
-      .replace(/\/\/.*/g, '') // single line comments
-      .replace(/\s+/g, ' ') // multiple spaces
-      .replace(/\s*([\{\}\(\)\=\+\-\*\/\:\;\,\<\>\!\&\|])\s*/g, '$1') // remove space around operators
-      .trim();
+    // Token-aware JS minifier that preserves string literals, template literals, and regex literals
+    // so URLs (https://...) and quoted text are never corrupted.
+    let out = '';
+    let i = 0;
+    let lastNonWs = '';
+    const len = code.length;
+    const regexPrev = new Set(['', '(', '[', '{', ',', ';', ':', '=', '!', '?', '&', '|', '^', '~', '+', '-', '*', '%', '<', '>', '\n']);
+    const punct = new Set(['{', '}', '(', ')', '[', ']', ';', ',', ':', '=', '!', '?', '&', '|', '<', '>', '*', '%']);
+
+    while (i < len) {
+      const ch = code[i];
+      const next = code[i + 1] || '';
+
+      // Single-line comment
+      if (ch === '/' && next === '/') {
+        const end = code.indexOf('\n', i);
+        i = end === -1 ? len : end + 1;
+        continue;
+      }
+      // Multi-line comment
+      if (ch === '/' && next === '*') {
+        const end = code.indexOf('*/', i + 2);
+        i = end === -1 ? len : end + 2;
+        continue;
+      }
+      // String / template literals (preserved verbatim)
+      if (ch === '"' || ch === "'" || ch === '`') {
+        const q = ch;
+        let j = i + 1;
+        while (j < len) {
+          if (code[j] === '\\') { j += 2; continue; }
+          if (code[j] === q) { j++; break; }
+          j++;
+        }
+        out += code.slice(i, j);
+        i = j;
+        lastNonWs = q;
+        continue;
+      }
+      // Regex literal
+      const trailingWord = out.match(/\b(return|case|throw|in|of|typeof|void|delete|new|else|do)\s*$/);
+      if (ch === '/' && next !== '/' && next !== '*' && (regexPrev.has(lastNonWs) || trailingWord)) {
+        let j = i + 1;
+        let inClass = false;
+        while (j < len) {
+          if (code[j] === '\\') { j += 2; continue; }
+          if (code[j] === '[') inClass = true;
+          else if (code[j] === ']') inClass = false;
+          else if (code[j] === '/' && !inClass) {
+            j++;
+            while (j < len && /[a-z]/i.test(code[j])) j++;
+            break;
+          } else if (code[j] === '\n') {
+            break;
+          }
+          j++;
+        }
+        out += code.slice(i, j);
+        i = j;
+        lastNonWs = '/';
+        continue;
+      }
+      // Whitespace outside literals
+      if (/\s/.test(ch)) {
+        while (i < len && /\s/.test(code[i])) i++;
+        const after = code[i] || '';
+        const prev = out[out.length - 1] || '';
+        if (prev && after && !punct.has(prev) && !punct.has(after) && prev !== ' ') {
+          out += ' ';
+        }
+        continue;
+      }
+      if (punct.has(ch) && out.endsWith(' ')) {
+        out = out.slice(0, -1);
+      }
+      out += ch;
+      lastNonWs = ch;
+      i++;
+    }
+    return out.trim();
   }
 
   function minify() {
@@ -242,7 +314,13 @@ const schema = {
   }
 
   document.getElementById('btn-minify')?.addEventListener('click', minify);
-  
+
+  document.getElementById('btn-clear')?.addEventListener('click', () => {
+    inputEl.value = '';
+    outputEl.value = '';
+    updateStats(0, 0);
+  });
+
   document.getElementById('btn-copy')?.addEventListener('click', () => {
     if (outputEl.value) copyToClipboard(outputEl.value);
   });

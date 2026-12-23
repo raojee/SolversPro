@@ -185,6 +185,10 @@ const contactSchema = {
   const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement;
   const statusBox = document.getElementById('contact-status') as HTMLDivElement;
 
+  function escHtml(s: string) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
   function showStatus(html: string, variant: 'success' | 'info' | 'error') {
     if (!statusBox) return;
     statusBox.className = 'rounded-lg p-4 text-sm border leading-relaxed ';
@@ -221,7 +225,7 @@ const contactSchema = {
 
       if (response.ok && result.success) {
         showStatus(
-          `<strong>Message sent!</strong> Thank you, ${name}. Our team has received your inquiry and will reply to <strong>${email}</strong> within 24–48 business hours.`,
+          `<strong>Message sent!</strong> Thank you, ${escHtml(name)}. Our team has received your inquiry and will reply to <strong>${escHtml(email)}</strong> within 24–48 business hours.`,
           'success'
         );
         (window as any).showToast?.("Message sent! We'll get back to you soon.", 'success', 5000);

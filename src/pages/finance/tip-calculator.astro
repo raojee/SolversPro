@@ -393,7 +393,8 @@ const faqItems = [
     peopleError.classList.add('hidden');
 
     const bill = parseFloat(billInput.value);
-    const tipPct = parseFloat(tipPctInput.value);
+    const rawTipPct = parseFloat(tipPctInput.value);
+    const tipPct = Number.isFinite(rawTipPct) && rawTipPct >= 0 ? rawTipPct : 0;
     const people = parseInt(peopleInput.value, 10);
     const roundUp = roundUpCheck.checked;
 
@@ -415,13 +416,14 @@ const faqItems = [
 
     let tip = bill * (tipPct / 100);
     let total = bill + tip;
+    let effectivePct = tipPct;
 
     if (roundUp && total > 0) {
       const roundedTotal = Math.ceil(total);
-      // If already a whole number, keep it; otherwise round up
       if (roundedTotal > total) {
         total = roundedTotal;
         tip = total - bill;
+        effectivePct = bill > 0 ? (tip / bill) * 100 : tipPct;
       }
     }
 
@@ -430,7 +432,9 @@ const faqItems = [
     // Update UI
     resultTipAmount.textContent = formatCurrency(tip);
     resultTotalAmount.textContent = formatCurrency(total);
-    resultSentence.textContent = `${tipPct}% tip on ${formatCurrency(bill)} = ${formatCurrency(tip)}`;
+    resultSentence.textContent = roundUp && Math.abs(effectivePct - tipPct) > 0.01
+      ? `${effectivePct.toFixed(1)}% effective tip (rounded up from ${tipPct}%) on ${formatCurrency(bill)} = ${formatCurrency(tip)}`
+      : `${tipPct}% tip on ${formatCurrency(bill)} = ${formatCurrency(tip)}`;
 
     if (people > 1) {
       perPersonCard.classList.remove('hidden');

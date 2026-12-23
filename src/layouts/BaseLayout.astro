@@ -383,6 +383,39 @@ const ogImageAbsolute = new URL(ogImage, Astro.site || 'https://solverspro.com')
   <Toast />
   <ActivityTracker />
 
+  <!-- Non-intrusive Cookie & Analytics Consent Banner (Consent Mode v2) -->
+  <div id="sp-consent-banner" role="dialog" aria-label="Cookie and analytics preferences" class="hidden fixed bottom-4 right-4 z-50 max-w-sm bg-[#13131f]/95 border border-white/[0.12] rounded-xl p-4 shadow-2xl backdrop-blur-md text-xs text-zinc-300">
+    <p class="leading-relaxed mb-3">
+      We use optional analytics and advertising cookies to keep SolversPro free. Core tools run locally in your browser. See our <a href="/privacy/" class="text-[#2dd4bf] underline">Privacy Policy</a>.
+    </p>
+    <div class="flex items-center justify-end gap-2">
+      <button type="button" id="sp-consent-decline" class="px-3 py-1.5 rounded-lg border border-white/[0.12] text-zinc-400 hover:text-white hover:border-white/[0.25] transition-colors cursor-pointer">Decline</button>
+      <button type="button" id="sp-consent-accept" class="px-3 py-1.5 rounded-lg bg-[#2dd4bf] hover:bg-[#5eead4] text-slate-950 font-semibold transition-colors cursor-pointer">Accept</button>
+    </div>
+  </div>
+  <script is:inline>
+    (function() {
+      var ua = navigator.userAgent || '';
+      if (/bot|crawl|spider|slurp|bingpreview|lighthouse|gtmetrix|headless|gptbot|oai-searchbot|claudebot|perplexity/i.test(ua)) return;
+      if (window.location.search.indexOf('embed=1') !== -1) return;
+      if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+      var stored = null;
+      try { stored = localStorage.getItem('sp_cookie_consent'); } catch (e) {}
+      var banner = document.getElementById('sp-consent-banner');
+      if (!stored && banner) {
+        banner.classList.remove('hidden');
+        document.getElementById('sp-consent-accept')?.addEventListener('click', function() {
+          window.__setSolversProConsent && window.__setSolversProConsent('granted');
+          banner.classList.add('hidden');
+        });
+        document.getElementById('sp-consent-decline')?.addEventListener('click', function() {
+          window.__setSolversProConsent && window.__setSolversProConsent('denied');
+          banner.classList.add('hidden');
+        });
+      }
+    })();
+  </script>
+
   <!-- Hidden Google Translate Element & Script (Loaded strictly on non-EN preference or user interaction) -->
   <div id="google_translate_element" style="display:none;" aria-hidden="true"></div>
   <script is:inline>

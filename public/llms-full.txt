@@ -13,7 +13,7 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 ### SolversPro | Solve Anything. Instantly.
 - URL: https://solverspro.com/
 - Summary: Free, lightning-fast, client-side calculation engines for engineering, finance, and health. All running at the speed of light, right in your browser.
-- Sections: Try It Right Now | Live Time & Timezone Comparison | What We Offer | Universal AI Solver | Loved by Professionals
+- Sections: Try It Right Now | Live Time & Timezone Comparison | What We Offer | Universal AI Solver | Note from the Founder
 
 ### About SolversPro — Engineering Standards & Privacy-First Tools
 - URL: https://solverspro.com/about/

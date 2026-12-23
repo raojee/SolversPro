@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import SearchOverlay from '../../components/SearchOverlay.astro';
 import CategoryCard from '../../components/CategoryCard.astro';
 import ToolCard from '../../components/ToolCard.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -30,7 +31,8 @@ const jsonLd = {
   jsonLd={jsonLd}
 >
   <Header />
-  <div class="container mx-auto px-4 py-12 max-w-6xl">
+  <SearchOverlay />
+  <main id="main-content" class="flex-1 container mx-auto px-4 py-12 max-w-6xl">
     <Breadcrumbs items={[
       { label: 'Home', href: '/' },
       { label: 'Developer Tools' },
@@ -70,6 +72,6 @@ const jsonLd = {
         <ToolCard {...tool} />
       ))}
     </div>
-  </div>
+  </main>
   <Footer />
 </BaseLayout>
