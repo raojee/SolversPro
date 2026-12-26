@@ -81,9 +81,9 @@ const faqItems = [
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-x-6">
-          <InputField label="a" name="a" value={1} step={0.01} />
-          <InputField label="b" name="b" value={-3} step={0.01} />
-          <InputField label="c" name="c" value={2} step={0.01} />
+          <InputField label="Coefficient a (x²)" name="a" type="number" value={1} step="any" required={true} />
+          <InputField label="Coefficient b (x)" name="b" type="number" value={-3} step="any" required={true} />
+          <InputField label="Constant c" name="c" type="number" value={2} step="any" required={true} />
         </div>
 
         <div class="mt-6">
@@ -92,7 +92,7 @@ const faqItems = [
       </form>
 
       <!-- Results -->
-      <div id="results-section" class="hidden space-y-6 mb-12 max-w-2xl mx-auto">
+      <div id="results-section" aria-live="polite" class="hidden space-y-6 mb-12 max-w-2xl mx-auto">
         <div class="result-surface p-6 md:p-8 rounded-xl border bg-white/[0.02] shadow-sm" id="result-summary">
           
           <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
@@ -114,6 +114,8 @@ const faqItems = [
               <p class="text-2xl font-bold text-white" id="result-vertex">(0, 0)</p>
             </div>
           </div>
+
+          <div id="result-steps" class="hidden mb-6 p-4 bg-[#0d0d14] border border-white/[0.06] rounded-lg font-mono text-xs text-zinc-300 space-y-1.5 overflow-x-auto"></div>
           
           <div class="flex justify-end pt-4 border-t border-white/[0.05]">
             <SaveResultButton id="save-quadratic-btn" />
@@ -238,6 +240,23 @@ const faqItems = [
       const vY = -delta / (4 * a);
       document.getElementById('result-delta')!.textContent = formatNum(delta);
       document.getElementById('result-vertex')!.textContent = `(${formatNum(vX)}, ${formatNum(vY)})`;
+
+      const stepsEl = document.getElementById('result-steps');
+      if (stepsEl) {
+        const twoA = 2 * a;
+        const rootStep =
+          delta > 0
+            ? `3. x = (${formatNum(-b)} ± √${formatNum(delta)}) / ${formatNum(twoA)} = (${formatNum(-b)} ± ${formatNum(Math.sqrt(delta))}) / ${formatNum(twoA)}`
+            : delta === 0
+              ? `3. x = ${formatNum(-b)} / ${formatNum(twoA)} = ${formatNum(-b / twoA)}`
+              : `3. x = (${formatNum(-b)} ± i√${formatNum(-delta)}) / ${formatNum(twoA)} = ${formatNum(-b / twoA)} ± ${formatNum(Math.abs(Math.sqrt(-delta) / twoA))}i`;
+        stepsEl.innerHTML =
+          `<div class="text-zinc-500 uppercase tracking-wider mb-1">Step-by-Step Arithmetic</div>` +
+          `<div>1. Discriminant: Δ = (${b})² − 4(${a})(${c}) = ${formatNum(b * b)} − (${formatNum(4 * a * c)}) = ${formatNum(delta)}</div>` +
+          `<div>2. Vertex: h = −(${b}) / (2×${a}) = ${formatNum(vX)}, k = f(${formatNum(vX)}) = ${formatNum(vY)}</div>` +
+          `<div class="text-[#2dd4bf]">${rootStep}</div>`;
+        stepsEl.classList.remove('hidden');
+      }
 
       document.getElementById('results-section')?.classList.remove('hidden');
       btn?.removeAttribute('data-loading');

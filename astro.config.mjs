@@ -36,7 +36,6 @@ const LASTMOD_MAP = {
   'https://solverspro.com/trades/':                      '2026-06-10',
   'https://solverspro.com/network/':                     '2026-11-11',
   'https://solverspro.com/health/':                      '2026-06-01',
-  'https://solverspro.com/qr/':                          '2026-06-01',
   'https://solverspro.com/security/':                    '2026-06-01',
   'https://solverspro.com/weather/':                     '2026-12-01',
   'https://solverspro.com/blog/':                        '2026-12-01',
@@ -200,7 +199,7 @@ function getPriorityAndChangefreq(url) {
     return { priority: 1.0, changefreq: 'weekly' };
   }
   // All-tools + category hubs
-  if (path === '/all-tools/' || /^\/(developer|pdf|math|text|finance|trades|network|health|qr|security|weather|blog)\/$/.test(path)) {
+  if (path === '/all-tools/' || /^\/(developer|pdf|math|text|finance|trades|network|health|security|weather|blog)\/$/.test(path)) {
     return { priority: 0.8, changefreq: 'monthly' };
   }
   // Blog posts

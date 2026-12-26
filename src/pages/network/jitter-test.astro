@@ -16,7 +16,7 @@ const schema = {
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Any (web browser)",
   "browserRequirements": "Requires HTML5/JavaScript",
-  "description": "Free browser-based network jitter and ping stability test measuring RFC 3550 jitter, min/avg/max RTT latency, standard deviation, and packet loss in real time.",
+  "description": "Free browser-based network jitter and ping stability test measuring mean consecutive HTTPS RTT delta, min/avg/max latency, standard deviation, and failed-probe loss in real time.",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -40,7 +40,7 @@ const faqs = [
   },
   {
     question: "How does the SolversPro Network Jitter Test calculate jitter?",
-    answer: "The tool sends a sequence of lightweight HTTPS round-trip timing (RTT) probes directly from your browser and computes both the average consecutive RTT delta (RFC 3550 inter-arrival jitter) and standard deviation, alongside minimum, average, and maximum ping and failed-probe packet loss."
+    answer: "The tool sends a sequence of lightweight HTTPS round-trip timing (RTT) probes directly from your browser and computes the mean consecutive HTTPS RTT delta (the average absolute difference between back-to-back probes) and standard deviation, alongside minimum, average, and maximum ping and failed-probe loss."
   },
   {
     question: "How can I reduce high internet jitter?",
@@ -51,7 +51,7 @@ const faqs = [
 
 <BaseLayout
   title="Network Jitter Test — Ping & Stability | SolversPro"
-  description="Free online network jitter test to measure ping stability, RFC 3550 jitter, min/max latency, and packet loss in your browser for gaming and VoIP calls."
+  description="Free online network jitter test to measure ping stability, mean consecutive HTTPS RTT delta, min/max latency, and probe loss for gaming and VoIP calls."
   canonical="https://solverspro.com/network/jitter-test/"
   schema={schema}
 >
@@ -69,7 +69,7 @@ const faqs = [
       <div class="mb-10 mt-4">
         <h1 class="text-4xl font-bold text-white mb-4">📶 Network Jitter Test</h1>
         <p class="text-zinc-300 text-lg max-w-2xl">
-          The SolversPro Network Jitter Test is a free, browser-based latency diagnostic tool that measures real-time ping (RTT), RFC 3550 jitter, packet loss, and connection stability without installing software.
+          The SolversPro Network Jitter Test is a free, browser-based latency diagnostic tool that measures real-time HTTPS ping (RTT), mean consecutive RTT delta (jitter), probe loss, and connection stability without installing software.
         </p>
       </div>
 
@@ -107,7 +107,7 @@ const faqs = [
         <!-- Progress bar -->
         <div class="mt-5">
           <div class="flex items-center justify-between text-xs text-zinc-400 mb-1.5">
-            <span id="status-text">Ready to measure network jitter</span>
+            <span id="status-text" role="status" aria-live="polite">Ready to measure network jitter</span>
             <span id="progress-label" class="font-mono">0 / 35</span>
           </div>
           <div class="w-full h-2 bg-white/[0.05] rounded-full overflow-hidden">
@@ -117,8 +117,8 @@ const faqs = [
       </div>
 
       <!-- Primary Jitter Readout -->
-      <div class="bg-gradient-to-br from-[#0d0d14] to-[#111122] border border-[#2dd4bf]/20 rounded-2xl p-8 mb-6 text-center shadow-xl shadow-[#2dd4bf]/5">
-        <div class="text-xs text-zinc-400 uppercase tracking-widest font-semibold mb-2">Measured Jitter (Mean Delta)</div>
+      <div aria-live="polite" class="bg-gradient-to-br from-[#0d0d14] to-[#111122] border border-[#2dd4bf]/20 rounded-2xl p-8 mb-6 text-center shadow-xl shadow-[#2dd4bf]/5">
+        <div class="text-xs text-zinc-400 uppercase tracking-widest font-semibold mb-2">Measured Jitter (Mean Consecutive HTTPS RTT Delta)</div>
         <div class="flex items-baseline justify-center gap-2 mb-4">
           <span id="jitter-value" class="text-5xl sm:text-6xl font-bold font-mono text-white">--</span>
           <span class="text-xl text-zinc-400 font-mono">ms</span>

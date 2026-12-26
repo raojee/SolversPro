@@ -15,7 +15,7 @@ const schema = {
   "url": "https://solverspro.com/pdf/pdf-flatten/",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Any (web browser)",
-  "description": "Flatten PDF interactive form fields, checkboxes, digital signatures, and annotations into static graphics for universal reader compatibility.",
+  "description": "Flatten interactive PDF AcroForm fields, checkboxes, radio buttons, and dropdowns into static page graphics for universal reader compatibility.",
   "provider": {
     "@type": "Organization",
     "name": "SolversPro",
@@ -31,21 +31,21 @@ const schema = {
 const faqs = [
   {
     question: "Why should I flatten a PDF file?",
-    answer: "Flattening locks all interactive elements—including fillable text fields, checkboxes, radio buttons, and digital annotations—into the permanent visual page stream so they cannot be edited, altered, or lost when opened in legacy PDF readers."
+    answer: "Flattening locks interactive AcroForm elements—including fillable text fields, checkboxes, radio buttons, and dropdown menus—into the permanent visual page stream so they cannot be edited, altered, or lost when opened in legacy PDF readers."
   },
   {
     question: "Does flattening reduce the file size of a PDF?",
-    answer: "Yes, in many cases flattening reduces PDF file size by stripping out interactive Acrobat Forms (AcroForms) scripts, dynamic XFA dictionaries, and annotation metadata."
+    answer: "Yes, in many cases flattening reduces PDF file size by stripping out interactive Acrobat Forms (AcroForms) field dictionaries and widget structures while keeping the rendered text visible."
   },
   {
     question: "Are my confidential legal or financial forms uploaded to any server?",
-    answer: "No. The entire PDF flattening process runs directly inside your web browser using client-side WebAssembly and JavaScript. No files or form data are ever transmitted."
+    answer: "No. The entire PDF flattening process runs directly inside your web browser using client-side JavaScript (pdf-lib). No files or form data are ever transmitted."
   }
 ];
 ---
 <BaseLayout
   title="Flatten PDF — Static Text & Forms | SolversPro"
-  description="Flatten PDF form fields, checkboxes, and annotations into permanent static content for universal compatibility. 100% private, free online browser tool."
+  description="Flatten interactive PDF AcroForm fields, checkboxes, and dropdowns into permanent static content for universal compatibility. 100% private browser tool."
   canonical="https://solverspro.com/pdf/pdf-flatten/"
   schema={schema}
 >
@@ -57,20 +57,20 @@ const faqs = [
       <div class="mb-8 mt-4 text-center">
         <h1 class="text-3xl md:text-4xl font-bold text-white mb-3">Flatten PDF</h1>
         <p class="text-zinc-300 text-base leading-relaxed mb-4 max-w-2xl mx-auto">
-          The SolversPro PDF Flatten Tool is a free client-side utility that converts interactive PDF form fields, annotations, and checkboxes into permanent, uneditable visual graphics for universal device compatibility.
+          The SolversPro PDF Flatten Tool is a free client-side utility that converts interactive PDF AcroForm fields, checkboxes, radio buttons, and dropdowns into permanent, uneditable visual graphics for universal device compatibility.
         </p>
-        <p class="text-zinc-400 text-sm">Flatten form fields and annotations into a static PDF for universal compatibility and simpler sharing.</p>
+        <p class="text-zinc-400 text-sm">Flatten interactive form fields into a static PDF for universal compatibility and simpler sharing.</p>
       </div>
       <div class="bg-[#0d0d14] border border-white/[0.06] rounded-2xl p-8 space-y-6">
         <!-- Info box -->
         <div class="bg-[#2dd4bf]/5 border border-[#2dd4bf]/20 rounded-xl p-4 text-sm text-zinc-400">
-          <strong class="text-[#2dd4bf]">What does flattening do?</strong> It converts interactive form fields, checkboxes, and annotations into static visual content. The text remains visible but the fields can no longer be edited.
+          <strong class="text-[#2dd4bf]">What does flattening do?</strong> It converts interactive AcroForm fields (text inputs, checkboxes, radio buttons, and dropdowns) into static visual content. The text remains visible but the fields can no longer be edited. Standalone sticky-note comments are left unchanged.
         </div>
 
-        <div id="drop-zone" class="border-2 border-dashed border-white/[0.1] rounded-xl p-10 text-center cursor-pointer hover:border-[#ff6b35]/50 hover:bg-[#ff6b35]/[0.02] transition-all">
+        <div id="drop-zone" role="button" tabindex="0" aria-label="Upload PDF file to flatten" class="border-2 border-dashed border-white/[0.1] rounded-xl p-10 text-center cursor-pointer hover:border-[#ff6b35]/50 hover:bg-[#ff6b35]/[0.02] transition-all focus:outline-none focus:ring-2 focus:ring-[#ff6b35]">
           <div class="text-4xl mb-3">📄</div>
           <p class="text-white font-semibold mb-1">Drop PDF here or click to browse</p>
-          <p class="text-zinc-500 text-sm">Works best with PDF forms</p>
+          <p class="text-zinc-500 text-sm">Works best with unencrypted PDF forms</p>
           <input type="file" id="file-input" accept=".pdf" class="hidden" />
         </div>
 
@@ -82,12 +82,12 @@ const faqs = [
         </div>
 
         <button id="flatten-btn" class="hidden w-full py-3 bg-[#ff6b35] hover:bg-[#ff8c5a] text-white font-semibold rounded-xl transition-colors">📄 Flatten PDF</button>
-        <div id="status" class="hidden text-center py-3 text-zinc-400 text-sm"></div>
+        <div id="status" role="status" aria-live="polite" class="hidden text-center py-3 text-zinc-400 text-sm"></div>
         <div id="download-section" class="hidden text-center">
           <div class="bg-green-500/10 border border-green-500/20 rounded-xl p-6 mb-4">
             <div class="text-3xl mb-2">✅</div>
             <p class="text-green-400 font-semibold">PDF flattened successfully!</p>
-            <p class="text-zinc-500 text-sm mt-1">All form fields and annotations have been made static.</p>
+            <p class="text-zinc-500 text-sm mt-1">All interactive form fields have been made static.</p>
           </div>
           <a id="download-link" class="inline-flex items-center gap-2 px-8 py-3 bg-[#ff6b35] hover:bg-[#ff8c5a] text-white font-semibold rounded-xl transition-colors">⬇️ Download Flattened PDF</a>
         </div>
@@ -127,9 +127,9 @@ const faqs = [
                 <td class="py-2.5 px-3 text-zinc-400">Prevents missing signature in print</td>
               </tr>
               <tr>
-                <td class="py-2.5 px-3 font-semibold text-white">Comments &amp; Annotations</td>
-                <td class="py-2.5 px-3 text-zinc-400">Floating annotation layer</td>
-                <td class="py-2.5 px-3 font-mono text-[#2dd4bf]">Merged into page background</td>
+                <td class="py-2.5 px-3 font-semibold text-white">Dropdowns &amp; Option Lists</td>
+                <td class="py-2.5 px-3 text-zinc-400">Interactive AcroForm select box</td>
+                <td class="py-2.5 px-3 font-mono text-[#2dd4bf]">Static selected value text</td>
                 <td class="py-2.5 px-3 text-zinc-400">Viewable on mobile &amp; web readers</td>
               </tr>
             </tbody>
@@ -162,18 +162,28 @@ const faqs = [
   const downloadLink = document.getElementById('download-link') as HTMLAnchorElement;
 
   async function loadPdf(file: File) {
-    const buffer = await file.arrayBuffer();
-    pdfBytes = new Uint8Array(buffer);
-    const doc = await PDFDocument.load(pdfBytes);
-    document.getElementById('file-name')!.textContent = file.name;
-    const form = doc.getForm();
-    const fieldCount = form.getFields().length;
-    document.getElementById('file-meta')!.textContent = `${doc.getPageCount()} pages · ${fieldCount} form field${fieldCount !== 1 ? 's' : ''} · ${(file.size/1024).toFixed(1)} KB`;
-    fileInfo.classList.remove('hidden'); flattenBtn.classList.remove('hidden');
-    dropZone.classList.add('hidden'); downloadSection.classList.add('hidden'); statusEl.classList.add('hidden');
+    statusEl.classList.add('hidden');
+    downloadSection.classList.add('hidden');
+    try {
+      const buffer = await file.arrayBuffer();
+      pdfBytes = new Uint8Array(buffer);
+      const doc = await PDFDocument.load(pdfBytes);
+      document.getElementById('file-name')!.textContent = file.name;
+      const form = doc.getForm();
+      const fieldCount = form.getFields().length;
+      document.getElementById('file-meta')!.textContent = `${doc.getPageCount()} pages · ${fieldCount} form field${fieldCount !== 1 ? 's' : ''} · ${(file.size/1024).toFixed(1)} KB`;
+      fileInfo.classList.remove('hidden'); flattenBtn.classList.remove('hidden');
+      dropZone.classList.add('hidden');
+    } catch {
+      pdfBytes = null;
+      fileInput.value = '';
+      statusEl.textContent = '❌ Could not load PDF. Encrypted, password-protected, or corrupted files cannot be flattened.';
+      statusEl.classList.remove('hidden');
+    }
   }
 
   dropZone.addEventListener('click', () => fileInput.click());
+  dropZone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
   dropZone.addEventListener('dragover', (e) => e.preventDefault());
   dropZone.addEventListener('drop', async (e) => { e.preventDefault(); const f = e.dataTransfer?.files[0]; if(f?.type==='application/pdf') await loadPdf(f); });
   fileInput.addEventListener('change', async () => { if(fileInput.files?.[0]) await loadPdf(fileInput.files[0]); });

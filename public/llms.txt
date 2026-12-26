@@ -25,13 +25,12 @@
 - [Terms of Service & Use Disclaimers](https://solverspro.com/terms/): Read the SolversPro Terms of Service covering usage guidelines, client-side tool accuracy, and responsibilities across our 90+ free online utilities.
 
 ## Category Hubs & Live Monitors
-- [Free Developer Tools — JSON, XML & Code](https://solverspro.com/developer/): Free web developer tools: 30+ browser utilities including JSON/XML formatters, code beautifiers, diff checkers, string escapers, Base64, and JWT decoders.
+- [Free Developer Tools — JSON, XML & Code](https://solverspro.com/developer/): Free web developer tools: 33 browser utilities including JSON/XML formatters, code beautifiers, diff checkers, string escapers, Base64, and JWT decoders.
 - [Finance Calculators — Interest & ROI](https://solverspro.com/finance/): Free online personal finance and investment calculators. Easily calculate ROI, compound interest, mortgage payments, and cash-on-cash return in your browser.
 - [Health Calculators — BMI & TDEE Tools](https://solverspro.com/health/): Free online health and fitness calculators. Calculate your TDEE, BMI, daily calories, and track body composition to hit your nutrition goals safely.
 - [Math Calculators — Algebra, Stats & Geometry](https://solverspro.com/math/): Free online math calculators for percentages, statistics, algebra, matrices, geometry, unit conversions, and scientific expressions directly in your browser.
 - [Network Tools — Speed, Jitter & IP](https://solverspro.com/network/): Free online network tools: run an internet speed test, network jitter test, bufferbloat test, live global internet radar, IP subnet calculator, and IP lookup.
 - [PDF Tools — Free Merge, Split & Convert PDF](https://solverspro.com/pdf/): Free online PDF tools. Merge, split, protect, convert, and compose PDF files entirely in your browser. No uploads — 100% private and secure.
-- [QR Code Tools Hub — Static QR & Encoding](https://solverspro.com/qr/): Browse SolversPro QR Code tools for creating permanent, browser-generated QR codes for URLs, WiFi credentials, email, and plain text with PNG export.
 - [Internet Radar — Live Traffic & DDoS](https://solverspro.com/radar/): Live internet radar: global traffic trends, HTTP/3 & IPv6 adoption, DDoS attack stats, and connection quality data from Cloudflare's network — free, no signup.
 - [Security Tools — Password Generator & Crypto](https://solverspro.com/security/): Free privacy-first security tools. Generate cryptographically secure random passwords with custom length and character sets locally in your browser.
 - [Text Tools — Word Counter & Case Converter](https://solverspro.com/text/): Free online text tools: Word Counter, Morse Code Translator, URL Encoder/Decoder, Case Converter, and Lorem Ipsum Generator. Runs locally in your browser.
@@ -65,7 +64,7 @@
 ## PDF Tools
 - [Images to PDF Converter — JPG & PNG](https://solverspro.com/pdf/images-to-pdf/): Convert JPG, PNG, and WebP images to PDF in seconds. Set custom page sizes, orientations, and margins with 100% private browser processing. Free online tool.
 - [Compose PDF — Online Document Creator](https://solverspro.com/pdf/pdf-compose/): Compose clean, formatted PDF documents online in your browser. Set headings, font sizes, line spacing, and page numbers. 100% private with instant download.
-- [Flatten PDF — Static Text & Forms](https://solverspro.com/pdf/pdf-flatten/): Flatten PDF form fields, checkboxes, and annotations into permanent static content for universal compatibility. 100% private, free online browser tool.
+- [Flatten PDF — Static Text & Forms](https://solverspro.com/pdf/pdf-flatten/): Flatten interactive PDF AcroForm fields, checkboxes, and dropdowns into permanent static content for universal compatibility. 100% private browser tool.
 - [Merge PDFs Online — Free & Client-Side](https://solverspro.com/pdf/pdf-merger/): Combine multiple PDF files into one document instantly. 100% secure—your files never leave your browser. Fast, free, and no sign-up required.
 - [Protect PDF With Password — Free Tool](https://solverspro.com/pdf/pdf-protect/): Encrypt PDF documents with passwords and customize printing, copying, and editing permissions. 100% private, client-side encryption. Free online tool.
 - [Remove PDF Password — Free Online PDF Unlocker](https://solverspro.com/pdf/pdf-remove-password/): Unlock password-protected PDF files online and remove security restrictions. 100% private client-side decryption. Free online tool by SolversPro.
@@ -98,7 +97,7 @@
 - [Bufferbloat Test — Loaded Latency Check](https://solverspro.com/network/bufferbloat-test/): Free online bufferbloat test to measure unloaded vs. loaded download and upload latency in your browser. Get an A+ to F bufferbloat grade for gaming and VoIP.
 - [IP Address Lookup — Geolocation & ISP](https://solverspro.com/network/ip-lookup/): Look up any IPv4 or IPv6 address to find its geolocation, ISP, ASN, timezone, and more. Free, fast, and accurate IP intelligence tool.
 - [IP Subnet Calculator — CIDR & IPv4 Network Mask](https://solverspro.com/network/ip-subnet-calculator/): Calculate network address, broadcast address, subnet mask, host range, and usable hosts for any IPv4 subnet. Supports CIDR notation. Free & browser-based.
-- [Network Jitter Test — Ping & Stability](https://solverspro.com/network/jitter-test/): Free online network jitter test to measure ping stability, RFC 3550 jitter, min/max latency, and packet loss in your browser for gaming and VoIP calls.
+- [Network Jitter Test — Ping & Stability](https://solverspro.com/network/jitter-test/): Free online network jitter test to measure ping stability, mean consecutive HTTPS RTT delta, min/max latency, and probe loss for gaming and VoIP calls.
 - [What Is My IP Address? — Public IP](https://solverspro.com/network/my-ip/): Find your public IP address instantly. See your IP location, ISP, country, city, timezone, and more. Free, fast, and secure.
 
 ## TEXT Tools
@@ -109,7 +108,7 @@
 ## TRADES Tools
 - [Board Feet Calculator](https://solverspro.com/trades/board-feet/): Free board feet calculator for woodworking, carpentry, and construction. Compute total board footage, lumber volume, and project cost in your browser.
 - [Concrete Slab Calculator — Free Tool](https://solverspro.com/trades/concrete-slab/): Free concrete slab calculator. Calculate cubic yards, bags needed, and cost for any slab, footing, or wall. No signup required.
-- [Room Paint & Gallon Calculator (Free)](https://solverspro.com/trades/paint-calculator/): Free paint calculator to estimate how many gallons or liters of paint you need for walls, ceilings, and rooms with doors and windows subtracted.
+- [Room Paint & Gallon Calculator (Free)](https://solverspro.com/trades/paint-calculator/): Free paint calculator to estimate how many US gallons of paint you need for room walls, with standard door and window deductions and multi-coat support.
 - [Solar Panel Calculator](https://solverspro.com/trades/solar-panel/): Determine the solar system size and number of solar panels you need based on your daily energy usage and local peak sun hours.
 - [Wire Size & Voltage Drop Calculator](https://solverspro.com/trades/wire-size/): Calculate the correct AWG wire size and check voltage drop based on load, distance, and material using NEC approximations.
 

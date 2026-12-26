@@ -54,13 +54,13 @@ const schema = {
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
         <div class="flex flex-col">
           <div class="bg-[#0d0d14] px-4 py-3 border border-white/[0.06] rounded-t-xl border-b-0">
-            <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-400">Original Text</h2>
+            <label for="input-a" class="block text-sm font-semibold uppercase tracking-wider text-zinc-400">Original Text</label>
           </div>
           <textarea id="input-a" class="w-full p-4 bg-[#1a1a24] border border-white/[0.06] rounded-b-xl focus:ring-1 focus:ring-[#ff6b35] focus:outline-none font-mono text-sm text-zinc-300 resize-none min-h-[250px]" placeholder="Paste original text here..." spellcheck="false"></textarea>
         </div>
         <div class="flex flex-col">
           <div class="bg-[#0d0d14] px-4 py-3 border border-white/[0.06] rounded-t-xl border-b-0">
-            <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-400">Modified Text</h2>
+            <label for="input-b" class="block text-sm font-semibold uppercase tracking-wider text-zinc-400">Modified Text</label>
           </div>
           <textarea id="input-b" class="w-full p-4 bg-[#1a1a24] border border-white/[0.06] rounded-b-xl focus:ring-1 focus:ring-[#2dd4bf] focus:outline-none font-mono text-sm text-zinc-300 resize-none min-h-[250px]" placeholder="Paste modified text here..." spellcheck="false"></textarea>
         </div>
@@ -68,7 +68,7 @@ const schema = {
       <div class="flex justify-center mb-6">
         <button id="btn-diff" class="px-6 py-2.5 text-sm font-semibold bg-[#ff6b35] hover:bg-[#ff8c5a] text-white rounded transition-colors" style="font-family:'JetBrains Mono',monospace;">Compare Text</button>
       </div>
-      <div id="diff-output" class="hidden bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6 font-mono text-sm overflow-x-auto min-h-[200px]"></div>
+      <div id="diff-output" aria-live="polite" class="hidden bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6 font-mono text-sm overflow-x-auto min-h-[200px]"></div>
 
       <!-- Reference Table -->
       <div class="mt-10 bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
@@ -130,11 +130,11 @@ const schema = {
       <ToolFAQ faqs={[
         {
           question: "Does this text diff tool send text to any server?",
-          answer: "No, all Myers/Levenshtein line comparison algorithms execute 100% locally in your web browser."
+          answer: "No, all line-by-line Longest Common Subsequence (LCS) comparisons execute 100% locally in your web browser."
         },
         {
           question: "What format does the diff output follow?",
-          answer: "The output renders a unified diff presentation with line numbers, + prefixes for additions, and - prefixes for deletions."
+          answer: "The output renders a color-coded line-by-line comparison table with dual line numbers (original and modified), + prefixes for additions, and - prefixes for deletions."
         },
         {
           question: "Can I compare code snippets as well as plain text?",

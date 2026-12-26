@@ -88,10 +88,10 @@ const faqs = [
             { value: 'GBP', label: 'GBP (£)' }
           ]}
         />
-        <InputField label="Home Price" name="homePrice" prefix="$" value={350000} min={0} step={1000} placeholder="350,000" />
-        <InputField label="Down Payment" name="downPayment" prefix="$" value={70000} min={0} step={1000} placeholder="70,000" />
-        <InputField label="Loan Term (Years)" name="years" value={30} min={1} max={50} step={1} placeholder="30" />
-        <InputField label="Interest Rate (%)" name="annualRate" suffix="%" value={6.5} min={0.1} max={30} step={0.1} placeholder="6.5" />
+        <InputField label="Home Price" name="homePrice" type="number" prefix="$" value={350000} min={0} step={1000} placeholder="350000" />
+        <InputField label="Down Payment" name="downPayment" type="number" prefix="$" value={70000} min={0} step={1000} placeholder="70000" />
+        <InputField label="Loan Term (Years)" name="years" type="number" value={30} min={1} max={50} step={1} placeholder="30" />
+        <InputField label="Interest Rate (%)" name="annualRate" type="number" suffix="%" value={6.5} min={0} max={30} step={0.1} placeholder="6.5" />
 
         <div class="mt-6">
           <CalculateButton text="Calculate Payment" icon="🏠" id="calculate-btn" />
@@ -99,7 +99,7 @@ const faqs = [
       </form>
 
       <!-- Results -->
-      <div id="results-section" class="hidden space-y-8 mb-12 max-w-4xl mx-auto">
+      <div id="results-section" aria-live="polite" class="hidden space-y-8 mb-12 max-w-4xl mx-auto">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="result-surface p-6 md:p-8 rounded-xl border bg-white/[0.02] flex flex-col justify-center border-white/[0.08]">
             <div class="mb-6">
@@ -154,6 +154,18 @@ const faqs = [
             <li><strong>Down Payment Planning:</strong> Seeing how putting 10% vs 20% down alters your monthly mortgage payment.</li>
             <li><strong>Mortgage Refinance Evaluation:</strong> Checking if refinancing your current loan to a lower interest rate saves money.</li>
           </ul>
+        </div>
+      </div>
+
+      <!-- Worked Example -->
+      <div class="result-surface mb-12 p-6 md:p-8 bg-[#0d0d14] border border-white/[0.06] rounded-xl max-w-4xl mx-auto">
+        <h2 class="text-xl font-bold text-white mb-3">Worked Example: $350,000 Home with 20% Down</h2>
+        <p class="text-sm text-zinc-400 mb-4">Step-by-step principal and interest (P&amp;I) calculation for a standard 30-year fixed mortgage at 6.5% APR:</p>
+        <div class="p-4 bg-white/[0.02] border border-white/[0.06] rounded-lg font-mono text-xs md:text-sm text-zinc-300 space-y-2 overflow-x-auto">
+          <p><strong class="text-white">1. Loan Principal (P):</strong> $350,000 − $70,000 (20% down) = <span class="text-[#2dd4bf]">$280,000</span></p>
+          <p><strong class="text-white">2. Monthly Rate (r) &amp; Payments (n):</strong> r = 0.065 / 12 ≈ 0.0054167; n = 30 × 12 = 360 months</p>
+          <p><strong class="text-white">3. Monthly Payment (M):</strong> $280,000 × [r(1+r)³⁶⁰ / ((1+r)³⁶⁰ − 1)] = <span class="text-[#ff6b35] font-bold">$1,770 / month</span></p>
+          <p><strong class="text-white">4. Lifetime Cost:</strong> $1,769.79 × 360 = $637,125 total ($280,000 principal + $357,125 total interest)</p>
         </div>
       </div>
 
@@ -271,7 +283,7 @@ const faqs = [
 
       document.getElementById('result-monthly')!.textContent = formatCurrency(M);
       document.getElementById('result-principal')!.textContent = formatCurrency(principal);
-      document.getElementById('result-[#2dd4bf]') || (document.getElementById('result-total-interest')!.textContent = formatCurrency(totalInterest));
+      document.getElementById('result-total-interest')!.textContent = formatCurrency(totalInterest);
       document.getElementById('result-total-cost')!.textContent = formatCurrency(totalCost);
 
       updateChart(principal, totalInterest);

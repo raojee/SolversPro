@@ -2,7 +2,7 @@
 
 Canonical Origin: https://solverspro.com/
 Concise Index: https://solverspro.com/llms.txt
-Total Indexed Pages: 101
+Total Indexed Pages: 100
 Agent Discovery Endpoints: /.well-known/ai-catalog.json | /.well-known/ard.json | /.well-known/agent-card.json | /.well-known/mcp/server-card.json | /api/openapi.json
 
 ## Architecture & Privacy Model
@@ -64,7 +64,7 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 
 ### Free Developer Tools — JSON, XML & Code
 - URL: https://solverspro.com/developer/
-- Summary: Free web developer tools: 30+ browser utilities including JSON/XML formatters, code beautifiers, diff checkers, string escapers, Base64, and JWT decoders.
+- Summary: Free web developer tools: 33 browser utilities including JSON/XML formatters, code beautifiers, diff checkers, string escapers, Base64, and JWT decoders.
 - Sections: Web Developer Tools & Data Formatters | Product | Company | Legal
 
 ### Finance Calculators — Interest & ROI
@@ -91,11 +91,6 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 - URL: https://solverspro.com/pdf/
 - Summary: Free online PDF tools. Merge, split, protect, convert, and compose PDF files entirely in your browser. No uploads — 100% private and secure.
 - Sections: Free Online PDF Utilities — 100% In Your Browser | Product | Company | Legal
-
-### QR Code Tools Hub — Static QR & Encoding
-- URL: https://solverspro.com/qr/
-- Summary: Browse SolversPro QR Code tools for creating permanent, browser-generated QR codes for URLs, WiFi credentials, email, and plain text with PNG export.
-- Sections: Free Online QR Code Generator | Related Tools | Frequently Asked Questions | Product | Company
 
 ### Internet Radar — Live Traffic & DDoS
 - URL: https://solverspro.com/radar/
@@ -217,7 +212,7 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 ### Text Diff Checker
 - URL: https://solverspro.com/developer/text-diff/
 - Summary: Compare two blocks of text with a unified diff view. Highlights additions, deletions, and modifications line by line. Free and browser-based.
-- Sections: Original Text | Modified Text | Unified Text Diff Format & Syntax Reference | How Unified Text Diff Works | When to Use Plain Text Diff
+- Sections: Unified Text Diff Format & Syntax Reference | How Unified Text Diff Works | When to Use Plain Text Diff | Frequently Asked Questions | Share & Embed
 
 ### Unix Timestamp Converter
 - URL: https://solverspro.com/developer/timestamp-converter/
@@ -248,7 +243,7 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 
 ### Flatten PDF — Static Text & Forms
 - URL: https://solverspro.com/pdf/pdf-flatten/
-- Summary: Flatten PDF form fields, checkboxes, and annotations into permanent static content for universal compatibility. 100% private, free online browser tool.
+- Summary: Flatten interactive PDF AcroForm fields, checkboxes, and dropdowns into permanent static content for universal compatibility. 100% private browser tool.
 - Sections: Interactive PDF Form Elements vs. Flattened State | Frequently Asked Questions | Share & Embed | Similar Tools | Product
 
 ### Merge PDFs Online — Free & Client-Side
@@ -353,7 +348,7 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 ### Mortgage Calculator — Monthly Payments
 - URL: https://solverspro.com/finance/mortgage-calculator/
 - Summary: Estimate monthly mortgage payments, loan principal, and total interest costs. Free online home loan calculator with interactive payment breakdown charts.
-- Sections: 📖 How to Use the Calculator | 🚀 Common Use Cases | 15-Year vs. 30-Year Mortgage Comparison ($300,000 Loan) | Frequently Asked Questions | Share & Embed
+- Sections: 📖 How to Use the Calculator | 🚀 Common Use Cases | Worked Example: $350,000 Home with 20% Down | 15-Year vs. 30-Year Mortgage Comparison ($300,000 Loan) | Frequently Asked Questions
 
 ### ROI Calculator — Return on Investment
 - URL: https://solverspro.com/finance/roi-calculator/
@@ -389,7 +384,7 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 
 ### Network Jitter Test — Ping & Stability
 - URL: https://solverspro.com/network/jitter-test/
-- Summary: Free online network jitter test to measure ping stability, RFC 3550 jitter, min/max latency, and packet loss in your browser for gaming and VoIP calls.
+- Summary: Free online network jitter test to measure ping stability, mean consecutive HTTPS RTT delta, min/max latency, and probe loss for gaming and VoIP calls.
 - Sections: Real-Time Latency (RTT) Stability | Network Jitter & Ping Benchmarks by Use Case | Frequently Asked Questions | Share & Embed | Similar Tools
 
 ### What Is My IP Address? — Public IP
@@ -428,7 +423,7 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 
 ### Room Paint & Gallon Calculator (Free)
 - URL: https://solverspro.com/trades/paint-calculator/
-- Summary: Free paint calculator to estimate how many gallons or liters of paint you need for walls, ceilings, and rooms with doors and windows subtracted.
+- Summary: Free paint calculator to estimate how many US gallons of paint you need for room walls, with standard door and window deductions and multi-coat support.
 - Sections: Wall Texture & Surface Coverage Reference | Frequently Asked Questions | Share & Embed | Similar Tools | Product
 
 ### Solar Panel Calculator

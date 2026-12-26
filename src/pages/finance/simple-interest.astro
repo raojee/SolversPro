@@ -103,16 +103,18 @@ const faqItems = [
  <InputField
  label="Principal Amount"
  name="principal"
+ type="number"
  prefix="$"
  value={5000}
  min={0}
  step={100}
- placeholder="5,000"
+ placeholder="5000"
  />
 
  <InputField
  label="Annual Interest Rate"
  name="annualRate"
+ type="number"
  suffix="%"
  value={5}
  min={0}
@@ -124,6 +126,7 @@ const faqItems = [
  <InputField
  label="Time (Years)"
  name="years"
+ type="number"
  value={5}
  min={0.1}
  max={100}
@@ -137,7 +140,7 @@ const faqItems = [
  </form>
 
  <!-- Results -->
- <div id="results-section" class="hidden space-y-8 mb-12 max-w-3xl mx-auto">
+ <div id="results-section" aria-live="polite" class="hidden space-y-8 mb-12 max-w-3xl mx-auto">
  <div class="result-surface p-6 md:p-8 rounded-xl border bg-white/[0.02]" id="result-summary">
  <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
  <div>
@@ -166,6 +169,14 @@ const faqItems = [
  <p><strong>P</strong> = Principal amount</p>
  <p><strong>r</strong> = Annual interest rate (decimal)</p>
  <p><strong>t</strong> = Time in years</p>
+ </div>
+ <div class="mt-6 pt-5 border-t border-white/[0.06]">
+ <h3 class="text-base font-bold text-white mb-2">Worked Example: $5,000 at 5% for 5 Years</h3>
+ <div class="p-4 bg-white/[0.02] rounded-lg font-mono text-xs md:text-sm text-zinc-300 space-y-1.5 border border-white/[0.06]">
+ <p><strong class="text-white">1. Convert Rate:</strong> r = 5% ÷ 100 = 0.05</p>
+ <p><strong class="text-white">2. Simple Interest:</strong> I = $5,000 × 0.05 × 5 = <span class="text-[#2dd4bf] font-bold">$1,250.00</span></p>
+ <p><strong class="text-white">3. Final Balance:</strong> A = $5,000 + $1,250 = <span class="text-white font-bold">$6,250.00</span></p>
+ </div>
  </div>
  </div>
 

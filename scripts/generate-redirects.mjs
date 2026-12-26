@@ -41,6 +41,7 @@ const LEGACY_PAIRS = [
   ['/developer/json-formatter', '/developer/json-tools/'],
   ['/developer/base64-encode-decode', '/developer/base64-converter/'],
   ['/tools', '/pdf/'],
+  ['/qr', '/qr/qr-generator/'],
 ];
 
 const IGNORED_PREFIXES = ['/_astro', '/.well-known', '/api', '/images', '/scripts'];

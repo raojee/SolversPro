@@ -38,7 +38,7 @@ const faqs = [
   },
   {
     question: "How do door and window deductions impact paint calculations?",
-    answer: "Standard interior doors average 21 square feet (3 &times; 7 ft) and typical residential windows average 15 square feet (3 &times; 5 ft). Deducting these openings prevents purchasing excess paint."
+    answer: "Standard interior doors average 21 square feet (3 × 7 ft) and typical residential windows average 15 square feet (3 × 5 ft). Deducting these openings prevents purchasing excess paint."
   },
   {
     question: "Should I always plan for two coats of paint?",
@@ -46,14 +46,14 @@ const faqs = [
   },
   {
     question: "Does this calculation include ceilings or baseboards?",
-    answer: "The default calculation models the four vertical room perimeter walls. If painting the ceiling, calculate room length &times; width separately using flat ceiling paint."
+    answer: "The default calculation models the four vertical room perimeter walls. If painting the ceiling, calculate room length × width separately using flat ceiling paint."
   }
 ];
 ---
 
 <BaseLayout
   title="Room Paint & Gallon Calculator (Free) | SolversPro"
-  description="Free paint calculator to estimate how many gallons or liters of paint you need for walls, ceilings, and rooms with doors and windows subtracted."
+  description="Free paint calculator to estimate how many US gallons of paint you need for room walls, with standard door and window deductions and multi-coat support."
   canonical="https://solverspro.com/trades/paint-calculator/"
   jsonLd={jsonLd}
 >
@@ -91,7 +91,7 @@ const faqs = [
       </form>
 
       <!-- Results -->
-      <div id="results-section" class="hidden space-y-8 mb-12 max-w-2xl mx-auto">
+      <div id="results-section" class="hidden space-y-8 mb-12 max-w-2xl mx-auto" aria-live="polite">
         <div class="result-surface p-6 md:p-8 rounded-xl border bg-white/[0.02]">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div>

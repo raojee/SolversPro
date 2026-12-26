@@ -101,21 +101,22 @@ const faqItems = [
  <InputField
  label="Total Cash Invested"
  name="cashInvested"
+ type="number"
  prefix="$"
  value={50000}
  min={1}
  step={100}
- placeholder="50,000"
+ placeholder="50000"
  />
 
  <InputField
  label="Annual Pre-Tax Cash Flow"
  name="cashFlow"
+ type="number"
  prefix="$"
  value={4500}
- min={0}
  step={100}
- placeholder="4,500"
+ placeholder="4500"
  />
 
  <div class="mt-6">
@@ -124,7 +125,7 @@ const faqItems = [
  </form>
 
  <!-- Results -->
- <div id="results-section" class="hidden space-y-8 mb-12 max-w-3xl mx-auto">
+ <div id="results-section" aria-live="polite" class="hidden space-y-8 mb-12 max-w-3xl mx-auto">
  <div class="result-surface p-6 md:p-8 rounded-xl border bg-white/[0.02]" id="result-summary">
  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-center md:text-left">
  <div class="md:col-span-2 text-center pb-4 border-b border-white/[0.06]">
@@ -155,6 +156,15 @@ const faqItems = [
  <div class="mt-4 space-y-1 text-sm text-zinc-400">
  <p><strong>Annual Pre-Tax Cash Flow</strong> = Net Operating Income (NOI) - Annual Debt Service</p>
  <p><strong>Total Cash Invested</strong> = Down Payment + Closing Costs + Initial Repairs</p>
+ </div>
+ <div class="mt-6 pt-5 border-t border-white/[0.06]">
+ <h3 class="text-base font-bold text-white mb-2">Worked Rental Property Example</h3>
+ <div class="p-4 bg-white/[0.02] rounded-lg font-mono text-xs md:text-sm text-zinc-300 space-y-1.5 border border-white/[0.06]">
+ <p><strong class="text-white">Purchase Price:</strong> $250,000 (20% down = $50,000; closing &amp; rehab = $7,500)</p>
+ <p><strong class="text-white">Total Cash Invested:</strong> $50,000 + $7,500 = <span class="text-white">$57,500</span></p>
+ <p><strong class="text-white">Annual Pre-Tax Cash Flow:</strong> $24,000 rent − $7,200 expenses − $11,880 mortgage = <span class="text-white">$4,920</span></p>
+ <p><strong class="text-white">Cash-on-Cash Return:</strong> ($4,920 / $57,500) × 100 = <span class="text-[#2dd4bf] font-bold">8.56%</span></p>
+ </div>
  </div>
  </div>
 

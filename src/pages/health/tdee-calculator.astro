@@ -84,8 +84,15 @@ const faqItems = [
 
  <!-- Calculator Form -->
  <form class="form-container max-w-2xl mx-auto bg-white/[0.02] border border-white/[0.06] rounded-xl p-6 shadow-sm mb-8" id="tdee-form">
+ <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/[0.06]">
+   <span class="text-xs font-semibold uppercase tracking-widest text-zinc-400" style="font-family: 'JetBrains Mono', monospace;">Units</span>
+   <div class="inline-flex rounded-lg bg-[#0d0d14] border border-white/[0.08] p-1" role="group" aria-label="Measurement system">
+     <button type="button" id="unit-imperial-btn" aria-pressed="true" class="px-3 py-1.5 text-xs font-semibold rounded-md bg-[#ff6b35] text-white transition-colors cursor-pointer">Imperial (lbs / in)</button>
+     <button type="button" id="unit-metric-btn" aria-pressed="false" class="px-3 py-1.5 text-xs font-semibold rounded-md text-zinc-400 hover:text-white transition-colors cursor-pointer">Metric (kg / cm)</button>
+   </div>
+ </div>
  <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
- <InputField label="Age" name="age" value={25} min={15} max={100} step={1} />
+ <InputField label="Age" name="age" type="number" value={25} min={15} max={100} step={1} required={true} />
  <SelectField
  label="Gender"
  name="gender"
@@ -95,9 +102,11 @@ const faqItems = [
  { value: 'female', label: 'Female' },
  ]}
  />
- <InputField label="Weight" name="weight" suffix="lbs" value={170} min={50} max={700} step={1} />
- <InputField label="Height" name="height" suffix="in" value={70} min={36} max={96} step={1} />
+ <InputField label="Weight" name="weight" type="number" suffix="lbs" value={170} min={50} max={700} step={0.1} required={true} />
+ <InputField label="Height" name="height" type="number" suffix="in" value={70} min={36} max={96} step={0.1} required={true} />
  </div>
+
+ <div id="tdee-error" role="alert" class="hidden mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-sm"></div>
 
  <SelectField
  label="Activity Level"
@@ -118,7 +127,7 @@ const faqItems = [
  </form>
 
  <!-- Results -->
- <div id="tdee-results" class="hidden space-y-6 mb-12 max-w-2xl mx-auto">
+ <div id="tdee-results" aria-live="polite" class="hidden space-y-6 mb-12 max-w-2xl mx-auto">
  <div class="result-surface p-6 md:p-8 rounded-xl border bg-white/[0.02]" id="tdee-summary">
  <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
  <div>
@@ -182,9 +191,9 @@ const faqItems = [
  <!-- Formula -->
  <div class="result-surface mb-12 p-6 bg-[#0d0d14] border border-white/[0.06] rounded-xl max-w-2xl mx-auto " id="tdee-formula">
  <h2 class="text-2xl font-bold text-white mb-4">Mifflin-St Jeor Equation</h2>
- <div class="p-4 bg-white/[0.02] border border-white/[0.06] rounded-lg font-mono text-sm text-gray-800 overflow-x-auto" style="border-radius: 12px;">
- <p class="text-white mb-1"><strong>Men:</strong> BMR = 10 × weight(kg) + 6.25 × height(cm) - 5 × age - 161 + 166</p>
- <p class="text-white "><strong>Women:</strong> BMR = 10 × weight(kg) + 6.25 × height(cm) - 5 × age - 161</p>
+ <div class="p-4 bg-white/[0.02] border border-white/[0.06] rounded-lg font-mono text-sm overflow-x-auto" style="border-radius: 12px;">
+ <p class="text-white mb-1"><strong>Men:</strong> BMR = 10 × weight(kg) + 6.25 × height(cm) − 5 × age + 5</p>
+ <p class="text-white "><strong>Women:</strong> BMR = 10 × weight(kg) + 6.25 × height(cm) − 5 × age − 161</p>
  </div>
  <p class="mt-3 text-sm text-zinc-500">TDEE = BMR × Activity Multiplier</p>
  </div>
@@ -254,28 +263,100 @@ const faqItems = [
 </BaseLayout>
 
 <script>
+ let unitSystem: 'imperial' | 'metric' = 'imperial';
+ const imperialBtn = document.getElementById('unit-imperial-btn') as HTMLButtonElement | null;
+ const metricBtn = document.getElementById('unit-metric-btn') as HTMLButtonElement | null;
+ const errorEl = document.getElementById('tdee-error');
+ const weightInput = document.getElementById('input-weight') as HTMLInputElement | null;
+ const heightInput = document.getElementById('input-height') as HTMLInputElement | null;
+
+ function setUnitSystem(next: 'imperial' | 'metric', convertValues = true) {
+   const prev = unitSystem;
+   unitSystem = next;
+
+   const weightSuffix = weightInput?.closest('.relative')?.querySelector('span.absolute.right-4');
+   const heightSuffix = heightInput?.closest('.relative')?.querySelector('span.absolute.right-4');
+
+   if (next === 'metric') {
+     if (weightSuffix) weightSuffix.textContent = 'kg';
+     if (heightSuffix) heightSuffix.textContent = 'cm';
+     if (weightInput) {
+       weightInput.min = '20';
+       weightInput.max = '320';
+       if (convertValues && prev === 'imperial') {
+         const v = parseFloat(weightInput.value);
+         if (!Number.isNaN(v) && v > 0) weightInput.value = (v * 0.453592).toFixed(1);
+       }
+     }
+     if (heightInput) {
+       heightInput.min = '90';
+       heightInput.max = '250';
+       if (convertValues && prev === 'imperial') {
+         const v = parseFloat(heightInput.value);
+         if (!Number.isNaN(v) && v > 0) heightInput.value = (v * 2.54).toFixed(1);
+       }
+     }
+     metricBtn?.classList.add('bg-[#ff6b35]', 'text-white');
+     metricBtn?.classList.remove('text-zinc-400');
+     metricBtn?.setAttribute('aria-pressed', 'true');
+     imperialBtn?.classList.remove('bg-[#ff6b35]', 'text-white');
+     imperialBtn?.classList.add('text-zinc-400');
+     imperialBtn?.setAttribute('aria-pressed', 'false');
+   } else {
+     if (weightSuffix) weightSuffix.textContent = 'lbs';
+     if (heightSuffix) heightSuffix.textContent = 'in';
+     if (weightInput) {
+       weightInput.min = '50';
+       weightInput.max = '700';
+       if (convertValues && prev === 'metric') {
+         const v = parseFloat(weightInput.value);
+         if (!Number.isNaN(v) && v > 0) weightInput.value = (v * 2.20462).toFixed(1);
+       }
+     }
+     if (heightInput) {
+       heightInput.min = '36';
+       heightInput.max = '96';
+       if (convertValues && prev === 'metric') {
+         const v = parseFloat(heightInput.value);
+         if (!Number.isNaN(v) && v > 0) heightInput.value = (v / 2.54).toFixed(1);
+       }
+     }
+     imperialBtn?.classList.add('bg-[#ff6b35]', 'text-white');
+     imperialBtn?.classList.remove('text-zinc-400');
+     imperialBtn?.setAttribute('aria-pressed', 'true');
+     metricBtn?.classList.remove('bg-[#ff6b35]', 'text-white');
+     metricBtn?.classList.add('text-zinc-400');
+     metricBtn?.setAttribute('aria-pressed', 'false');
+   }
+
+   try {
+     const prefs = JSON.parse(localStorage.getItem('solvers_preferences') || '{}');
+     prefs.measurementSystem = next;
+     localStorage.setItem('solvers_preferences', JSON.stringify(prefs));
+   } catch {}
+ }
+
+ imperialBtn?.addEventListener('click', () => setUnitSystem('imperial', true));
+ metricBtn?.addEventListener('click', () => setUnitSystem('metric', true));
+
  function calculateTDEE() {
-  const age = parseFloat((document.getElementById('input-age') as HTMLInputElement)?.value) || 0;
+  const age = parseFloat((document.getElementById('input-age') as HTMLInputElement)?.value);
   const gender = (document.getElementById('select-gender') as HTMLSelectElement)?.value || 'male';
-  let weightLbs = parseFloat((document.getElementById('input-weight') as HTMLInputElement)?.value) || 0;
-  let heightIn = parseFloat((document.getElementById('input-height') as HTMLInputElement)?.value) || 0;
+  const rawWeight = parseFloat(weightInput?.value || '');
+  const rawHeight = parseFloat(heightInput?.value || '');
   const activityMultiplier = parseFloat((document.getElementById('select-activityLevel') as HTMLSelectElement)?.value) || 1.55;
 
-  let unitSystem = 'imperial';
-  try {
-    const prefs = JSON.parse(localStorage.getItem('solvers_preferences') || '{}');
-    if (prefs.measurementSystem) unitSystem = prefs.measurementSystem;
-  } catch(e) {}
-
-  // If metric, the input is actually kg and cm
-  if (unitSystem === 'metric') {
-    weightLbs = weightLbs * 2.20462;
-    heightIn = heightIn / 2.54;
+  if (Number.isNaN(age) || age < 15 || age > 100 || Number.isNaN(rawWeight) || rawWeight <= 0 || Number.isNaN(rawHeight) || rawHeight <= 0) {
+    if (errorEl) {
+      errorEl.textContent = 'Please enter valid positive numbers for age (15–100), weight, and height.';
+      errorEl.classList.remove('hidden');
+    }
+    return;
   }
+  errorEl?.classList.add('hidden');
 
- // Convert to metric
- const weightKg = weightLbs * 0.453592;
- const heightCm = heightIn * 2.54;
+  const weightKg = unitSystem === 'metric' ? rawWeight : rawWeight * 0.453592;
+  const heightCm = unitSystem === 'metric' ? rawHeight : rawHeight * 2.54;
 
  // Mifflin-St Jeor
  let bmr: number;
@@ -350,29 +431,9 @@ const faqItems = [
   try {
     const prefs = JSON.parse(localStorage.getItem('solvers_preferences') || '{}');
     if (prefs.measurementSystem === 'metric') {
-      const weightLabel = document.querySelector('label[for="input-weight"]');
-      const heightLabel = document.querySelector('label[for="input-height"]');
-      if (weightLabel) weightLabel.innerHTML = 'Weight <span class="text-[#ff6b35]">*</span>';
-      if (heightLabel) heightLabel.innerHTML = 'Height <span class="text-[#ff6b35]">*</span>';
-      
-      const weightInput = document.getElementById('input-weight') as HTMLInputElement;
-      const heightInput = document.getElementById('input-height') as HTMLInputElement;
-      if (weightInput) {
-        weightInput.value = '77';
-        const wrapper = weightInput.closest('.relative');
-        if (wrapper) {
-            const suffix = wrapper.querySelector('span.absolute.right-4');
-            if (suffix) suffix.textContent = 'kg';
-        }
-      }
-      if (heightInput) {
-        heightInput.value = '175';
-        const wrapper = heightInput.closest('.relative');
-        if (wrapper) {
-            const suffix = wrapper.querySelector('span.absolute.right-4');
-            if (suffix) suffix.textContent = 'cm';
-        }
-      }
+      if (weightInput) weightInput.value = '77';
+      if (heightInput) heightInput.value = '175';
+      setUnitSystem('metric', false);
     }
   } catch(e) {}
 </script>

@@ -21,6 +21,7 @@ const LEGACY_REDIRECTS: Record<string, string> = {
   '/developer/json-formatter': '/developer/json-tools/',
   '/developer/base64-encode-decode': '/developer/base64-converter/',
   '/tools': '/pdf/',
+  '/qr': '/qr/qr-generator/',
 };
 
 const VALID_PDF_TOOLS = new Set([

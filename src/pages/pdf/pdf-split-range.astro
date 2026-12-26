@@ -64,7 +64,7 @@ const faqs = [
 
       <div class="bg-[#0d0d14] border border-white/[0.06] rounded-2xl p-8 space-y-6">
         <!-- Drop Zone -->
-        <div id="drop-zone" class="border-2 border-dashed border-white/[0.1] rounded-xl p-10 text-center cursor-pointer hover:border-[#ff6b35]/50 hover:bg-[#ff6b35]/[0.02] transition-all">
+        <div id="drop-zone" role="button" tabindex="0" aria-label="Upload PDF file to split by range" class="border-2 border-dashed border-white/[0.1] rounded-xl p-10 text-center cursor-pointer hover:border-[#ff6b35]/50 hover:bg-[#ff6b35]/[0.02] transition-all focus:outline-none focus:ring-2 focus:ring-[#ff6b35]">
           <div class="text-4xl mb-3">📄</div>
           <p class="text-white font-semibold mb-1">Drop PDF here or click to browse</p>
           <p class="text-zinc-500 text-sm">PDF files only</p>
@@ -87,11 +87,11 @@ const faqs = [
         <div id="options" class="hidden space-y-4">
           <div class="grid grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">From Page</label>
+              <label for="from-page" class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">From Page</label>
               <input type="number" id="from-page" min="1" value="1" class="w-full bg-[#1a1a24] border border-white/[0.08] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:ring-1 focus:ring-[#ff6b35]" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">To Page</label>
+              <label for="to-page" class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">To Page</label>
               <input type="number" id="to-page" min="1" value="1" class="w-full bg-[#1a1a24] border border-white/[0.08] rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:ring-1 focus:ring-[#ff6b35]" />
             </div>
           </div>
@@ -104,7 +104,7 @@ const faqs = [
         </button>
 
         <!-- Status -->
-        <div id="status" class="hidden text-center py-3 text-zinc-400 text-sm"></div>
+        <div id="status" role="status" aria-live="polite" class="hidden text-center py-3 text-zinc-400 text-sm"></div>
 
         <!-- Download -->
         <div id="download-section" class="hidden text-center">
@@ -192,28 +192,38 @@ const faqs = [
   const toPage = document.getElementById('to-page') as HTMLInputElement;
 
   async function loadPdf(file: File) {
-    const buffer = await file.arrayBuffer();
-    pdfBytes = new Uint8Array(buffer);
-    const doc = await PDFDocument.load(pdfBytes);
-    pageCount = doc.getPageCount();
-
-    document.getElementById('file-name')!.textContent = file.name;
-    document.getElementById('file-meta')!.textContent = `${pageCount} pages · ${(file.size / 1024).toFixed(1)} KB`;
-    document.getElementById('page-hint')!.textContent = `This PDF has ${pageCount} pages. Enter the range you want to extract.`;
-
-    toPage.value = String(pageCount);
-    toPage.max = String(pageCount);
-    fromPage.max = String(pageCount);
-
-    fileInfo.classList.remove('hidden');
-    options.classList.remove('hidden');
-    extractBtn.classList.remove('hidden');
-    dropZone.classList.add('hidden');
-    downloadSection.classList.add('hidden');
     statusEl.classList.add('hidden');
+    downloadSection.classList.add('hidden');
+    try {
+      const buffer = await file.arrayBuffer();
+      pdfBytes = new Uint8Array(buffer);
+      const doc = await PDFDocument.load(pdfBytes);
+      pageCount = doc.getPageCount();
+
+      document.getElementById('file-name')!.textContent = file.name;
+      document.getElementById('file-meta')!.textContent = `${pageCount} pages · ${(file.size / 1024).toFixed(1)} KB`;
+      document.getElementById('page-hint')!.textContent = `This PDF has ${pageCount} pages. Enter the range you want to extract.`;
+
+      fromPage.value = '1';
+      toPage.value = String(pageCount);
+      toPage.max = String(pageCount);
+      fromPage.max = String(pageCount);
+
+      fileInfo.classList.remove('hidden');
+      options.classList.remove('hidden');
+      extractBtn.classList.remove('hidden');
+      dropZone.classList.add('hidden');
+    } catch {
+      pdfBytes = null;
+      pageCount = 0;
+      fileInput.value = '';
+      statusEl.textContent = '❌ Could not load PDF. Encrypted, password-protected, or corrupted files cannot be split.';
+      statusEl.classList.remove('hidden');
+    }
   }
 
   dropZone.addEventListener('click', () => fileInput.click());
+  dropZone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
   dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('border-[#ff6b35]/50'); });
   dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-[#ff6b35]/50'));
   dropZone.addEventListener('drop', async (e) => {
@@ -237,14 +247,16 @@ const faqs = [
   });
 
   extractBtn.addEventListener('click', async () => {
-    if (!pdfBytes) return;
-    const from = parseInt(fromPage.value) - 1;
-    const to = parseInt(toPage.value) - 1;
-    if (from < 0 || to >= pageCount || from > to) {
-      statusEl.textContent = '⚠️ Invalid page range. Please check your input.';
+    if (!pdfBytes || pageCount < 1) return;
+    const fromVal = parseInt(fromPage.value, 10);
+    const toVal = parseInt(toPage.value, 10);
+    if (Number.isNaN(fromVal) || Number.isNaN(toVal) || fromVal < 1 || toVal > pageCount || fromVal > toVal) {
+      statusEl.textContent = `⚠️ Invalid page range. Enter valid page numbers between 1 and ${pageCount}.`;
       statusEl.classList.remove('hidden');
       return;
     }
+    const from = fromVal - 1;
+    const to = toVal - 1;
     statusEl.textContent = '⏳ Extracting pages...';
     statusEl.classList.remove('hidden');
     downloadSection.classList.add('hidden');

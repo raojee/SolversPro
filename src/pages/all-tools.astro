@@ -9,7 +9,7 @@ import { toolsByCategory } from '../data/tools';
 // Capitalize helper for category names
 const formatCategory = (cat: string) => {
   if (cat === 'qr') return 'QR Code Tools';
-  if (cat === 'tools') return 'PDF Tools';
+  if (cat === 'pdf' || cat === 'tools') return 'PDF Tools';
   return cat.charAt(0).toUpperCase() + cat.slice(1) + (cat === 'trades' || cat === 'math' || cat === 'finance' || cat === 'health' || cat === 'developer' || cat === 'security' || cat === 'network' || cat === 'text' ? ' Tools' : '');
 };
 
@@ -19,27 +19,27 @@ const allTools = categories.flatMap(([category, items]) =>
   items.map(tool => ({ ...tool, category }))
 );
 const totalCount = allTools.length;
+
+const collectionSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Complete Tool Directory — SolversPro",
+  "url": "https://solverspro.com/all-tools/",
+  "description": `Comprehensive directory of ${totalCount}+ free online developer utilities, calculators, and converters running locally in your browser.`,
+  "publisher": {
+    "@type": "Organization",
+    "name": "SolversPro",
+    "url": "https://solverspro.com/"
+  }
+};
 ---
 
 <BaseLayout
   title="All Free Online Tools & Calculators | SolversPro"
   description={`Explore our complete collection of ${totalCount}+ free online calculators, converters, developer utilities, and engineering tools — all running in your browser.`}
   canonical="https://solverspro.com/all-tools/"
+  schema={collectionSchema}
 >
-  <script type="application/ld+json" is:inline>
-  {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "Complete Tool Directory — SolversPro",
-    "url": "https://solverspro.com/all-tools/",
-    "description": "Comprehensive directory of 90+ free online developer utilities, calculators, and converters running locally in your browser.",
-    "publisher": {
-      "@type": "Organization",
-      "name": "SolversPro",
-      "url": "https://solverspro.com/"
-    }
-  }
-  </script>
   <Header />
   <SearchOverlay />
 
@@ -53,26 +53,30 @@ const totalCount = allTools.length;
           TOOLKIT
         </span>
         <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">All Tools</h1>
-        <p class="text-zinc-300 text-lg leading-relaxed mb-4">SolversPro directory provides 90+ free, client-side online tools and calculators for developers, engineers, and professionals with 100% in-browser processing and zero data collection.</p>
-        <p class="text-lg text-zinc-400 max-w-2xl">Browse our complete collection of <strong class="text-white">{totalCount}+</strong> free tools — all running locally in your browser.</p>
+        <p class="text-zinc-300 text-lg leading-relaxed mb-4">SolversPro directory provides {totalCount}+ free, client-side online tools and calculators for developers, engineers, and professionals with 100% in-browser processing and zero file uploads.</p>
+        <p class="text-lg text-zinc-400 max-w-2xl">Browse our complete collection of <strong class="text-white">{totalCount}</strong> free tools across {categories.length} categories — all running locally in your browser.</p>
       </div>
 
       <!-- Search + Category Filter -->
       <div class="sticky top-[64px] z-30 bg-[#0a0a0f]/95 backdrop-blur-md border-b border-white/[0.06] -mx-6 px-6 py-4 mb-10">
         <div class="flex flex-col sm:flex-row gap-3 max-w-3xl">
           <div class="relative flex-1">
+            <label for="tool-search" class="sr-only">Search tools</label>
             <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
             <input
               id="tool-search"
               type="search"
+              aria-label="Search tools"
               placeholder="Search tools... (e.g. JSON, mortgage, regex)"
               autocomplete="off"
               class="w-full pl-9 pr-4 py-2.5 bg-white/[0.04] border border-white/[0.1] rounded-lg text-white placeholder:text-zinc-600 text-sm focus:border-[#ff6b35] focus:outline-none transition-colors"
               style="font-family: 'JetBrains Mono', monospace;"
             />
           </div>
+          <label for="category-filter" class="sr-only">Filter by category</label>
           <select
             id="category-filter"
+            aria-label="Filter by category"
             class="px-3 py-2.5 bg-white/[0.04] border border-white/[0.1] rounded-lg text-zinc-300 text-sm focus:border-[#ff6b35] focus:outline-none transition-colors"
             style="font-family: 'JetBrains Mono', monospace;"
           >
@@ -83,8 +87,8 @@ const totalCount = allTools.length;
           </select>
         </div>
         <!-- Result count -->
-        <p id="search-count" class="text-xs text-zinc-600 mt-2" style="font-family: 'JetBrains Mono', monospace;">
-          Showing {totalCount} tools
+        <p id="search-count" aria-live="polite" class="text-xs text-zinc-500 mt-2" style="font-family: 'JetBrains Mono', monospace;">
+          Showing {totalCount} of {totalCount} tools
         </p>
       </div>
 

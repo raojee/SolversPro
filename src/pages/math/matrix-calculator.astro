@@ -86,19 +86,19 @@ const faqItems = [
  <div class="relative inline-block border-l-4 border-r-4 border-[#111827] px-4 py-2 rounded-lg">
  <div class="grid grid-cols-3 gap-3">
  <!-- Row 1 -->
- <input type="number" id="m00" step="any" value="1" class="w-20 md:w-24 h-14 text-center bg-[#0d0d14] border border-white/[0.1] rounded-md focus:outline-none focus:ring-2 focus:ring-[#ff6b35] text-white font-medium text-lg" required />
- <input type="number" id="m01" step="any" value="2" class="w-20 md:w-24 h-14 text-center bg-[#0d0d14] border border-white/[0.1] rounded-md focus:outline-none focus:ring-2 focus:ring-[#ff6b35] text-white font-medium text-lg" required />
- <input type="number" id="m02" step="any" value="3" class="w-20 md:w-24 h-14 text-center bg-[#0d0d14] border border-white/[0.1] rounded-md focus:outline-none focus:ring-2 focus:ring-[#ff6b35] text-white font-medium text-lg" required />
+ <input type="number" id="m00" aria-label="Row 1, Column 1" step="any" value="1" class="w-20 md:w-24 h-14 text-center bg-[#0d0d14] border border-white/[0.1] rounded-md focus:outline-none focus:ring-2 focus:ring-[#ff6b35] text-white font-medium text-lg" required />
+ <input type="number" id="m01" aria-label="Row 1, Column 2" step="any" value="2" class="w-20 md:w-24 h-14 text-center bg-[#0d0d14] border border-white/[0.1] rounded-md focus:outline-none focus:ring-2 focus:ring-[#ff6b35] text-white font-medium text-lg" required />
+ <input type="number" id="m02" aria-label="Row 1, Column 3" step="any" value="3" class="w-20 md:w-24 h-14 text-center bg-[#0d0d14] border border-white/[0.1] rounded-md focus:outline-none focus:ring-2 focus:ring-[#ff6b35] text-white font-medium text-lg" required />
  
  <!-- Row 2 -->
- <input type="number" id="m10" step="any" value="0" class="w-20 md:w-24 h-14 text-center bg-[#0d0d14] border border-white/[0.1] rounded-md focus:outline-none focus:ring-2 focus:ring-[#ff6b35] text-white font-medium text-lg" required />
- <input type="number" id="m11" step="any" value="1" class="w-20 md:w-24 h-14 text-center bg-[#0d0d14] border border-white/[0.1] rounded-md focus:outline-none focus:ring-2 focus:ring-[#ff6b35] text-white font-medium text-lg" required />
- <input type="number" id="m12" step="any" value="4" class="w-20 md:w-24 h-14 text-center bg-[#0d0d14] border border-white/[0.1] rounded-md focus:outline-none focus:ring-2 focus:ring-[#ff6b35] text-white font-medium text-lg" required />
+ <input type="number" id="m10" aria-label="Row 2, Column 1" step="any" value="0" class="w-20 md:w-24 h-14 text-center bg-[#0d0d14] border border-white/[0.1] rounded-md focus:outline-none focus:ring-2 focus:ring-[#ff6b35] text-white font-medium text-lg" required />
+ <input type="number" id="m11" aria-label="Row 2, Column 2" step="any" value="1" class="w-20 md:w-24 h-14 text-center bg-[#0d0d14] border border-white/[0.1] rounded-md focus:outline-none focus:ring-2 focus:ring-[#ff6b35] text-white font-medium text-lg" required />
+ <input type="number" id="m12" aria-label="Row 2, Column 3" step="any" value="4" class="w-20 md:w-24 h-14 text-center bg-[#0d0d14] border border-white/[0.1] rounded-md focus:outline-none focus:ring-2 focus:ring-[#ff6b35] text-white font-medium text-lg" required />
  
  <!-- Row 3 -->
- <input type="number" id="m20" step="any" value="5" class="w-20 md:w-24 h-14 text-center bg-[#0d0d14] border border-white/[0.1] rounded-md focus:outline-none focus:ring-2 focus:ring-[#ff6b35] text-white font-medium text-lg" required />
- <input type="number" id="m21" step="any" value="6" class="w-20 md:w-24 h-14 text-center bg-[#0d0d14] border border-white/[0.1] rounded-md focus:outline-none focus:ring-2 focus:ring-[#ff6b35] text-white font-medium text-lg" required />
- <input type="number" id="m22" step="any" value="0" class="w-20 md:w-24 h-14 text-center bg-[#0d0d14] border border-white/[0.1] rounded-md focus:outline-none focus:ring-2 focus:ring-[#ff6b35] text-white font-medium text-lg" required />
+ <input type="number" id="m20" aria-label="Row 3, Column 1" step="any" value="5" class="w-20 md:w-24 h-14 text-center bg-[#0d0d14] border border-white/[0.1] rounded-md focus:outline-none focus:ring-2 focus:ring-[#ff6b35] text-white font-medium text-lg" required />
+ <input type="number" id="m21" aria-label="Row 3, Column 2" step="any" value="6" class="w-20 md:w-24 h-14 text-center bg-[#0d0d14] border border-white/[0.1] rounded-md focus:outline-none focus:ring-2 focus:ring-[#ff6b35] text-white font-medium text-lg" required />
+ <input type="number" id="m22" aria-label="Row 3, Column 3" step="any" value="0" class="w-20 md:w-24 h-14 text-center bg-[#0d0d14] border border-white/[0.1] rounded-md focus:outline-none focus:ring-2 focus:ring-[#ff6b35] text-white font-medium text-lg" required />
  </div>
  </div>
  </div>
@@ -121,7 +121,7 @@ const faqItems = [
  </form>
 
  <!-- Results -->
- <div id="results-section" class="hidden space-y-8 mb-12 max-w-2xl mx-auto">
+ <div id="results-section" aria-live="polite" class="hidden space-y-8 mb-12 max-w-2xl mx-auto">
  <div class="result-surface p-6 md:p-10 rounded-xl border bg-white/[0.02] flex flex-col items-center justify-center min-h-[200px]" id="result-summary">
  <h2 class="text-sm font-semibold uppercase text-zinc-500 tracking-wider mb-4" id="result-title">Result</h2>
  
@@ -153,6 +153,9 @@ const faqItems = [
  </div>
  </div>
  
+ <!-- Step-by-Step Arithmetic -->
+ <div id="result-steps" class="hidden w-full mt-6 p-4 bg-[#0d0d14] border border-white/[0.06] rounded-lg text-left font-mono text-xs text-zinc-300 space-y-1.5 overflow-x-auto"></div>
+
  <div class="w-full flex justify-end mt-8 border-t border-white/[0.05] pt-4">
    <SaveResultButton id="save-matrix-btn" />
  </div>
@@ -288,19 +291,33 @@ const faqItems = [
  const resultMatrix = document.getElementById('result-matrix');
  const resultError = document.getElementById('result-error');
  const resultTitle = document.getElementById('result-title');
+ const resultSteps = document.getElementById('result-steps');
 
  // Hide all output containers initially
  resultSingle?.classList.add('hidden');
  resultMatrix?.classList.add('hidden');
  resultError?.classList.add('hidden');
+ resultSteps?.classList.add('hidden');
 
  setTimeout(() => {
+ const minor0 = m[1][1] * m[2][2] - m[1][2] * m[2][1];
+ const minor1 = m[1][0] * m[2][2] - m[1][2] * m[2][0];
+ const minor2 = m[1][0] * m[2][1] - m[1][1] * m[2][0];
+
  if (op === 'determinant') {
  const det = calcDeterminant(m);
  if (resultTitle) resultTitle.textContent = 'Determinant';
  const detVal = document.getElementById('det-value');
  if (detVal) detVal.textContent = formatNum(det);
  resultSingle?.classList.remove('hidden');
+ if (resultSteps) {
+   resultSteps.innerHTML =
+     `<div class="text-zinc-500 uppercase tracking-wider mb-1">Step-by-Step Cofactor Expansion (Row 1)</div>` +
+     `<div>1. det(A) = ${m[0][0]}(${m[1][1]}×${m[2][2]} − ${m[1][2]}×${m[2][1]}) − ${m[0][1]}(${m[1][0]}×${m[2][2]} − ${m[1][2]}×${m[2][0]}) + ${m[0][2]}(${m[1][0]}×${m[2][1]} − ${m[1][1]}×${m[2][0]})</div>` +
+     `<div>2. det(A) = ${m[0][0]}(${formatNum(minor0)}) − ${m[0][1]}(${formatNum(minor1)}) + ${m[0][2]}(${formatNum(minor2)})</div>` +
+     `<div class="text-[#2dd4bf]">3. det(A) = ${formatNum(m[0][0] * minor0)} − (${formatNum(m[0][1] * minor1)}) + (${formatNum(m[0][2] * minor2)}) = ${formatNum(det)}</div>`;
+   resultSteps.classList.remove('hidden');
+ }
  } 
  else if (op === 'inverse') {
  const det = calcDeterminant(m);
@@ -308,6 +325,10 @@ const faqItems = [
  
  if (Math.abs(det) < 1e-10) {
  resultError?.classList.remove('hidden');
+ if (resultSteps) {
+   resultSteps.innerHTML = `<div class="text-zinc-500 uppercase tracking-wider mb-1">Step-by-Step Check</div><div>det(A) = ${formatNum(det)} — because det(A) = 0, no inverse exists.</div>`;
+   resultSteps.classList.remove('hidden');
+ }
  } else {
  const inv = calcInverse(m, det);
  for(let i=0; i<3; i++) {
@@ -317,6 +338,14 @@ const faqItems = [
  }
  }
  resultMatrix?.classList.remove('hidden');
+ if (resultSteps) {
+   resultSteps.innerHTML =
+     `<div class="text-zinc-500 uppercase tracking-wider mb-1">Step-by-Step Inversion</div>` +
+     `<div>1. Compute determinant: det(A) = ${formatNum(det)} (non-zero, invertible)</div>` +
+     `<div>2. Form adjugate matrix adj(A) by transposing the 3×3 cofactor matrix</div>` +
+     `<div class="text-[#2dd4bf]">3. Multiply each adjugate entry by 1 / ${formatNum(det)} (${formatNum(1 / det)})</div>`;
+   resultSteps.classList.remove('hidden');
+ }
  }
  } 
  else if (op === 'transpose') {
@@ -330,6 +359,13 @@ const faqItems = [
  }
  }
  resultMatrix?.classList.remove('hidden');
+ if (resultSteps) {
+   resultSteps.innerHTML =
+     `<div class="text-zinc-500 uppercase tracking-wider mb-1">Step-by-Step Transpose</div>` +
+     `<div>1. Swap rows and columns using Aᵀ[i][j] = A[j][i]</div>` +
+     `<div class="text-[#2dd4bf]">2. Row 1 [${m[0].join(', ')}] → Column 1; Row 2 [${m[1].join(', ')}] → Column 2; Row 3 [${m[2].join(', ')}] → Column 3</div>`;
+   resultSteps.classList.remove('hidden');
+ }
  }
 
  resultsSection?.classList.remove('hidden');
