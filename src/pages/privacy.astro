@@ -16,7 +16,7 @@ import SearchOverlay from '../components/SearchOverlay.astro';
   <main class="flex-1 py-16 px-6">
     <div class="max-w-4xl mx-auto">
       <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Privacy Policy</h1>
-      <p class="text-sm text-zinc-500 mb-10">Effective Date: January 1, 2026 &bull; Last Updated: December 9, 2026</p>
+      <p class="text-sm text-zinc-500 mb-10">Effective Date: January 1, 2026 &bull; Last Updated: December 26, 2026</p>
 
       <div class="prose prose-lg max-w-none text-zinc-400 space-y-6">
         <p>
@@ -72,12 +72,12 @@ import SearchOverlay from '../components/SearchOverlay.astro';
           </li>
         </ul>
 
-        <h2 class="text-2xl font-bold text-white mt-10 mb-4">4. Analytics, Local Storage &amp; PWA Caching</h2>
+        <h2 class="text-2xl font-bold text-white mt-10 mb-4">4. Analytics, Consent Mode v2, Local Storage &amp; PWA Caching</h2>
         <p>
-          We use <strong>Google Analytics 4</strong> (<code>gtag.js</code>) to understand aggregate, non-identifying traffic patterns (such as popular calculators, device categories, and page load performance) so we can prioritize engineering improvements. You can block Google Analytics at any time via browser tracking protection or the <a href="https://tools.google.com/dlpage/gaoptout" class="text-[#2dd4bf] hover:underline" target="_blank" rel="noopener noreferrer">Google Analytics Opt-out Browser Add-on</a>.
+          We use <strong>Google Analytics 4</strong> (<code>gtag.js</code>) configured with <strong>Google Consent Mode v2</strong> defaulting to <code>denied</code> for <code>analytics_storage</code>, <code>ad_storage</code>, <code>ad_user_data</code>, and <code>ad_personalization</code>. The GA4 script does not load unless you explicitly click <strong>Accept</strong> on our cookie preference banner, and remains blocked automatically when your browser sends a Global Privacy Control (GPC) or Do Not Track (DNT) signal. You can also opt out via browser tracking protection or the <a href="https://tools.google.com/dlpage/gaoptout" class="text-[#2dd4bf] hover:underline" target="_blank" rel="noopener noreferrer">Google Analytics Opt-out Browser Add-on</a>.
         </p>
         <p>
-          SolversPro also uses browser <code>localStorage</code> solely on your device to remember your preferences (such as Celsius/Fahrenheit units, language preferences, and optional saved calculation history in your local Dashboard) and a Progressive Web App (PWA) service worker to cache static scripts and stylesheets for faster repeat visits. You can clear <code>localStorage</code> and site caches anytime through your browser settings.
+          SolversPro also uses browser <code>localStorage</code> solely on your device to remember your preferences (such as consent choices, Celsius/Fahrenheit units, language preferences, and optional saved calculation history in your local Dashboard) and a Progressive Web App (PWA) service worker to cache static scripts and stylesheets for faster repeat visits. You can clear <code>localStorage</code> and site caches anytime through your browser settings.
         </p>
 
         <h2 class="text-2xl font-bold text-white mt-10 mb-4">5. GDPR (EEA/UK/Switzerland) &amp; CCPA/CPRA Privacy Rights</h2>
@@ -85,7 +85,7 @@ import SearchOverlay from '../components/SearchOverlay.astro';
           Depending on your jurisdiction, you have specific rights regarding personal data:
         </p>
         <ul class="list-disc pl-6 space-y-2">
-          <li><strong>EEA, UK &amp; Swiss Visitors (GDPR):</strong> Where required by law, personalized advertising and analytics cookies operate subject to user consent choices managed via Google's Consent Management framework or your browser cookie controls. You have the right to request access to, rectification of, or erasure of any personal correspondence you have sent to us, and to withdraw cookie consent at any time.</li>
+          <li><strong>EEA, UK &amp; Swiss Visitors (GDPR):</strong> Analytics and advertising storage default to denied under Consent Mode v2 until you grant consent via our on-site consent banner (and, where Google AdSense serves ads, Google's certified Consent Management Platform controls). You have the right to request access to, rectification of, or erasure of any personal correspondence you have sent to us, and to withdraw cookie consent at any time by clearing site storage or adjusting browser cookie controls.</li>
           <li><strong>California Residents (CCPA/CPRA):</strong> SolversPro does not sell personal contact information for monetary consideration. You may opt out of cross-context behavioral advertising cookies via the opt-out links in Section 3 or via browser Global Privacy Control (GPC) signals.</li>
           <li><strong>Children's Privacy:</strong> SolversPro is a general-audience educational and technical utility suite and does not knowingly collect personal information from children under 13. Even on our pediatric BMI percentile calculator, all inputs remain 100% local in the user's browser.</li>
         </ul>

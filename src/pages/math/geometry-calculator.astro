@@ -116,12 +116,12 @@ const faqs = [
         </div>
 
         <div class="mt-6">
-          <CalculateButton id="calculate-btn" label="Calculate Shape" />
+          <CalculateButton id="calculate-btn" text="Calculate Shape" />
         </div>
       </form>
 
       <!-- Results -->
-      <div id="results-section" class="hidden space-y-8 mb-12 max-w-2xl mx-auto">
+      <div id="results-section" aria-live="polite" class="hidden space-y-8 mb-12 max-w-2xl mx-auto">
         <div class="result-surface p-6 md:p-8 rounded-xl border bg-white/[0.02]" id="result-summary">
           <div class="grid grid-cols-1 gap-6 mb-6" id="result-grid">
             <!-- Dynamic results injected here -->
@@ -215,27 +215,47 @@ const faqs = [
       let results: {label: string, value: string}[] = [];
 
       if (shape === 'circle') {
-        const r = parseFloat((document.getElementById('input-radius') as HTMLInputElement)?.value) || 0;
-        results.push({ label: 'Area (πr²)', value: (Math.PI * r * r).toFixed(4) });
-        results.push({ label: 'Circumference (2πr)', value: (2 * Math.PI * r).toFixed(4) });
+        const r = parseFloat((document.getElementById('input-radius') as HTMLInputElement)?.value);
+        if (!Number.isFinite(r) || r < 0) {
+          results.push({ label: 'Invalid Input', value: 'Enter a non-negative radius' });
+        } else {
+          results.push({ label: 'Area (πr²)', value: (Math.PI * r * r).toFixed(4) });
+          results.push({ label: 'Circumference (2πr)', value: (2 * Math.PI * r).toFixed(4) });
+        }
       } else if (shape === 'rectangle') {
-        const l = parseFloat((document.getElementById('input-length') as HTMLInputElement)?.value) || 0;
-        const w = parseFloat((document.getElementById('input-width') as HTMLInputElement)?.value) || 0;
-        results.push({ label: 'Area (l × w)', value: (l * w).toFixed(4) });
-        results.push({ label: 'Perimeter (2l + 2w)', value: (2 * l + 2 * w).toFixed(4) });
+        const l = parseFloat((document.getElementById('input-length') as HTMLInputElement)?.value);
+        const w = parseFloat((document.getElementById('input-width') as HTMLInputElement)?.value);
+        if (!Number.isFinite(l) || !Number.isFinite(w) || l < 0 || w < 0) {
+          results.push({ label: 'Invalid Input', value: 'Enter non-negative dimensions' });
+        } else {
+          results.push({ label: 'Area (l × w)', value: (l * w).toFixed(4) });
+          results.push({ label: 'Perimeter (2l + 2w)', value: (2 * l + 2 * w).toFixed(4) });
+        }
       } else if (shape === 'triangle') {
-        const b = parseFloat((document.getElementById('input-base') as HTMLInputElement)?.value) || 0;
-        const h = parseFloat((document.getElementById('input-height') as HTMLInputElement)?.value) || 0;
-        results.push({ label: 'Area (½bh)', value: (0.5 * b * h).toFixed(4) });
+        const b = parseFloat((document.getElementById('input-base') as HTMLInputElement)?.value);
+        const h = parseFloat((document.getElementById('input-height') as HTMLInputElement)?.value);
+        if (!Number.isFinite(b) || !Number.isFinite(h) || b < 0 || h < 0) {
+          results.push({ label: 'Invalid Input', value: 'Enter non-negative dimensions' });
+        } else {
+          results.push({ label: 'Area (½bh)', value: (0.5 * b * h).toFixed(4) });
+        }
       } else if (shape === 'sphere') {
-        const r = parseFloat((document.getElementById('input-sphere-radius') as HTMLInputElement)?.value) || 0;
-        results.push({ label: 'Volume (4/3πr³)', value: ((4/3) * Math.PI * Math.pow(r, 3)).toFixed(4) });
-        results.push({ label: 'Surface Area (4πr²)', value: (4 * Math.PI * Math.pow(r, 2)).toFixed(4) });
+        const r = parseFloat((document.getElementById('input-sphere-radius') as HTMLInputElement)?.value);
+        if (!Number.isFinite(r) || r < 0) {
+          results.push({ label: 'Invalid Input', value: 'Enter a non-negative radius' });
+        } else {
+          results.push({ label: 'Volume (4/3πr³)', value: ((4/3) * Math.PI * Math.pow(r, 3)).toFixed(4) });
+          results.push({ label: 'Surface Area (4πr²)', value: (4 * Math.PI * Math.pow(r, 2)).toFixed(4) });
+        }
       } else if (shape === 'cylinder') {
-        const r = parseFloat((document.getElementById('input-cyl-radius') as HTMLInputElement)?.value) || 0;
-        const h = parseFloat((document.getElementById('input-cyl-height') as HTMLInputElement)?.value) || 0;
-        results.push({ label: 'Volume (πr²h)', value: (Math.PI * Math.pow(r, 2) * h).toFixed(4) });
-        results.push({ label: 'Surface Area (2πrh + 2πr²)', value: (2 * Math.PI * r * h + 2 * Math.PI * Math.pow(r, 2)).toFixed(4) });
+        const r = parseFloat((document.getElementById('input-cyl-radius') as HTMLInputElement)?.value);
+        const h = parseFloat((document.getElementById('input-cyl-height') as HTMLInputElement)?.value);
+        if (!Number.isFinite(r) || !Number.isFinite(h) || r < 0 || h < 0) {
+          results.push({ label: 'Invalid Input', value: 'Enter non-negative dimensions' });
+        } else {
+          results.push({ label: 'Volume (πr²h)', value: (Math.PI * Math.pow(r, 2) * h).toFixed(4) });
+          results.push({ label: 'Surface Area (2πrh + 2πr²)', value: (2 * Math.PI * r * h + 2 * Math.PI * Math.pow(r, 2)).toFixed(4) });
+        }
       }
 
       const grid = document.getElementById('result-grid');

@@ -53,7 +53,7 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 ### Privacy Policy & Cookie Disclosures
 - URL: https://solverspro.com/privacy/
 - Summary: Read the SolversPro Privacy Policy covering client-side browser processing, Google AdSense advertising cookies, GDPR/CCPA user rights, and third-party APIs.
-- Sections: 1. Client-Side Processing & Data We Do Not Collect | 2. Features Using External APIs | 3. Google AdSense & Third-Party Advertising Cookies | 4. Analytics, Local Storage & PWA Caching | 5. GDPR (EEA/UK/Switzerland) & CCPA/CPRA Privacy Rights
+- Sections: 1. Client-Side Processing & Data We Do Not Collect | 2. Features Using External APIs | 3. Google AdSense & Third-Party Advertising Cookies | 4. Analytics, Consent Mode v2, Local Storage & PWA Caching | 5. GDPR (EEA/UK/Switzerland) & CCPA/CPRA Privacy Rights
 
 ### Terms of Service & Use Disclaimers
 - URL: https://solverspro.com/terms/

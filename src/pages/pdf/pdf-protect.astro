@@ -194,16 +194,26 @@ const faqs = [
   const downloadLink = document.getElementById('download-link') as HTMLAnchorElement;
 
   async function loadPdf(file: File) {
-    const buffer = await file.arrayBuffer();
-    pdfBytes = new Uint8Array(buffer);
-    const doc = await PDFDocument.load(pdfBytes);
-    document.getElementById('file-name')!.textContent = file.name;
-    document.getElementById('file-meta')!.textContent = `${doc.getPageCount()} pages · ${(file.size/1024).toFixed(1)} KB`;
-    fileInfo.classList.remove('hidden');
-    options.classList.remove('hidden');
-    protectBtn.classList.remove('hidden');
-    dropZone.classList.add('hidden');
-    downloadSection.classList.add('hidden');
+    try {
+      statusEl.classList.add('hidden');
+      const buffer = await file.arrayBuffer();
+      pdfBytes = new Uint8Array(buffer);
+      const doc = await PDFDocument.load(pdfBytes);
+      document.getElementById('file-name')!.textContent = file.name;
+      document.getElementById('file-meta')!.textContent = `${doc.getPageCount()} pages · ${(file.size/1024).toFixed(1)} KB`;
+      fileInfo.classList.remove('hidden');
+      options.classList.remove('hidden');
+      protectBtn.classList.remove('hidden');
+      dropZone.classList.add('hidden');
+      downloadSection.classList.add('hidden');
+    } catch (e: any) {
+      pdfBytes = null;
+      const msg = String(e?.message || e?.name || '');
+      statusEl.textContent = /encrypt/i.test(msg)
+        ? '❌ This PDF is already encrypted. Unlock it first before re-encrypting.'
+        : '❌ Unable to read PDF. Please choose a valid, unencrypted PDF file.';
+      statusEl.classList.remove('hidden');
+    }
   }
 
   dropZone.addEventListener('click', () => fileInput.click());

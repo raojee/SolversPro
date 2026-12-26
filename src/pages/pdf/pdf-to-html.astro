@@ -184,68 +184,69 @@ const faqs = [
     statusText.textContent = 'Loading PDF.js engine...';
     progressFill.style.width = '5%';
 
-    await loadScript(`https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSION}/pdf.min.js`);
-    window.pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSION}/pdf.worker.min.js`;
+    try {
+      await loadScript(`https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSION}/pdf.min.js`);
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSION}/pdf.worker.min.js`;
 
-    const buffer = await file.arrayBuffer();
-    progressFill.style.width = '20%';
-    const pdf = await window.pdfjsLib.getDocument({ data: buffer }).promise;
-    const total = pdf.numPages;
+      const buffer = await file.arrayBuffer();
+      progressFill.style.width = '20%';
+      const pdf = await window.pdfjsLib.getDocument({ data: buffer }).promise;
+      const total = pdf.numPages;
 
-    const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    let bodyHtml = '';
-    for (let i = 1; i <= total; i++) {
-      statusText.textContent = `Converting page ${i} of ${total}...`;
-      progressFill.style.width = `${20 + (i / total) * 75}%`;
-      const page = await pdf.getPage(i);
-      const content = await page.getTextContent();
-      const items = content.items.filter(it => it.str && it.str.trim());
-      const heights = items.map(it => Math.round(it.height || 12)).sort((a, b) => a - b);
-      const medianH = heights.length ? heights[Math.floor(heights.length / 2)] : 12;
+      const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      let bodyHtml = '';
+      for (let i = 1; i <= total; i++) {
+        statusText.textContent = `Converting page ${i} of ${total}...`;
+        progressFill.style.width = `${20 + (i / total) * 75}%`;
+        const page = await pdf.getPage(i);
+        const content = await page.getTextContent();
+        const items = content.items.filter(it => it.str && it.str.trim());
+        const heights = items.map(it => Math.round(it.height || 12)).sort((a, b) => a - b);
+        const medianH = heights.length ? heights[Math.floor(heights.length / 2)] : 12;
 
-      // Group text runs into visual lines by vertical Y coordinate
-      const lines = [];
-      for (const it of items) {
-        const y = Math.round((it.transform && it.transform[5]) || 0);
-        const h = Math.round(it.height || medianH);
-        const prev = lines[lines.length - 1];
-        if (prev && Math.abs(prev.y - y) <= Math.max(4, h * 0.5)) {
-          prev.text += (prev.text.endsWith(' ') ? '' : ' ') + it.str;
-          prev.maxH = Math.max(prev.maxH, h);
-        } else {
-          lines.push({ y, maxH: h, text: it.str.trim() });
+        // Group text runs into visual lines by vertical Y coordinate
+        const lines = [];
+        for (const it of items) {
+          const y = Math.round((it.transform && it.transform[5]) || 0);
+          const h = Math.round(it.height || medianH);
+          const prev = lines[lines.length - 1];
+          if (prev && Math.abs(prev.y - y) <= Math.max(4, h * 0.5)) {
+            prev.text += (prev.text.endsWith(' ') ? '' : ' ') + it.str;
+            prev.maxH = Math.max(prev.maxH, h);
+          } else {
+            lines.push({ y, maxH: h, text: it.str.trim() });
+          }
         }
+
+        // Emit semantic <h1>, <h2>, <p>, and <br> blocks based on font size and vertical spacing
+        let pageBlocks = '';
+        let paraLines = [];
+        const flushPara = () => {
+          if (!paraLines.length) return;
+          pageBlocks += `    <p>${paraLines.map(esc).join('<br>\n      ')}</p>\n`;
+          paraLines = [];
+        };
+        for (let li = 0; li < lines.length; li++) {
+          const cur = lines[li];
+          const prev = li > 0 ? lines[li - 1] : null;
+          const gap = prev ? Math.abs(prev.y - cur.y) : 0;
+          if (cur.maxH >= medianH * 1.6) {
+            flushPara();
+            pageBlocks += `    <h1>${esc(cur.text)}</h1>\n`;
+          } else if (cur.maxH >= medianH * 1.25) {
+            flushPara();
+            pageBlocks += `    <h2>${esc(cur.text)}</h2>\n`;
+          } else {
+            if (prev && gap > medianH * 1.8) flushPara();
+            paraLines.push(cur.text);
+          }
+        }
+        flushPara();
+
+        bodyHtml += `  <section class="page" id="page-${i}">\n${pageBlocks}  </section>\n`;
       }
 
-      // Emit semantic <h1>, <h2>, <p>, and <br> blocks based on font size and vertical spacing
-      let pageBlocks = '';
-      let paraLines = [];
-      const flushPara = () => {
-        if (!paraLines.length) return;
-        pageBlocks += `    <p>${paraLines.map(esc).join('<br>\n      ')}</p>\n`;
-        paraLines = [];
-      };
-      for (let li = 0; li < lines.length; li++) {
-        const cur = lines[li];
-        const prev = li > 0 ? lines[li - 1] : null;
-        const gap = prev ? Math.abs(prev.y - cur.y) : 0;
-        if (cur.maxH >= medianH * 1.6) {
-          flushPara();
-          pageBlocks += `    <h1>${esc(cur.text)}</h1>\n`;
-        } else if (cur.maxH >= medianH * 1.25) {
-          flushPara();
-          pageBlocks += `    <h2>${esc(cur.text)}</h2>\n`;
-        } else {
-          if (prev && gap > medianH * 1.8) flushPara();
-          paraLines.push(cur.text);
-        }
-      }
-      flushPara();
-
-      bodyHtml += `  <section class="page" id="page-${i}">\n${pageBlocks}  </section>\n`;
-    }
-
-    generatedHTML = `<!DOCTYPE html>
+      generatedHTML = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -263,11 +264,19 @@ const faqs = [
 ${bodyHtml}</body>
 </html>`;
 
-    progressFill.style.width = '100%';
-    statusEl.classList.add('hidden');
-    htmlSource.value = generatedHTML;
-    summaryEl.textContent = `${total} page${total !== 1 ? 's' : ''} converted · ${(generatedHTML.length / 1024).toFixed(1)} KB HTML`;
-    outputSection.classList.remove('hidden');
+      progressFill.style.width = '100%';
+      statusEl.classList.add('hidden');
+      htmlSource.value = generatedHTML;
+      summaryEl.textContent = `${total} page${total !== 1 ? 's' : ''} converted · ${(generatedHTML.length / 1024).toFixed(1)} KB HTML`;
+      outputSection.classList.remove('hidden');
+    } catch (err) {
+      const msg = err && err.name === 'PasswordException'
+        ? 'This PDF is password-protected. Unlock it first with Remove PDF Password.'
+        : 'Unable to convert this PDF to HTML. Please verify it is a valid, unencrypted PDF file.';
+      statusText.textContent = '❌ ' + msg;
+      progressFill.style.width = '0%';
+      dropZone.classList.remove('hidden');
+    }
   }
 
   dropZone.addEventListener('click', () => fileInput.click());

@@ -165,36 +165,72 @@ const faqs = [
     statusText.textContent = 'Loading PDF.js engine...';
     progressFill.style.width = '10%';
 
-    if (!window.pdfjsLib) {
-      await loadScript(`https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSION}/pdf.min.js`);
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSION}/pdf.worker.min.js`;
+    try {
+      if (!window.pdfjsLib) {
+        await loadScript(`https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSION}/pdf.min.js`);
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFJS_VERSION}/pdf.worker.min.js`;
+      }
+
+      const buffer = await file.arrayBuffer();
+      progressFill.style.width = '30%';
+      statusText.textContent = 'Loading PDF...';
+
+      const loadingTask = window.pdfjsLib.getDocument({ data: buffer });
+      const pdf = await loadingTask.promise;
+      const total = pdf.numPages;
+      let fullText = '';
+
+      for (let i = 1; i <= total; i++) {
+        statusText.textContent = `Extracting page ${i} of ${total}...`;
+        progressFill.style.width = `${30 + (i / total) * 65}%`;
+        const page = await pdf.getPage(i);
+        const content = await page.getTextContent();
+        const items = content.items.filter(item => item.str && item.str.length > 0);
+
+        // Assemble lines and paragraph breaks from bounding-box Y coordinates
+        let pageLines = [];
+        let currentLine = '';
+        let lastY = null;
+        let lastH = 12;
+        for (const item of items) {
+          const y = item.transform ? item.transform[5] : lastY;
+          const h = item.height || lastH || 12;
+          if (lastY !== null && y !== null) {
+            const gap = Math.abs(lastY - y);
+            if (gap > Math.max(4, h * 0.5)) {
+              if (currentLine.trim()) pageLines.push(currentLine.trim());
+              if (gap > h * 1.8) pageLines.push('');
+              currentLine = item.str;
+            } else {
+              currentLine += (currentLine && !currentLine.endsWith(' ') && !item.str.startsWith(' ') ? ' ' : '') + item.str;
+            }
+          } else {
+            currentLine += item.str;
+          }
+          if (y !== null) lastY = y;
+          if (item.height) lastH = item.height;
+        }
+        if (currentLine.trim()) pageLines.push(currentLine.trim());
+
+        const pageText = pageLines.join('\n');
+        if (i > 1) fullText += '\n\n--- Page ' + i + ' ---\n\n';
+        else fullText += '--- Page ' + i + ' ---\n\n';
+        fullText += pageText;
+      }
+
+      progressFill.style.width = '100%';
+      statusEl.classList.add('hidden');
+      textOutput.value = fullText;
+      summaryEl.textContent = `${total} page${total !== 1 ? 's' : ''} · ${fullText.split(/\s+/).filter(Boolean).length.toLocaleString()} words · ${fullText.length.toLocaleString()} characters`;
+      outputSection.classList.remove('hidden');
+    } catch (err) {
+      const msg = err && err.name === 'PasswordException'
+        ? 'This PDF is password-protected. Unlock it first with Remove PDF Password.'
+        : 'Unable to extract text from this PDF. Please verify it is a valid, unencrypted PDF file.';
+      statusText.textContent = '❌ ' + msg;
+      progressFill.style.width = '0%';
+      dropZone.classList.remove('hidden');
     }
-
-    const buffer = await file.arrayBuffer();
-    progressFill.style.width = '30%';
-    statusText.textContent = 'Loading PDF...';
-
-    const loadingTask = window.pdfjsLib.getDocument({ data: buffer });
-    const pdf = await loadingTask.promise;
-    const total = pdf.numPages;
-    let fullText = '';
-
-    for (let i = 1; i <= total; i++) {
-      statusText.textContent = `Extracting page ${i} of ${total}...`;
-      progressFill.style.width = `${30 + (i / total) * 65}%`;
-      const page = await pdf.getPage(i);
-      const content = await page.getTextContent();
-      const pageText = content.items.map(item => item.str).join(' ');
-      if (i > 1) fullText += '\n\n--- Page ' + i + ' ---\n\n';
-      else fullText += '--- Page ' + i + ' ---\n\n';
-      fullText += pageText;
-    }
-
-    progressFill.style.width = '100%';
-    statusEl.classList.add('hidden');
-    textOutput.value = fullText;
-    summaryEl.textContent = `${total} page${total !== 1 ? 's' : ''} · ${fullText.split(/\s+/).filter(Boolean).length.toLocaleString()} words · ${fullText.length.toLocaleString()} characters`;
-    outputSection.classList.remove('hidden');
   }
 
   dropZone.addEventListener('click', () => fileInput.click());

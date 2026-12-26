@@ -43,11 +43,11 @@ const faqItems = [
   },
   {
     question: "How is this calculated?",
-    answer: "We use the standard industry formula: Circular Mils = (K &times; I &times; L &times; Phase Factor) / Allowable Voltage Drop. The result is then mapped to the next largest standard AWG or kcmil wire size."
+    answer: "We compute the minimum circular mils for voltage drop using Circular Mils = (K × I × L × Phase Factor) / Allowable Voltage Drop, and simultaneously enforce the NEC Table 310.16 (75°C) and NEC 240.4(D) minimum ampacity floor. The calculator selects the smallest standard AWG or kcmil conductor that satisfies both requirements."
   },
   {
     question: "What is the difference between single-phase and three-phase circuit calculations?",
-    answer: "Single-phase circuits utilize a phase factor of 2 to account for both out-and-back conductor runs, whereas balanced three-phase calculations utilize the square root of 3 (&radic;3 &approx; 1.732) line-to-line factor."
+    answer: "Single-phase circuits utilize a phase factor of 2 to account for both out-and-back conductor runs, whereas balanced three-phase calculations utilize the square root of 3 (√3 ≈ 1.732) line-to-line factor."
   }
 ];
 ---
@@ -289,7 +289,7 @@ const faqItems = [
           if (typeof window.saveToDashboard === 'function') {
             const awg = document.getElementById('res-awg')!.textContent;
             const vd = document.getElementById('res-vd')!.textContent;
-            const success = window.saveToDashboard('Wire Size Calculator', '/trades/wire-size', {
+            const success = window.saveToDashboard('Wire Size Calculator', '/trades/wire-size/', {
               type: 'key-value',
               data: {
                 'Recommended Wire Size': awg,

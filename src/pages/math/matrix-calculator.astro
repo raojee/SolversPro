@@ -353,7 +353,7 @@ const faqItems = [
            resultData['Result Matrix'] = `[${document.getElementById('rm00')?.textContent}, ${document.getElementById('rm01')?.textContent}, ${document.getElementById('rm02')?.textContent}] ...`;
          }
        }
-       const success = window.saveToDashboard('3x3 Matrix Calculator', '/math/matrix-calculator', {
+       const success = window.saveToDashboard('3x3 Matrix Calculator', '/math/matrix-calculator/', {
          type: 'key-value',
          data: resultData
        });
