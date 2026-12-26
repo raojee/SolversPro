@@ -294,7 +294,7 @@ const faqItems = [
      if (typeof window.saveToDashboard === 'function') {
        const currencyCode = (document.getElementById('select-currency') as HTMLSelectElement)?.value || 'USD';
        const prefix = CURRENCIES[currencyCode as keyof typeof CURRENCIES] || '$';
-       const success = window.saveToDashboard('Cash-on-Cash Return', '/finance/cash-on-cash-return', {
+       const success = window.saveToDashboard('Cash-on-Cash Return', '/finance/cash-on-cash-return/', {
          type: 'key-value',
          data: {
            'Total Invested': prefix + cashInvested.toLocaleString(),

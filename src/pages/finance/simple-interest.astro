@@ -308,7 +308,7 @@ const faqItems = [
    saveBtn.classList.remove('hidden');
    saveBtn.onclick = () => {
      if (typeof window.saveToDashboard === 'function') {
-       const success = window.saveToDashboard('Simple Interest Calculator', '/finance/simple-interest', {
+       const success = window.saveToDashboard('Simple Interest Calculator', '/finance/simple-interest/', {
          type: 'key-value',
          data: {
            'Total Interest': formatCurrency(interest),

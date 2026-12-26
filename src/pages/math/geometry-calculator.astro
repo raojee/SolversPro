@@ -282,7 +282,7 @@ const faqs = [
             results.forEach(r => {
               dataToSave[r.label.split(' ')[0]] = r.value;
             });
-            const success = window.saveToDashboard('Geometry Calculator', '/math/geometry-calculator', {
+            const success = window.saveToDashboard('Geometry Calculator', '/math/geometry-calculator/', {
               type: 'key-value',
               data: dataToSave
             });

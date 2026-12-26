@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import SearchOverlay from '../../components/SearchOverlay.astro';
 import ToolCard from '../../components/ToolCard.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ToolFAQ from '../../components/ToolFAQ.astro';
@@ -48,18 +49,69 @@ const faqs = [
   }
   </script>
   <Header />
-  <div class="container mx-auto px-4 py-12 max-w-6xl">
+  <SearchOverlay />
+  <main class="flex-1 py-12">
+  <div class="container mx-auto px-4 max-w-6xl">
     <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Network Tools' }]} />
     <div class="mb-12 mt-4">
-      <h1 class="text-4xl font-bold text-white mb-4">Network Tools & Internet Speed Test Hub</h1>
-      <p class="text-zinc-300 text-lg leading-relaxed mt-3">SolversPro Network Hub delivers free, browser-based networking utilities including a multi-stream internet speed test and WiFi speed test, live global internet radar trends, CIDR subnet calculators, and IP geolocation with zero client tracking.</p>
-      <p class="text-zinc-400 text-lg max-w-2xl mt-2">Essential networking utilities for sysadmins, developers, and everyday users. Check broadband connection speed and latency, monitor global internet traffic, calculate subnets, and inspect IP addresses.</p>
+      <h1 class="text-4xl font-bold text-white mb-4">Network &amp; IP Diagnostics Hub</h1>
+      <p class="text-zinc-300 text-lg leading-relaxed mt-3">SolversPro Network Hub delivers free browser-based networking utilities for CIDR subnet calculation, IP geolocation lookup, latency and jitter diagnostics, global internet radar trends, and edge broadband speed testing.</p>
+      <p class="text-zinc-400 text-base max-w-3xl mt-2">Built for network engineers, sysadmins, and everyday troubleshooting—run calculations locally in your browser or probe Cloudflare's global edge network with no account required.</p>
     </div>
 
     <h2 class="sr-only">Network and Speed Tools</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
       {tools.map(tool => <ToolCard {...tool} />)}
     </div>
+
+    <!-- Network Tools Comparison Table -->
+    <section class="mb-12 bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+      <h2 class="text-xl font-bold text-white mb-2">Network Utility Comparison</h2>
+      <p class="text-sm text-zinc-400 mb-4">Choose the right diagnostic utility for subnetting, IP inspection, latency, or bandwidth testing.</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-white/[0.08] text-zinc-400 font-mono text-xs uppercase">
+              <th class="py-2.5 px-3">Tool</th>
+              <th class="py-2.5 px-3">Execution Mode</th>
+              <th class="py-2.5 px-3">What It Measures / Computes</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/[0.04] text-zinc-300">
+            <tr>
+              <td class="py-2.5 px-3 font-semibold"><a href="/network/ip-subnet-calculator/" class="text-[#2dd4bf] hover:underline">IP Subnet Calculator</a></td>
+              <td class="py-2.5 px-3 font-mono text-xs">100% Client-Side</td>
+              <td class="py-2.5 px-3 text-zinc-400">CIDR network/broadcast address, netmask, wildcard, usable host range</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-semibold"><a href="/network/my-ip/" class="text-[#2dd4bf] hover:underline">What Is My IP</a></td>
+              <td class="py-2.5 px-3 font-mono text-xs">First-Party Edge API</td>
+              <td class="py-2.5 px-3 text-zinc-400">Public IPv4/IPv6 address, ASN, ISP, and approximate city/country</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-semibold"><a href="/network/ip-lookup/" class="text-[#2dd4bf] hover:underline">IP Lookup</a></td>
+              <td class="py-2.5 px-3 font-mono text-xs">Public GeoIP Lookup</td>
+              <td class="py-2.5 px-3 text-zinc-400">Inspect any external IP address for ASN, organization, and region</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-semibold"><a href="/network/jitter-test/" class="text-[#2dd4bf] hover:underline">Network Jitter Test</a></td>
+              <td class="py-2.5 px-3 font-mono text-xs">Live HTTPS Probes</td>
+              <td class="py-2.5 px-3 text-zinc-400">Real-time ping RTT variation, packet stability for VoIP &amp; gaming</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-semibold"><a href="/radar/" class="text-[#2dd4bf] hover:underline">Internet Radar</a></td>
+              <td class="py-2.5 px-3 font-mono text-xs">Cloudflare Radar API</td>
+              <td class="py-2.5 px-3 text-zinc-400">Global &amp; country-level traffic trends, outages, HTTP/IPv6 adoption</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-semibold"><a href="https://speed.solverspro.com/" class="text-[#2dd4bf] hover:underline">Internet Speed Test</a></td>
+              <td class="py-2.5 px-3 font-mono text-xs">Cloudflare Edge (330+ PoPs)</td>
+              <td class="py-2.5 px-3 text-zinc-400">Download/upload Mbps, unloaded ping, jitter, and loaded bufferbloat</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
     <!-- Spotlight: Free Internet Speed Test & Connection Speed Guide -->
     <section class="mb-16 bg-white/[0.02] border border-white/[0.06] rounded-xl p-6 md:p-8">
@@ -94,5 +146,6 @@ const faqs = [
       <ToolFAQ faqs={faqs} />
     </div>
   </div>
+  </main>
   <Footer />
 </BaseLayout>

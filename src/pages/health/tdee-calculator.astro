@@ -309,7 +309,7 @@ const faqItems = [
     saveBtn.classList.remove('hidden');
     saveBtn.onclick = () => {
       if (typeof window.saveToDashboard === 'function') {
-        const success = window.saveToDashboard('TDEE Calculator', '/health/tdee-calculator', {
+        const success = window.saveToDashboard('TDEE Calculator', '/health/tdee-calculator/', {
           type: 'key-value',
           data: {
             'BMR': bmr.toLocaleString() + ' cal',

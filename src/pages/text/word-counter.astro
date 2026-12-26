@@ -275,7 +275,7 @@ const faqs = [
         saveBtn.classList.remove('hidden');
         saveBtn.onclick = () => {
           if (typeof (window as any).saveToDashboard === 'function') {
-            (window as any).saveToDashboard('Word Counter', '/text/word-counter', {
+            (window as any).saveToDashboard('Word Counter', '/text/word-counter/', {
               type: 'key-value',
               data: { 'Words': words.toString(), 'Characters': chars.toString(), 'Reading Time': formatTime(readMin) }
             });

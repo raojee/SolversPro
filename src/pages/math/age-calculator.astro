@@ -465,7 +465,7 @@ const faqItems = [
     if (saveBtn) {
       saveBtn.onclick = () => {
         if (typeof (window as any).saveToDashboard === 'function') {
-          (window as any).saveToDashboard('Age Calculator', '/math/age-calculator', {
+          (window as any).saveToDashboard('Age Calculator', '/math/age-calculator/', {
             type: 'key-value',
             data: {
               'Birth Date': formatDateFriendly(birthDate),

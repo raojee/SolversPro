@@ -24,8 +24,8 @@ const jsonLd = {
 ---
 
 <BaseLayout
- title="Math Calculators — Algebra, Calculus & Stats | SolversPro"
- description="Free online math calculators for algebra, calculus, matrices, and geometry. Solve complex math problems step-by-step instantly in your browser."
+ title="Math Calculators — Algebra, Stats & Geometry | SolversPro"
+ description="Free online math calculators for percentages, statistics, algebra, matrices, geometry, unit conversions, and scientific expressions directly in your browser."
  canonical="https://solverspro.com/math/"
  jsonLd={jsonLd}
 >
@@ -53,21 +53,67 @@ const jsonLd = {
 
   <div class="prose prose-invert max-w-none mb-12 text-zinc-300">
     <h2>Free Online Math Calculators & STEM Solvers</h2>
-    <p>Welcome to the SolversPro Math Hub. Whether you're a student tackling advanced algebra, an engineer modeling matrix transformations, or someone looking to analyze statistical datasets, our collection of free online math calculators is designed to give you instant, accurate results.</p>
-    <p>Unlike traditional clunky calculators, our tools run entirely in your web browser with zero software downloads, no tracking, and no need to create an account.</p>
+    <p>Welcome to the SolversPro Math Hub. Whether you're a student solving quadratic equations, an engineer computing 3&times;3 matrix inverses, or an analyst summarizing a dataset, every calculator below executes locally in your browser with no signup or software installation required.</p>
     
-    <h3>Tools Available in this Category</h3>
-    <ul class="list-disc pl-5 space-y-2 mt-4 mb-6">
-      <li><strong>Scientific Calculator:</strong> Trigonometric functions, logarithms, powers, and mathematical constants.</li>
-      <li><strong>Quadratic Equation Solver:</strong> Step-by-step discriminant factoring and quadratic formula breakdown.</li>
-      <li><strong>Matrix Calculator:</strong> Determinants, inverses, additions, and matrix multiplications up to 3&times;3.</li>
-      <li><strong>Statistics Calculator:</strong> Real-time mean, median, mode, variance, standard deviation, and IQR metrics.</li>
-      <li><strong>Geometry Calculator:</strong> Surface area, perimeter, and volume formulas for 2D and 3D shapes.</li>
-      <li><strong>Unit Converter:</strong> Conversion across length, weight, volume, temperature, and speed units.</li>
-      <li><strong>Percentage Calculator:</strong> Percent of value, percentage change, and margin ratios.</li>
-      <li><strong>Age Calculator:</strong> Exact chronological age, milestone statistics, and birthday countdowns.</li>
-      <li><strong>Random Number Generator:</strong> Cryptographically secure integer and floating-point randomization.</li>
-    </ul>
+    <h3>Math Calculator Comparison</h3>
+    <div class="overflow-x-auto not-prose my-6 bg-[#0d0d14] border border-white/[0.06] rounded-xl p-4">
+      <table class="w-full text-left text-xs sm:text-sm border-collapse">
+        <thead>
+          <tr class="border-b border-white/[0.08] text-zinc-400 font-mono text-xs uppercase">
+            <th class="py-2.5 px-3">Calculator</th>
+            <th class="py-2.5 px-3">Core Operations &amp; Standards</th>
+            <th class="py-2.5 px-3">Best Use Case</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/[0.04] text-zinc-300">
+          <tr>
+            <td class="py-2.5 px-3 font-semibold"><a href="/math/percentage-calculator/" class="text-[#2dd4bf] hover:underline">Percentage Calculator</a></td>
+            <td class="py-2.5 px-3">X% of Y, X is ?% of Y, % increase/decrease with step-by-step formulas</td>
+            <td class="py-2.5 px-3 text-zinc-400">Discounts, VAT/sales tax, grades, salary raises</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold"><a href="/math/statistics-calculator/" class="text-[#2dd4bf] hover:underline">Statistics Calculator</a></td>
+            <td class="py-2.5 px-3">Mean, median, mode, Q1/Q3/IQR, sample (s&sup2;, s) &amp; population (&sigma;&sup2;, &sigma;)</td>
+            <td class="py-2.5 px-3 text-zinc-400">Homework, lab data, Excel/CSV column summaries</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold"><a href="/math/scientific-calculator/" class="text-[#2dd4bf] hover:underline">Scientific Calculator</a></td>
+            <td class="py-2.5 px-3">RAD/DEG trig (sin, cos, tan), log/ln, x&sup2;/x&#x02b8;/&radic;, &pi;, e, PEMDAS, history</td>
+            <td class="py-2.5 px-3 text-zinc-400">STEM coursework, physics, engineering expressions</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold"><a href="/math/unit-converter/" class="text-[#2dd4bf] hover:underline">Unit Converter</a></td>
+            <td class="py-2.5 px-3">Metric &harr; Imperial across length, weight, temperature, area, volume, speed</td>
+            <td class="py-2.5 px-3 text-zinc-400">Cooking, travel, engineering, lab conversions</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold"><a href="/math/quadratic-solver/" class="text-[#2dd4bf] hover:underline">Quadratic Solver</a></td>
+            <td class="py-2.5 px-3">Discriminant (&Delta; = b&sup2; &minus; 4ac), real &amp; complex roots</td>
+            <td class="py-2.5 px-3 text-zinc-400">Algebra II, parabola intercepts, physics kinematics</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold"><a href="/math/matrix-calculator/" class="text-[#2dd4bf] hover:underline">Matrix Calculator</a></td>
+            <td class="py-2.5 px-3">3&times;3 determinant, inverse matrix, and transpose</td>
+            <td class="py-2.5 px-3 text-zinc-400">Linear algebra, 3D graphics, systems of equations</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold"><a href="/math/geometry-calculator/" class="text-[#2dd4bf] hover:underline">Geometry Calculator</a></td>
+            <td class="py-2.5 px-3">Area, perimeter, volume, and surface area for 2D &amp; 3D shapes</td>
+            <td class="py-2.5 px-3 text-zinc-400">Circles, triangles, spheres, cylinders, cones</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold"><a href="/math/random-number-generator/" class="text-[#2dd4bf] hover:underline">Random Number Generator</a></td>
+            <td class="py-2.5 px-3">PRNG integers, 2-decimal floats, unique-only batches up to 10,000</td>
+            <td class="py-2.5 px-3 text-zinc-400">Raffles, random sampling, dice &amp; simulations</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold"><a href="/math/age-calculator/" class="text-[#2dd4bf] hover:underline">Age Calculator</a></td>
+            <td class="py-2.5 px-3">Exact years/months/days elapsed and next birthday countdown</td>
+            <td class="py-2.5 px-3 text-zinc-400">Date milestones, HR forms, age verification</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
     <p>Select any tool below to begin calculating instantly.</p>
   </div>
 

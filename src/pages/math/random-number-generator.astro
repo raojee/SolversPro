@@ -77,12 +77,12 @@ const faqs = [
       <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-5 mb-6">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
           <div>
-            <label class="text-sm font-semibold uppercase tracking-wider text-zinc-400 block mb-2">Minimum</label>
+            <label for="rng-min" class="text-sm font-semibold uppercase tracking-wider text-zinc-400 block mb-2">Minimum</label>
             <input id="rng-min" type="number" value="1"
               class="w-full p-3 bg-[#1a1a24] border border-white/[0.06] rounded-xl focus:ring-1 focus:ring-[#2dd4bf] focus:outline-none text-zinc-300 font-mono text-sm" />
           </div>
           <div>
-            <label class="text-sm font-semibold uppercase tracking-wider text-zinc-400 block mb-2">Maximum</label>
+            <label for="rng-max" class="text-sm font-semibold uppercase tracking-wider text-zinc-400 block mb-2">Maximum</label>
             <input id="rng-max" type="number" value="100"
               class="w-full p-3 bg-[#1a1a24] border border-white/[0.06] rounded-xl focus:ring-1 focus:ring-[#2dd4bf] focus:outline-none text-zinc-300 font-mono text-sm" />
           </div>
@@ -90,12 +90,12 @@ const faqs = [
 
         <div class="flex flex-wrap items-end gap-4">
           <div class="flex-1 min-w-[120px]">
-            <label class="text-sm font-semibold uppercase tracking-wider text-zinc-400 block mb-2">Quantity</label>
+            <label for="rng-count" class="text-sm font-semibold uppercase tracking-wider text-zinc-400 block mb-2">Quantity</label>
             <input id="rng-count" type="number" value="1" min="1" max="10000"
               class="w-full p-3 bg-[#1a1a24] border border-white/[0.06] rounded-xl focus:ring-1 focus:ring-[#2dd4bf] focus:outline-none text-zinc-300 font-mono text-sm" />
           </div>
           <div class="flex-1 min-w-[120px]">
-            <label class="text-sm font-semibold uppercase tracking-wider text-zinc-400 block mb-2">Separator</label>
+            <label for="rng-separator" class="text-sm font-semibold uppercase tracking-wider text-zinc-400 block mb-2">Separator</label>
             <select id="rng-separator" class="w-full p-3 bg-[#1a1a24] border border-white/[0.06] rounded-xl focus:ring-1 focus:ring-[#2dd4bf] focus:outline-none text-zinc-300 text-sm">
               <option value="newline">New Line</option>
               <option value="comma">Comma (, )</option>
@@ -107,13 +107,13 @@ const faqs = [
         <div class="flex flex-wrap items-center gap-6 mt-4 pt-4 border-t border-white/[0.06]">
           <label class="flex items-center gap-2 text-sm text-zinc-300 cursor-pointer">
             <input id="rng-decimals" type="checkbox" class="rounded accent-[#2dd4bf]" />
-            Include Decimals
+            Include Decimals (2 places)
           </label>
           <label class="flex items-center gap-2 text-sm text-zinc-300 cursor-pointer">
             <input id="rng-unique" type="checkbox" class="rounded accent-[#2dd4bf]" />
             Unique Only
           </label>
-          <button id="btn-generate" class="ml-auto px-6 py-2.5 bg-[#2dd4bf] hover:bg-[#5eead4] text-black font-semibold rounded-xl text-sm transition-colors cursor-pointer">
+          <button type="button" id="btn-generate" class="ml-auto px-6 py-2.5 bg-[#2dd4bf] hover:bg-[#5eead4] text-black font-semibold rounded-xl text-sm transition-colors cursor-pointer">
             Generate
           </button>
         </div>
@@ -122,14 +122,15 @@ const faqs = [
       <!-- Output -->
       <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-5 mb-12">
         <div class="flex justify-between items-center mb-3">
-          <label class="text-sm font-semibold uppercase tracking-wider text-zinc-400">Generated Numbers</label>
+          <label for="rng-output" class="text-sm font-semibold uppercase tracking-wider text-zinc-400">Generated Numbers</label>
           <div class="flex gap-3">
-            <button id="btn-copy" class="text-xs font-semibold text-[#2dd4bf] hover:text-[#5eead4] transition-colors">Copy All</button>
+            <button type="button" id="btn-copy" class="text-xs font-semibold text-[#2dd4bf] hover:text-[#5eead4] transition-colors">Copy All</button>
           </div>
         </div>
         <textarea
           id="rng-output"
           readonly
+          aria-live="polite"
           class="w-full p-4 bg-[#1a1a24] border border-white/[0.06] rounded-xl focus:outline-none font-mono text-sm text-[#2dd4bf] resize-none min-h-[200px] cursor-text"
           placeholder="Click Generate to create random numbers..."
         ></textarea>
@@ -192,51 +193,121 @@ const faqs = [
 <script>
   import { copyToClipboard } from '../../utils/clipboard';
 
+  function getSeparator(): string {
+    const val = (document.getElementById('rng-separator') as HTMLSelectElement)?.value || 'newline';
+    if (val === 'comma') return ', ';
+    if (val === 'space') return ' ';
+    return '\n';
+  }
+
   function generate() {
-    const min = parseFloat((document.getElementById('rng-min') as HTMLInputElement).value) || 0;
-    const max = parseFloat((document.getElementById('rng-max') as HTMLInputElement).value) || 0;
+    const minVal = parseFloat((document.getElementById('rng-min') as HTMLInputElement).value);
+    const maxVal = parseFloat((document.getElementById('rng-max') as HTMLInputElement).value);
+    const min = Number.isFinite(minVal) ? minVal : 0;
+    const max = Number.isFinite(maxVal) ? maxVal : 100;
     const count = Math.min(10000, Math.max(1, parseInt((document.getElementById('rng-count') as HTMLInputElement).value) || 1));
     const decimals = (document.getElementById('rng-decimals') as HTMLInputElement).checked;
     const unique = (document.getElementById('rng-unique') as HTMLInputElement).checked;
+    const outputEl = document.getElementById('rng-output') as HTMLTextAreaElement;
 
     const actualMin = Math.min(min, max);
     const actualMax = Math.max(min, max);
+    const sep = getSeparator();
 
-    if (unique && !decimals && (actualMax - actualMin + 1) < count) {
-       (document.getElementById('rng-output') as HTMLTextAreaElement).value = "Error: Range is too small to generate " + count + " unique integers.";
-       return;
-    }
+    if (!decimals) {
+      const intMin = Math.ceil(actualMin);
+      const intMax = Math.floor(actualMax);
+      const span = intMax - intMin + 1;
 
-    const numbers: number[] = [];
-    let attempts = 0;
-    const maxAttempts = count * 10;
-
-    while (numbers.length < count && attempts < maxAttempts) {
-      attempts++;
-      let num = Math.random() * (actualMax - actualMin) + actualMin;
-      if (!decimals) {
-         num = Math.floor(Math.random() * (actualMax - actualMin + 1)) + actualMin;
-      } else {
-         // Keep a reasonable number of decimal places for random floats
-         num = parseFloat(num.toFixed(4));
+      if (span <= 0) {
+        outputEl.value = 'Error: No integers exist within the specified range.';
+        return;
       }
-      
+
       if (unique) {
-         if (!numbers.includes(num)) {
-             numbers.push(num);
-         }
-      } else {
-         numbers.push(num);
+        if (span < count) {
+          outputEl.value = `Error: Range [${intMin}, ${intMax}] only contains ${span} unique integers, cannot generate ${count}.`;
+          return;
+        }
+        // Use Fisher-Yates partial shuffle for dense ranges so it never truncates
+        if (span <= 200000) {
+          const pool = new Array<number>(span);
+          for (let i = 0; i < span; i++) pool[i] = intMin + i;
+          for (let i = 0; i < count; i++) {
+            const j = i + Math.floor(Math.random() * (span - i));
+            const tmp = pool[i];
+            pool[i] = pool[j];
+            pool[j] = tmp;
+          }
+          outputEl.value = pool.slice(0, count).join(sep);
+          return;
+        }
+        const picked = new Set<number>();
+        while (picked.size < count) {
+          picked.add(Math.floor(Math.random() * span) + intMin);
+        }
+        outputEl.value = Array.from(picked).join(sep);
+        return;
       }
+
+      const nums: number[] = [];
+      for (let i = 0; i < count; i++) {
+        nums.push(Math.floor(Math.random() * span) + intMin);
+      }
+      outputEl.value = nums.join(sep);
+      return;
     }
-    
-    (document.getElementById('rng-output') as HTMLTextAreaElement).value = numbers.join(', ');
+
+    // Decimal mode (2 decimal places precision matching FAQ & reference table)
+    const minCents = Math.round(actualMin * 100);
+    const maxCents = Math.round(actualMax * 100);
+    const centSpan = maxCents - minCents + 1;
+
+    if (unique) {
+      if (centSpan < count) {
+        outputEl.value = `Error: Range [${actualMin}, ${actualMax}] at 2 decimal places only contains ${centSpan} unique values, cannot generate ${count}.`;
+        return;
+      }
+      if (centSpan <= 200000) {
+        const pool = new Array<number>(centSpan);
+        for (let i = 0; i < centSpan; i++) pool[i] = minCents + i;
+        for (let i = 0; i < count; i++) {
+          const j = i + Math.floor(Math.random() * (centSpan - i));
+          const tmp = pool[i];
+          pool[i] = pool[j];
+          pool[j] = tmp;
+        }
+        outputEl.value = pool.slice(0, count).map(c => (c / 100).toFixed(2)).join(sep);
+        return;
+      }
+      const picked = new Set<number>();
+      while (picked.size < count) {
+        picked.add(Math.floor(Math.random() * centSpan) + minCents);
+      }
+      outputEl.value = Array.from(picked).map(c => (c / 100).toFixed(2)).join(sep);
+      return;
+    }
+
+    const nums: string[] = [];
+    for (let i = 0; i < count; i++) {
+      const c = Math.floor(Math.random() * centSpan) + minCents;
+      nums.push((c / 100).toFixed(2));
+    }
+    outputEl.value = nums.join(sep);
   }
 
   document.getElementById('btn-generate')?.addEventListener('click', generate);
-  document.getElementById('btn-copy')?.addEventListener('click', () => {
+  document.getElementById('rng-separator')?.addEventListener('change', generate);
+  document.getElementById('btn-copy')?.addEventListener('click', async () => {
     const output = (document.getElementById('rng-output') as HTMLTextAreaElement).value;
-    if (output) copyToClipboard(output);
+    const btn = document.getElementById('btn-copy');
+    if (output) {
+      const ok = await copyToClipboard(output);
+      if (ok && btn) {
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy All'; }, 1800);
+      }
+    }
   });
 
   generate();

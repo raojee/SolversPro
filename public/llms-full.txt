@@ -77,24 +77,24 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 - Summary: Free online health and fitness calculators. Calculate your TDEE, BMI, daily calories, and track body composition to hit your nutrition goals safely.
 - Sections: Health & Fitness Calculators | Frequently Asked Questions | Product | Company | Legal
 
-### Math Calculators — Algebra, Calculus & Stats
+### Math Calculators — Algebra, Stats & Geometry
 - URL: https://solverspro.com/math/
-- Summary: Free online math calculators for algebra, calculus, matrices, and geometry. Solve complex math problems step-by-step instantly in your browser.
+- Summary: Free online math calculators for percentages, statistics, algebra, matrices, geometry, unit conversions, and scientific expressions directly in your browser.
 - Sections: Free Online Math Calculators & STEM Solvers | Product | Company | Legal
 
 ### Network Tools — Speed, Jitter & IP
 - URL: https://solverspro.com/network/
 - Summary: Free online network tools: run an internet speed test, network jitter test, bufferbloat test, live global internet radar, IP subnet calculator, and IP lookup.
-- Sections: Network and Speed Tools | Free Internet Speed Test — Check Broadband, WiFi & Network Speed | Frequently Asked Questions | Product | Company
+- Sections: Network and Speed Tools | Network Utility Comparison | Free Internet Speed Test — Check Broadband, WiFi & Network Speed | Frequently Asked Questions | Product
 
 ### PDF Tools — Free Merge, Split & Convert PDF
 - URL: https://solverspro.com/pdf/
 - Summary: Free online PDF tools. Merge, split, protect, convert, and compose PDF files entirely in your browser. No uploads — 100% private and secure.
 - Sections: Free Online PDF Utilities — 100% In Your Browser | Product | Company | Legal
 
-### Free QR Code Generator — URLs, WiFi & Text
+### QR Code Tools Hub — Static QR & Encoding
 - URL: https://solverspro.com/qr/
-- Summary: Generate custom QR codes instantly for URLs, text, email, phone numbers, and WiFi networks. Customize colors and download PNGs free in your browser.
+- Summary: Browse SolversPro QR Code tools for creating permanent, browser-generated QR codes for URLs, WiFi credentials, email, and plain text with PNG export.
 - Sections: Free Online QR Code Generator | Related Tools | Frequently Asked Questions | Product | Company
 
 ### Internet Radar — Live Traffic & DDoS
@@ -110,7 +110,7 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 ### Text Tools — Word Counter & Case Converter
 - URL: https://solverspro.com/text/
 - Summary: Free online text tools: Word Counter, Morse Code Translator, URL Encoder/Decoder, Case Converter, and Lorem Ipsum Generator. Runs locally in your browser.
-- Sections: Text Utilities | Client-Side Text Processing & Formatting Guide | Frequently Asked Questions | Product | Company
+- Sections: Text Utilities | Text Utility Comparison & Formatting Guide | Frequently Asked Questions | Product | Company
 
 ### Trades Calculators — Construction & Electrical
 - URL: https://solverspro.com/trades/
@@ -303,9 +303,9 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 - Summary: Calculate the determinant of a 3x3 matrix, inverse, and transpose instantly online. Free step-by-step 3x3 determinant solver with no signup required.
 - Sections: Result | 3x3 Matrix Properties & Invertibility Reference | Frequently Asked Questions | Share & Embed | Similar Tools
 
-### Percentage Calculator — % Of, Increase & Change
+### Free Percentage Calculator: X% of Y & % Change
 - URL: https://solverspro.com/math/percentage-calculator/
-- Summary: Free percentage calculator with 3 instant modes: X% of Y, what percent X is of Y, and percentage increase/decrease with step-by-step formulas. No signup.
+- Summary: Calculate X% of Y, what percent X is of Y, and % increase or decrease instantly with live step-by-step formulas, discount math, and one-click copy. 100% free.
 - Sections: What is X% of Y? | X is what percent of Y? | Percentage Increase / Decrease | How to Use | Common Use Cases
 
 ### Quadratic Equation Solver — Roots & Vertex
@@ -323,14 +323,14 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 - Summary: Free online scientific calculator with trigonometry, logarithms, exponents, and constants. Perfect for STEM students. No signup required.
 - Sections: Scientific Function Syntax & Calculation Reference | Frequently Asked Questions | Share & Embed | Similar Tools | Product
 
-### Statistics Calculator — Mean, Median, Mode & SD
+### Free Statistics Calculator — Mean, Median, Mode & Std Dev
 - URL: https://solverspro.com/math/statistics-calculator/
-- Summary: Free statistics calculator for mean, median, mode, sample & population variance (s², σ²), and standard deviation. Instant dataset results in your browser.
+- Summary: Compute mean, median, mode, quartiles (IQR), sample & population variance (s², σ²), and standard deviation instantly. Paste comma, space, or Excel lists.
 - Sections: How to Use This Statistics Calculator | Worked Example: Step-by-Step Calculation | Core Concepts of Descriptive Statistics | Descriptive Statistics Metric Reference | Frequently Asked Questions
 
-### Unit Converter — Length, Weight & Temp
+### Unit Converter — Length, Weight, Temp & Volume
 - URL: https://solverspro.com/math/unit-converter/
-- Summary: Instantly convert between metric and imperial units for length, weight, temperature, area, and volume. Fast, free, and 100% client-side in your browser.
+- Summary: Instantly convert between metric and imperial units for length, weight, temperature, area, volume, and speed. Fast, free, and 100% client-side in your browser.
 - Sections: Metric & Imperial Unit Conversion Factors | Frequently Asked Questions | Share & Embed | Similar Tools | Product
 
 ## FINANCE Tools

@@ -46,7 +46,7 @@ const tools = toolsByCategory['health'] || [];
  </div>
  <div>
  <h1 class="text-3xl md:text-4xl font-bold text-white">Health Tools</h1>
- <p class="text-zinc-300 text-lg leading-relaxed mt-3">SolversPro Health Hub delivers free, client-side health and nutrition calculators for TDEE, adult BMI, and pediatric BMI percentiles with complete privacy and zero data tracking.</p>
+ <p class="text-zinc-300 text-lg leading-relaxed mt-3">SolversPro Health Hub delivers free, client-side health and nutrition calculators for TDEE, adult BMI, and CDC pediatric BMI percentiles—all body measurements are computed locally in your browser.</p>
  <p class="text-zinc-500 mt-1">Calories, nutrition, BMI, and body composition calculators.</p>
  </div>
  </div>
@@ -54,16 +54,42 @@ const tools = toolsByCategory['health'] || [];
 
   <div class="prose prose-invert max-w-none mb-12 text-zinc-300">
     <h2>Health & Fitness Calculators</h2>
-    <p>Welcome to the SolversPro Health Hub. Achieving your physical goals—whether that's losing weight, building muscle, or maintaining a healthy lifestyle—starts with accurate data. Our collection of free online health and fitness calculators gives you the precise metrics you need to tailor your diet and exercise routines.</p>
-    <p>Health data is deeply personal. That's why our tools are designed to be 100% private. All calculations happen entirely on your device in your web browser. We do not track, store, or transmit your body measurements, ensuring your privacy is never compromised.</p>
+    <p>Welcome to the SolversPro Health Hub. Our client-side health calculators use established clinical formulas—Mifflin-St Jeor for energy expenditure, WHO cutoffs for adult BMI, and official CDC 2000 LMS growth tables for pediatric BMI percentiles—computed directly in your browser so your measurements are never uploaded to a server.</p>
     
-    <h3>Tools Available in this Category</h3>
-    <ul class="list-disc pl-5 space-y-2 mt-4 mb-6">
-      <li><strong>TDEE Calculator:</strong> Your Total Daily Energy Expenditure is the cornerstone of any nutritional plan. Discover exactly how many calories your body burns in a day based on your basal metabolic rate and physical activity levels.</li>
-      <li><strong>BMI Calculator:</strong> Calculate your Body Mass Index (BMI) using metric or imperial units. Features an interactive visual gauge across six WHO weight categories, age/sex considerations, and instant unit switching.</li>
-      <li><strong>Child & Teen BMI Calculator:</strong> Pediatric BMI and growth percentile tool for ages 2–19 powered by official CDC 2000 BMI-for-age LMS growth chart data. Accurately determines your child's BMI percentile and weight status.</li>
-    </ul>
-    <p>Don't guess when it comes to your health. Use our scientifically-backed formulas to plan your fitness journey with confidence. Select a calculator below to get started.</p>
+    <h3>Health Calculator Comparison</h3>
+    <div class="overflow-x-auto not-prose my-6 bg-[#0d0d14] border border-white/[0.06] rounded-xl p-4">
+      <table class="w-full text-left text-xs sm:text-sm border-collapse">
+        <thead>
+          <tr class="border-b border-white/[0.08] text-zinc-400 font-mono text-xs uppercase">
+            <th class="py-2.5 px-3">Calculator</th>
+            <th class="py-2.5 px-3">Clinical Formula / Standard</th>
+            <th class="py-2.5 px-3">Target Group</th>
+            <th class="py-2.5 px-3">Primary Outputs</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/[0.04] text-zinc-300">
+          <tr>
+            <td class="py-2.5 px-3 font-semibold"><a href="/health/tdee-calculator/" class="text-[#2dd4bf] hover:underline">TDEE Calculator</a></td>
+            <td class="py-2.5 px-3">Mifflin-St Jeor BMR &times; Activity Multiplier (1.2–1.9)</td>
+            <td class="py-2.5 px-3">Adults (18+)</td>
+            <td class="py-2.5 px-3 text-zinc-400">BMR, daily maintenance, cutting &amp; bulking calories</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold"><a href="/health/bmi-calculator-adult/" class="text-[#2dd4bf] hover:underline">Adult BMI Calculator</a></td>
+            <td class="py-2.5 px-3">WHO standard: weight (kg) / height (m)&sup2;</td>
+            <td class="py-2.5 px-3">Adults (20+)</td>
+            <td class="py-2.5 px-3 text-zinc-400">BMI score, WHO weight category, healthy weight range</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold"><a href="/health/bmi-calculator-child/" class="text-[#2dd4bf] hover:underline">Child &amp; Teen BMI</a></td>
+            <td class="py-2.5 px-3">CDC 2000 BMI-for-Age LMS (sex &amp; month-specific)</td>
+            <td class="py-2.5 px-3">Ages 2–19</td>
+            <td class="py-2.5 px-3 text-zinc-400">BMI-for-age percentile, z-score, CDC weight status</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-xs text-zinc-400"><em>Medical disclaimer: These calculators are provided for informational and educational purposes only and do not constitute medical advice, diagnosis, or treatment. Consult a qualified healthcare provider for clinical guidance.</em></p>
   </div>
 
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">

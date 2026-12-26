@@ -666,7 +666,7 @@ const faqItems = [
         saveBtn.classList.remove('hidden');
         saveBtn.onclick = () => {
           if (typeof (window as any).saveToDashboard === 'function') {
-            const success = (window as any).saveToDashboard('Adult BMI Calculator', '/health/bmi-calculator-adult', {
+            const success = (window as any).saveToDashboard('Adult BMI Calculator', '/health/bmi-calculator-adult/', {
               type: 'key-value',
               data: { 'Your BMI': bmiFormatted, 'Category': categoryText }
             });

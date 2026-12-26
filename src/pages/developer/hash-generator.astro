@@ -227,7 +227,7 @@ const schema = {
       saveBtn.classList.remove('hidden');
       saveBtn.onclick = () => {
         if (typeof window.saveToDashboard === 'function') {
-          const success = window.saveToDashboard('Hash Generator', '/developer/hash-generator', {
+          const success = window.saveToDashboard('Hash Generator', '/developer/hash-generator/', {
             type: 'key-value',
             data: {
               'Input': text.length > 20 ? text.substring(0, 20) + '...' : text,

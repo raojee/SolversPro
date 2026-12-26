@@ -459,7 +459,7 @@ const faqItems = [
     if (saveBtn) {
       saveBtn.onclick = () => {
         if (typeof (window as any).saveToDashboard === 'function') {
-          const success = (window as any).saveToDashboard('Tip Calculator', '/finance/tip-calculator', {
+          const success = (window as any).saveToDashboard('Tip Calculator', '/finance/tip-calculator/', {
             type: 'key-value',
             data: {
               'Bill Amount': formatCurrency(bill),

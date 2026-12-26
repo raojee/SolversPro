@@ -209,7 +209,7 @@ const faqs = [
         saveBtn.classList.remove('hidden');
         saveBtn.onclick = () => {
           if (typeof window.saveToDashboard === 'function') {
-            const success = window.saveToDashboard('Paint Calculator', '/trades/paint-calculator', {
+            const success = window.saveToDashboard('Paint Calculator', '/trades/paint-calculator/', {
               type: 'key-value',
               data: {
                 'Paint Required': `${gallons} Gallons`,

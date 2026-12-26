@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import SearchOverlay from '../../components/SearchOverlay.astro';
 import ToolCard from '../../components/ToolCard.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 
@@ -40,8 +41,8 @@ const relatedTools = [
 ];
 ---
 <BaseLayout
-  title="Free QR Code Generator — URLs, WiFi & Text | SolversPro"
-  description="Generate custom QR codes instantly for URLs, text, email, phone numbers, and WiFi networks. Customize colors and download PNGs free in your browser."
+  title="QR Code Tools Hub — Static QR & Encoding | SolversPro"
+  description="Browse SolversPro QR Code tools for creating permanent, browser-generated QR codes for URLs, WiFi credentials, email, and plain text with PNG export."
   canonical="https://solverspro.com/qr/"
   schema={faqSchema}
 >
@@ -49,9 +50,9 @@ const relatedTools = [
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "QR Code Tools & Generator — SolversPro",
+    "name": "QR Code Tools Hub — SolversPro",
     "url": "https://solverspro.com/qr/",
-    "description": "Free online QR code generator for URLs, text, email, phone numbers, and WiFi networks with zero server tracking.",
+    "description": "Browser-based QR code utilities for URLs, text, email, phone numbers, and WiFi networks.",
     "publisher": {
       "@type": "Organization",
       "name": "SolversPro",
@@ -60,7 +61,9 @@ const relatedTools = [
   }
   </script>
   <Header />
-  <div class="container mx-auto px-4 py-12 max-w-6xl">
+  <SearchOverlay />
+  <main class="flex-1 py-12">
+  <div class="container mx-auto px-4 max-w-6xl">
     <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'QR Code Tools' }]} />
 
     <div class="mb-8 mt-4">
@@ -122,5 +125,6 @@ const relatedTools = [
       </div>
     </section>
   </div>
+  </main>
   <Footer />
 </BaseLayout>

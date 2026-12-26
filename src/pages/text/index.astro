@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import SearchOverlay from '../../components/SearchOverlay.astro';
 import ToolCard from '../../components/ToolCard.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ToolFAQ from '../../components/ToolFAQ.astro';
@@ -35,7 +36,7 @@ const faqs = [
     "@type": "CollectionPage",
     "name": "Text & String Utilities — SolversPro",
     "url": "https://solverspro.com/text/",
-    "description": "Free online text tools for word counting, case conversion, regex testing, diff checking, and Morse code translation.",
+    "description": "Free online text tools for word counting, URL encoding, case conversion, number-to-words formatting, Lorem Ipsum generation, and Morse code translation.",
     "publisher": {
       "@type": "Organization",
       "name": "SolversPro",
@@ -44,40 +45,64 @@ const faqs = [
   }
   </script>
   <Header />
-  <div class="container mx-auto px-4 py-12 max-w-6xl">
+  <SearchOverlay />
+  <main class="flex-1 py-12">
+  <div class="container mx-auto px-4 max-w-6xl">
     <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Text Tools' }]} />
     <div class="mb-12 mt-4">
       <h1 class="text-4xl font-bold text-white mb-4">Text Tools</h1>
-      <p class="text-zinc-300 text-lg leading-relaxed mt-3">SolversPro Text Hub offers free, privacy-first string and typography utilities for word counting, case conversions, regex testing, diff comparisons, Morse code translation, and Lorem Ipsum generation.</p>
-      <p class="text-zinc-400 text-lg max-w-2xl mt-2">Handy text utilities for writers, developers, and communicators. All tools run locally in your browser.</p>
+      <p class="text-zinc-300 text-lg leading-relaxed mt-3">SolversPro Text Hub offers free, browser-based string and writing utilities for word counting, URL percent-encoding, case conversion, number-to-words spelling, Morse code translation, and Lorem Ipsum generation.</p>
+      <p class="text-zinc-400 text-base max-w-3xl mt-2">Every utility executes locally in your browser—drafts and strings are never uploaded to a server. Looking for code-level text matching? Jump to our <a href="/developer/regex-tester/" class="text-[#2dd4bf] hover:underline">Regex Tester</a> or <a href="/developer/text-diff/" class="text-[#2dd4bf] hover:underline">Text Diff Checker</a>.</p>
     </div>
     <h2 class="sr-only">Text Utilities</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
       {tools.map(tool => <ToolCard {...tool} />)}
     </div>
 
-    <section class="bg-[#0d0d14] border border-white/[0.06] rounded-2xl p-6 sm:p-8 mb-12 space-y-4">
-      <h2 class="text-2xl font-bold text-white">Client-Side Text Processing &amp; Formatting Guide</h2>
-      <p class="text-zinc-300 text-sm leading-relaxed">
-        Writers, editors, students, and software engineers rely on clean text formatting every day—whether checking strict character limits for SEO meta descriptions, converting headings between <code class="text-[#2dd4bf]">camelCase</code>, <code class="text-[#2dd4bf]">snake_case</code>, and Title Case, encoding special characters for query strings, or generating realistic placeholder copy for UI mockups.
-      </p>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-        <div class="p-4 bg-[#14141f] rounded-xl border border-white/[0.05]">
-          <h3 class="text-sm font-bold text-white mb-1">Editorial &amp; SEO Writing</h3>
-          <p class="text-xs text-zinc-400">Monitor exact word counts, reading time, and character thresholds with zero server uploads.</p>
-        </div>
-        <div class="p-4 bg-[#14141f] rounded-xl border border-white/[0.05]">
-          <h3 class="text-sm font-bold text-white mb-1">Web &amp; API Encoding</h3>
-          <p class="text-xs text-zinc-400">Safely percent-encode URLs, convert numbers to English words for invoices, and normalize casing.</p>
-        </div>
-        <div class="p-4 bg-[#14141f] rounded-xl border border-white/[0.05]">
-          <h3 class="text-sm font-bold text-white mb-1">Audio &amp; Signal Practice</h3>
-          <p class="text-xs text-zinc-400">Translate text to International Morse Code with real-time Web Audio playback and visual flashing.</p>
-        </div>
+    <section class="bg-[#0d0d14] border border-white/[0.06] rounded-2xl p-6 sm:p-8 mb-12 space-y-5">
+      <h2 class="text-2xl font-bold text-white">Text Utility Comparison &amp; Formatting Guide</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-white/[0.08] text-zinc-400 font-mono text-xs uppercase">
+              <th class="py-2.5 px-3">Utility</th>
+              <th class="py-2.5 px-3">Core Capability</th>
+              <th class="py-2.5 px-3">Common Use Case</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/[0.04] text-zinc-300">
+            <tr>
+              <td class="py-2.5 px-3 font-semibold"><a href="/text/word-counter/" class="text-[#2dd4bf] hover:underline">Word Counter</a></td>
+              <td class="py-2.5 px-3">Words, characters (with/without spaces), sentences, paragraphs, reading time</td>
+              <td class="py-2.5 px-3 text-zinc-400">Essays, SEO meta limits, social posts</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-semibold"><a href="/text/url-encoder/" class="text-[#2dd4bf] hover:underline">URL Encoder / Decoder</a></td>
+              <td class="py-2.5 px-3">RFC 3986 percent-encoding &amp; decoding for query strings and paths</td>
+              <td class="py-2.5 px-3 text-zinc-400">API parameters, webhooks, UTM links</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-semibold"><a href="/text/morse-code/" class="text-[#2dd4bf] hover:underline">Morse Code Translator</a></td>
+              <td class="py-2.5 px-3">Text &harr; International Morse Code with Web Audio playback</td>
+              <td class="py-2.5 px-3 text-zinc-400">Amateur radio practice, audio/visual signals</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-semibold"><a href="/developer/regex-tester/" class="text-[#2dd4bf] hover:underline">Regex Tester</a></td>
+              <td class="py-2.5 px-3">Live JavaScript regular expression matching &amp; capture groups</td>
+              <td class="py-2.5 px-3 text-zinc-400">Log parsing, validation patterns</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-semibold"><a href="/developer/text-diff/" class="text-[#2dd4bf] hover:underline">Text Diff Checker</a></td>
+              <td class="py-2.5 px-3">Side-by-side line comparison highlighting additions &amp; removals</td>
+              <td class="py-2.5 px-3 text-zinc-400">Contract edits, config file comparisons</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
     <ToolFAQ faqs={faqs} />
   </div>
+  </main>
   <Footer />
 </BaseLayout>

@@ -218,7 +218,7 @@ const schema = {
       saveBtn.classList.remove('hidden');
       saveBtn.onclick = () => {
         if (typeof window.saveToDashboard === 'function') {
-          const success = window.saveToDashboard('Base64 Converter', '/developer/base64-converter', {
+          const success = window.saveToDashboard('Base64 Converter', '/developer/base64-converter/', {
             type: 'key-value',
             data: {
               'Text': textInput.value.length > 50 ? textInput.value.substring(0, 50) + '...' : textInput.value,

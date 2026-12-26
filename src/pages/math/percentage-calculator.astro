@@ -18,7 +18,7 @@ const schema = {
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Any (web browser)",
   "browserRequirements": "Requires HTML5/JavaScript",
-  "description": "Free online percentage calculator with 3 interactive modes to calculate percentage of a number, percentage proportion, and percentage increase or decrease.",
+  "description": "Free online percentage calculator with 3 instant modes (X% of Y, X is what % of Y, and percentage increase/decrease), live step-by-step formulas, and quick discount presets.",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -43,20 +43,28 @@ const faqItems = [
   {
     question: "Can I use this calculator for VAT, GST, or sales tax?",
     answer: "Yes! To find sales tax, VAT, or GST, use Mode 1 ('What is X% of Y?'). Enter your local tax rate (e.g., 7% or 20%) and the pre-tax subtotal. The calculated result is your tax amount. Add this figure to your subtotal to get the final bill including tax."
+  },
+  {
+    question: "How do I find what percent one number is of another?",
+    answer: "Switch to Mode 2 ('X is what % of Y?'), enter the part (X) and the whole or total (Y), and the calculator divides X by Y and multiplies by 100. For example, 25 out of 200 is (25 / 200) × 100 = 12.5%."
+  },
+  {
+    question: "What is the difference between percentage change and percentage points?",
+    answer: "Percentage change measures relative growth or decline from an original value using ((New - Original) / |Original|) × 100. Percentage points measure the simple arithmetic difference between two percentages (for example, an interest rate rising from 4% to 6% is a 2 percentage point increase, which is a 50% relative increase)."
   }
 ];
 ---
 
 <BaseLayout
-  title="Percentage Calculator — % Of, Increase & Change | SolversPro"
-  description="Free percentage calculator with 3 instant modes: X% of Y, what percent X is of Y, and percentage increase/decrease with step-by-step formulas. No signup."
+  title="Free Percentage Calculator: X% of Y & % Change | SolversPro"
+  description="Calculate X% of Y, what percent X is of Y, and % increase or decrease instantly with live step-by-step formulas, discount math, and one-click copy. 100% free."
   canonical="https://solverspro.com/math/percentage-calculator/"
   schema={schema}
 >
   <Header />
   <SearchOverlay />
 
-  <main class="flex-1 py-12">
+  <main class="flex-1 py-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <Breadcrumbs items={[
         { label: 'Home', href: '/' },
@@ -65,17 +73,26 @@ const faqItems = [
       ]} />
 
       <!-- Hero -->
-      <div class="mb-8 max-w-3xl mx-auto text-center">
-        <h1 class="text-3xl md:text-4xl font-bold text-white mb-3">
+      <div class="mb-6 max-w-3xl mx-auto text-center">
+        <h1 class="text-3xl md:text-4xl font-bold text-white mb-2">
           Percentage Calculator
         </h1>
-        <p class="text-lg text-zinc-400">
-          The SolversPro Percentage Calculator is a free browser-based math utility that calculates percentage of a number, proportional shares, and percentage increase or decrease across three interactive calculation modes in real time.
+        <p class="text-base md:text-lg text-zinc-400">
+          Calculate X% of Y, find what percent one number is of another, or compute percentage increase and decrease instantly with live step-by-step formulas — 100% free in your browser.
         </p>
       </div>
 
       <!-- Main Calculator Container with Tab Switcher -->
-      <div class="max-w-2xl mx-auto bg-white/[0.02] border border-white/[0.06] rounded-xl p-6 shadow-sm mb-12">
+      <div class="max-w-2xl mx-auto bg-white/[0.02] border border-white/[0.06] rounded-xl p-5 sm:p-6 shadow-sm mb-12">
+
+        <!-- Quick Presets -->
+        <div class="flex flex-wrap items-center gap-2 mb-4 pb-3 border-b border-white/[0.06]">
+          <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mr-1">Try:</span>
+          <button type="button" class="preset-btn text-xs font-mono px-2.5 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 border border-white/[0.08] transition-colors" data-preset="discount">20% of 150</button>
+          <button type="button" class="preset-btn text-xs font-mono px-2.5 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 border border-white/[0.08] transition-colors" data-preset="tip">15% tip on 80</button>
+          <button type="button" class="preset-btn text-xs font-mono px-2.5 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 border border-white/[0.08] transition-colors" data-preset="share">25 is ?% of 200</button>
+          <button type="button" class="preset-btn text-xs font-mono px-2.5 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 border border-white/[0.08] transition-colors" data-preset="change">50 → 75 (% change)</button>
+        </div>
         
         <!-- Tab Navigation -->
         <div class="flex flex-wrap border-b border-white/[0.08] pb-4 mb-6 gap-2" role="tablist" aria-label="Percentage Calculator Modes">
@@ -172,7 +189,11 @@ const faqItems = [
           <div class="p-5 rounded-xl bg-white/[0.02] border border-white/[0.06] text-center" aria-live="polite">
             <p class="text-xs uppercase tracking-wider text-zinc-500 font-mono mb-1">Result (Z)</p>
             <p class="text-4xl font-bold text-[#2dd4bf] mb-2" id="m1-result">30</p>
-            <p class="text-sm text-zinc-400 font-mono mb-4" id="m1-equation">20% of 150 = 30</p>
+            <p class="text-sm text-zinc-400 font-mono mb-3" id="m1-equation">20% of 150 = 30</p>
+            <div id="m1-steps" class="text-left text-xs font-mono text-zinc-400 bg-black/20 border border-white/[0.05] rounded-lg p-3 mb-4 space-y-1">
+              <p>Step 1: Convert percentage to decimal → 20 ÷ 100 = 0.2</p>
+              <p>Step 2: Multiply by number → 0.2 × 150 = 30</p>
+            </div>
             <div class="flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
@@ -239,7 +260,11 @@ const faqItems = [
           <div class="p-5 rounded-xl bg-white/[0.02] border border-white/[0.06] text-center" aria-live="polite">
             <p class="text-xs uppercase tracking-wider text-zinc-500 font-mono mb-1">Percentage (Z%)</p>
             <p class="text-4xl font-bold text-[#2dd4bf] mb-2" id="m2-result">20%</p>
-            <p class="text-sm text-zinc-400 font-mono mb-4" id="m2-equation">30 is 20% of 150</p>
+            <p class="text-sm text-zinc-400 font-mono mb-3" id="m2-equation">30 is 20% of 150</p>
+            <div id="m2-steps" class="text-left text-xs font-mono text-zinc-400 bg-black/20 border border-white/[0.05] rounded-lg p-3 mb-4 space-y-1">
+              <p>Step 1: Divide part by whole → 30 ÷ 150 = 0.2</p>
+              <p>Step 2: Multiply by 100 → 0.2 × 100 = 20%</p>
+            </div>
             <div class="flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
@@ -317,7 +342,12 @@ const faqItems = [
               </div>
             </div>
             
-            <p class="text-sm text-zinc-400 font-mono mb-4" id="m3-equation">From 50 to 75 is a 50% increase</p>
+            <p class="text-sm text-zinc-400 font-mono mb-3" id="m3-equation">From 50 to 75 is a 50% increase</p>
+            <div id="m3-steps" class="text-left text-xs font-mono text-zinc-400 bg-black/20 border border-white/[0.05] rounded-lg p-3 mb-4 space-y-1">
+              <p>Step 1: Subtract original from new → 75 − 50 = +25</p>
+              <p>Step 2: Divide by |original| → 25 ÷ 50 = 0.5</p>
+              <p>Step 3: Multiply by 100 → 0.5 × 100 = +50%</p>
+            </div>
 
             <div class="flex flex-wrap items-center justify-center gap-3">
               <button
@@ -507,6 +537,7 @@ const faqItems = [
   const m1Y = document.getElementById('m1-y') as HTMLInputElement;
   const m1Result = document.getElementById('m1-result')!;
   const m1Equation = document.getElementById('m1-equation')!;
+  const m1Steps = document.getElementById('m1-steps')!;
 
   function calcMode1() {
     const x = parseFloat(m1X.value);
@@ -514,19 +545,27 @@ const faqItems = [
     if (isNaN(x) || isNaN(y)) {
       m1Result.textContent = '—';
       m1Equation.textContent = 'Please enter valid numbers.';
+      m1Steps.textContent = 'Enter a percentage (X) and base number (Y) to see step-by-step math.';
       return;
     }
-    const result = (x / 100) * y;
+    const dec = x / 100;
+    const result = dec * y;
     const resFormatted = formatNumber(result);
     m1Result.textContent = resFormatted;
     m1Equation.textContent = `${formatNumber(x)}% of ${formatNumber(y)} = ${resFormatted}`;
+    m1Steps.innerHTML = '';
+    const s1 = document.createElement('p');
+    s1.textContent = `Step 1: Convert percentage to decimal → ${formatNumber(x)} ÷ 100 = ${formatNumber(dec, 6)}`;
+    const s2 = document.createElement('p');
+    s2.textContent = `Step 2: Multiply by number → ${formatNumber(dec, 6)} × ${formatNumber(y)} = ${resFormatted}`;
+    m1Steps.append(s1, s2);
 
     // Setup save button
     const saveBtn = document.getElementById('save-m1-btn');
     if (saveBtn) {
       saveBtn.onclick = () => {
         if (typeof (window as any).saveToDashboard === 'function') {
-          (window as any).saveToDashboard('Percentage Calculator (X% of Y)', '/math/percentage-calculator', {
+          (window as any).saveToDashboard('Percentage Calculator (X% of Y)', '/math/percentage-calculator/', {
             type: 'text',
             data: `${formatNumber(x)}% of ${formatNumber(y)} = ${resFormatted}`
           });
@@ -545,6 +584,7 @@ const faqItems = [
   const m2Y = document.getElementById('m2-y') as HTMLInputElement;
   const m2Result = document.getElementById('m2-result')!;
   const m2Equation = document.getElementById('m2-equation')!;
+  const m2Steps = document.getElementById('m2-steps')!;
 
   function calcMode2() {
     const x = parseFloat(m2X.value);
@@ -552,23 +592,32 @@ const faqItems = [
     if (isNaN(x) || isNaN(y)) {
       m2Result.textContent = '—';
       m2Equation.textContent = 'Please enter valid numbers.';
+      m2Steps.textContent = 'Enter a part (X) and whole (Y) to see step-by-step math.';
       return;
     }
     if (y === 0) {
       m2Result.textContent = 'Undefined';
       m2Equation.textContent = 'Division by zero is undefined.';
+      m2Steps.textContent = 'Whole (Y) must be non-zero to compute a percentage.';
       return;
     }
-    const result = (x / y) * 100;
+    const ratio = x / y;
+    const result = ratio * 100;
     const resFormatted = formatNumber(result) + '%';
     m2Result.textContent = resFormatted;
     m2Equation.textContent = `${formatNumber(x)} is ${resFormatted} of ${formatNumber(y)}`;
+    m2Steps.innerHTML = '';
+    const s1 = document.createElement('p');
+    s1.textContent = `Step 1: Divide part by whole → ${formatNumber(x)} ÷ ${formatNumber(y)} = ${formatNumber(ratio, 6)}`;
+    const s2 = document.createElement('p');
+    s2.textContent = `Step 2: Multiply by 100 → ${formatNumber(ratio, 6)} × 100 = ${resFormatted}`;
+    m2Steps.append(s1, s2);
 
     const saveBtn = document.getElementById('save-m2-btn');
     if (saveBtn) {
       saveBtn.onclick = () => {
         if (typeof (window as any).saveToDashboard === 'function') {
-          (window as any).saveToDashboard('Percentage Calculator (X is % of Y)', '/math/percentage-calculator', {
+          (window as any).saveToDashboard('Percentage Calculator (X is % of Y)', '/math/percentage-calculator/', {
             type: 'text',
             data: `${formatNumber(x)} is ${resFormatted} of ${formatNumber(y)}`
           });
@@ -590,6 +639,7 @@ const faqItems = [
   const m3DiffSub = document.getElementById('m3-diff-sub')!;
   const m3Badge = document.getElementById('m3-badge')!;
   const m3Equation = document.getElementById('m3-equation')!;
+  const m3Steps = document.getElementById('m3-steps')!;
 
   function calcMode3() {
     const orig = parseFloat(m3Orig.value);
@@ -598,17 +648,21 @@ const faqItems = [
       m3Result.textContent = '—';
       m3Diff.textContent = '—';
       m3Equation.textContent = 'Please enter valid numbers.';
+      m3Steps.textContent = 'Enter an original value and new value to see step-by-step math.';
       return;
     }
     if (orig === 0) {
       m3Result.textContent = 'Undefined';
       m3Diff.textContent = formatNumber(newVal);
       m3Equation.textContent = 'Cannot calculate percentage change from 0.';
+      m3Steps.textContent = 'Original value must be non-zero to compute percentage change.';
       return;
     }
 
     const diff = newVal - orig;
-    const pctChange = (diff / Math.abs(orig)) * 100;
+    const absOrig = Math.abs(orig);
+    const ratio = diff / absOrig;
+    const pctChange = ratio * 100;
     const isIncrease = diff >= 0;
 
     const pctSign = isIncrease ? '+' : '';
@@ -628,14 +682,28 @@ const faqItems = [
       m3Badge.textContent = 'Decrease';
     }
 
-    const directionWord = diff === 0 ? 'no change' : (isIncrease ? 'an increase' : 'a decrease');
-    m3Equation.textContent = `From ${formatNumber(orig)} to ${formatNumber(newVal)} is ${Math.abs(pctChange).toFixed(2)}% ${directionWord}`;
+    if (diff === 0) {
+      m3Equation.textContent = `From ${formatNumber(orig)} to ${formatNumber(newVal)} is no change (0%)`;
+    } else if (isIncrease) {
+      m3Equation.textContent = `From ${formatNumber(orig)} to ${formatNumber(newVal)} is a ${formatNumber(Math.abs(pctChange))}% increase`;
+    } else {
+      m3Equation.textContent = `From ${formatNumber(orig)} to ${formatNumber(newVal)} is a ${formatNumber(Math.abs(pctChange))}% decrease`;
+    }
+
+    m3Steps.innerHTML = '';
+    const s1 = document.createElement('p');
+    s1.textContent = `Step 1: Subtract original from new → ${formatNumber(newVal)} − ${formatNumber(orig)} = ${diffSign}${formatNumber(diff)}`;
+    const s2 = document.createElement('p');
+    s2.textContent = `Step 2: Divide by |original| → ${formatNumber(diff)} ÷ ${formatNumber(absOrig)} = ${formatNumber(ratio, 6)}`;
+    const s3 = document.createElement('p');
+    s3.textContent = `Step 3: Multiply by 100 → ${formatNumber(ratio, 6)} × 100 = ${pctSign}${formatNumber(pctChange)}%`;
+    m3Steps.append(s1, s2, s3);
 
     const saveBtn = document.getElementById('save-m3-btn');
     if (saveBtn) {
       saveBtn.onclick = () => {
         if (typeof (window as any).saveToDashboard === 'function') {
-          (window as any).saveToDashboard('Percentage Change Calculator', '/math/percentage-calculator', {
+          (window as any).saveToDashboard('Percentage Change Calculator', '/math/percentage-calculator/', {
             type: 'key-value',
             data: {
               'Original Value': formatNumber(orig),
@@ -653,6 +721,22 @@ const faqItems = [
   m3New.addEventListener('input', calcMode3);
   document.getElementById('form-mode3')?.addEventListener('submit', (e) => { e.preventDefault(); calcMode3(); });
   setupCopyBtn('m3-copy-btn', () => `${m3Result.textContent} (${m3Diff.textContent})`);
+
+  // Quick Presets
+  document.querySelectorAll('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const preset = (btn as HTMLElement).dataset.preset;
+      if (preset === 'discount') {
+        switchTab('mode1'); m1X.value = '20'; m1Y.value = '150'; calcMode1();
+      } else if (preset === 'tip') {
+        switchTab('mode1'); m1X.value = '15'; m1Y.value = '80'; calcMode1();
+      } else if (preset === 'share') {
+        switchTab('mode2'); m2X.value = '25'; m2Y.value = '200'; calcMode2();
+      } else if (preset === 'change') {
+        switchTab('mode3'); m3Orig.value = '50'; m3New.value = '75'; calcMode3();
+      }
+    });
+  });
 
   // Run initial calculations
   calcMode1();

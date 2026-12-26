@@ -4,6 +4,9 @@ export default function PdfMerger() {
   const [files, setFiles] = useState([]);
   const [isProcessing, setIsProcessing] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
+  const [dragIndex, setDragIndex] = useState(null);
+  const [errorMessage, setErrorMessage] = useState('');
+  const [statusMessage, setStatusMessage] = useState('');
   const fileInputRef = useRef(null);
 
   const preloadPdfLib = () => {
@@ -11,12 +14,13 @@ export default function PdfMerger() {
   };
 
   const handleFileSelect = (e) => {
-    const selectedFiles = Array.from(e.target.files).filter(f => f.type === 'application/pdf');
+    setErrorMessage('');
+    setStatusMessage('');
+    const selectedFiles = Array.from(e.target.files).filter(f => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf'));
     if (selectedFiles.length > 0) {
       setFiles(prev => [...prev, ...selectedFiles]);
       preloadPdfLib();
     }
-    // Reset input so the same file can be uploaded again if removed
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
@@ -35,28 +39,44 @@ export default function PdfMerger() {
   const handleDrop = (e) => {
     e.preventDefault();
     setIsDragging(false);
+    setErrorMessage('');
+    setStatusMessage('');
     if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-      const droppedFiles = Array.from(e.dataTransfer.files).filter(f => f.type === 'application/pdf');
+      const droppedFiles = Array.from(e.dataTransfer.files).filter(f => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf'));
       if (droppedFiles.length > 0) {
         setFiles(prev => [...prev, ...droppedFiles]);
         preloadPdfLib();
+      } else {
+        setErrorMessage('Only PDF files (.pdf) can be merged.');
       }
     }
   };
 
   const removeFile = (indexToRemove) => {
-    setFiles(files.filter((_, index) => index !== indexToRemove));
+    setFiles(prev => prev.filter((_, index) => index !== indexToRemove));
+    setErrorMessage('');
+  };
+
+  const moveFile = (fromIndex, toIndex) => {
+    if (toIndex < 0 || toIndex >= files.length || fromIndex === toIndex) return;
+    setFiles(prev => {
+      const next = [...prev];
+      const [moved] = next.splice(fromIndex, 1);
+      next.splice(toIndex, 0, moved);
+      return next;
+    });
   };
 
   const handleMerge = async () => {
     if (files.length < 2) {
-      alert('Please upload at least 2 PDF files to merge.');
+      setErrorMessage('Please upload at least 2 PDF files to merge.');
       return;
     }
 
+    setErrorMessage('');
+    setStatusMessage('');
     setIsProcessing(true);
     try {
-      // Dynamic import to code-split pdf-lib out of initial bundle
       const { PDFDocument } = await import('pdf-lib');
       const mergedPdf = await PDFDocument.create();
 
@@ -78,9 +98,10 @@ export default function PdfMerger() {
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
+      setStatusMessage(`Merged ${files.length} PDF files successfully.`);
     } catch (error) {
       console.error('Error merging PDFs:', error);
-      alert('An error occurred while merging the PDFs. Please make sure the files are valid PDFs and not encrypted.');
+      setErrorMessage('Could not merge these PDFs. Make sure all files are valid, unencrypted PDFs (use our Remove PDF Password tool first if locked).');
     } finally {
       setIsProcessing(false);
     }
@@ -90,13 +111,22 @@ export default function PdfMerger() {
     <div className="w-full">
       {/* Upload Zone */}
       <div
-        className={`border-2 border-dashed rounded-xl p-10 text-center transition-colors duration-200 cursor-pointer ${
+        role="button"
+        tabIndex={0}
+        aria-label="Drag and drop PDF files here or press Enter to select files"
+        className={`border-2 border-dashed rounded-xl p-10 text-center transition-colors duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#ff6b35] ${
           isDragging ? 'border-[#ff6b35] bg-[#ff6b35]/10' : 'border-white/[0.1] bg-[#0d0d14] hover:bg-white/[0.03]'
         }`}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         onClick={() => fileInputRef.current && fileInputRef.current.click()}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            fileInputRef.current && fileInputRef.current.click();
+          }
+        }}
         onMouseEnter={preloadPdfLib}
       >
         <input
@@ -107,7 +137,7 @@ export default function PdfMerger() {
           ref={fileInputRef}
           onChange={handleFileSelect}
         />
-        <div className="mx-auto flex justify-center mb-4 text-[#2dd4bf]">
+        <div className="mx-auto flex justify-center mb-4 text-[#2dd4bf]" aria-hidden="true">
           <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
             <polyline points="14 2 14 8 20 8"></polyline>
@@ -119,27 +149,80 @@ export default function PdfMerger() {
         <p className="text-sm text-zinc-500">or click to select files from your device</p>
       </div>
 
+      {errorMessage && (
+        <div role="alert" className="mt-4 p-3.5 rounded-lg bg-red-500/10 border border-red-500/30 text-red-300 text-sm">
+          {errorMessage}
+        </div>
+      )}
+
+      {statusMessage && (
+        <div role="status" aria-live="polite" className="mt-4 p-3.5 rounded-lg bg-green-500/10 border border-green-500/30 text-green-300 text-sm">
+          {statusMessage}
+        </div>
+      )}
+
       {/* File List */}
       {files.length > 0 && (
         <div className="mt-8">
-          <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">Files to Merge ({files.length})</h3>
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-sm font-semibold text-white uppercase tracking-wider">Files to Merge ({files.length})</h3>
+            <span className="text-xs text-zinc-500">Drag rows or use arrows to reorder</span>
+          </div>
           <ul className="space-y-3 mb-8">
             {files.map((file, index) => (
-              <li key={`${file.name}-${index}`} className="flex items-center justify-between p-4 bg-white/[0.02] border border-white/[0.06] rounded-lg shadow-sm">
+              <li
+                key={`${file.name}-${file.size}-${index}`}
+                draggable
+                onDragStart={() => setDragIndex(index)}
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  if (dragIndex !== null && dragIndex !== index) {
+                    moveFile(dragIndex, index);
+                  }
+                  setDragIndex(null);
+                }}
+                onDragEnd={() => setDragIndex(null)}
+                className={`flex items-center justify-between p-4 bg-white/[0.02] border rounded-lg shadow-sm cursor-grab active:cursor-grabbing transition-colors ${
+                  dragIndex === index ? 'border-[#ff6b35] opacity-60' : 'border-white/[0.06] hover:border-white/[0.14]'
+                }`}
+              >
                 <div className="flex items-center space-x-3 overflow-hidden">
-                  <span className="text-zinc-600 font-mono text-sm">{index + 1}.</span>
-                  <svg className="w-5 h-5 text-red-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <span className="text-zinc-500 select-none text-xs" aria-hidden="true">⋮⋮</span>
+                  <span className="text-zinc-500 font-mono text-sm">{index + 1}.</span>
+                  <svg className="w-5 h-5 text-red-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
                   </svg>
-                  <span className="text-zinc-400 font-medium truncate">{file.name}</span>
+                  <span className="text-zinc-300 font-medium truncate">{file.name}</span>
                 </div>
-                <button
-                  onClick={(e) => { e.stopPropagation(); removeFile(index); }}
-                  className="ml-4 text-red-600 hover:text-red-800 text-sm font-medium transition-colors p-2"
-                  aria-label={`Remove ${file.name}`}
-                >
-                  Remove
-                </button>
+                <div className="flex items-center gap-1 ml-3 flex-shrink-0">
+                  <button
+                    type="button"
+                    onClick={(e) => { e.stopPropagation(); moveFile(index, index - 1); }}
+                    disabled={index === 0}
+                    className="px-2 py-1 text-xs text-zinc-400 hover:text-white disabled:opacity-30 rounded border border-white/[0.08]"
+                    aria-label={`Move ${file.name} up`}
+                  >
+                    ↑
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => { e.stopPropagation(); moveFile(index, index + 1); }}
+                    disabled={index === files.length - 1}
+                    className="px-2 py-1 text-xs text-zinc-400 hover:text-white disabled:opacity-30 rounded border border-white/[0.08]"
+                    aria-label={`Move ${file.name} down`}
+                  >
+                    ↓
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => { e.stopPropagation(); removeFile(index); }}
+                    className="ml-2 text-red-400 hover:text-red-300 text-sm font-medium transition-colors p-1.5"
+                    aria-label={`Remove ${file.name}`}
+                  >
+                    Remove
+                  </button>
+                </div>
               </li>
             ))}
           </ul>

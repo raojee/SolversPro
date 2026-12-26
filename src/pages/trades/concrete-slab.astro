@@ -264,7 +264,7 @@ const faqItems = [
     saveBtn.classList.remove('hidden');
     saveBtn.onclick = () => {
       if (typeof window.saveToDashboard === 'function') {
-        const success = window.saveToDashboard('Concrete Slab Calculator', '/trades/concrete-slab', {
+        const success = window.saveToDashboard('Concrete Slab Calculator', '/trades/concrete-slab/', {
           type: 'key-value',
           data: {
             'Volume': `${volume.toFixed(2)} ${volumeLabel}`,

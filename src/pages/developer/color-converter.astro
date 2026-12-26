@@ -296,7 +296,7 @@ const schema = {
       saveBtn.classList.remove('hidden');
       saveBtn.onclick = () => {
         if (typeof window.saveToDashboard === 'function') {
-          const success = window.saveToDashboard('Color Converter', '/developer/color-converter', {
+          const success = window.saveToDashboard('Color Converter', '/developer/color-converter/', {
             type: 'key-value',
             data: {
               'HEX': `#${hexInput.value.replace(/^#/, '')}`,

@@ -32,8 +32,8 @@ const schema = {
 
 const faqItems = [
  {
- question: "How do I use trigonometric functions?",
- answer: "Click sin, cos, or tan, then enter the angle value and close the parenthesis. By default, angles are in radians. For degrees, convert by multiplying by π/180 first, or use the DEG/RAD toggle if available."
+ question: "How do I use trigonometric functions in degrees or radians?",
+ answer: "Use the RAD / DEG toggle button at the top of the keypad to switch between radians (default) and degrees. Then click sin, cos, or tan, enter the angle value, and close the parenthesis—for example, sin(30) in DEG mode equals 0.5, and sin(π/2) in RAD mode equals 1."
  },
  {
  question: "What is the order of operations?",
@@ -41,7 +41,7 @@ const faqItems = [
  },
  {
  question: "Can I use keyboard shortcuts?",
- answer: "Yes! You can type numbers, operators (+, -, *, /), parentheses, and press Enter to calculate. Press Escape to clear, and Backspace to delete the last character."
+ answer: "Yes! You can type numbers, operators (+, -, *, /, ^), parentheses, and press Enter to calculate. Press Escape to clear, and Backspace to delete the last character."
  },
 ];
 ---
@@ -74,66 +74,127 @@ const faqItems = [
 
  <!-- Calculator -->
  <div
- class="rounded-xl border overflow-hidden mb-8"
- style="background-color: white; border-color: #e5e7eb; border-radius: 16px; box-shadow: var(--shadow-card);"
+ class="rounded-2xl border border-white/[0.08] bg-[#0d0d14] overflow-hidden mb-8 shadow-xl"
  id="sci-calc"
  >
  <!-- Display -->
- <div class="p-6" style="background-color: var(--color-ink);">
- <div id="calc-expression" class="text-right text-sm text-[#2dd4bf]-light mb-1 min-h-5 font-mono opacity-70">
- &nbsp;
+ <div class="p-6 bg-[#07070c] border-b border-white/[0.06]" aria-live="polite">
+ <div class="flex items-center justify-between mb-2">
+   <button type="button" id="angle-mode-btn" class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-[#ff6b35]/15 text-[#ff6b35] border border-[#ff6b35]/30 hover:bg-[#ff6b35]/25 transition-colors" aria-label="Toggle angle unit between radians and degrees">
+     RAD
+   </button>
+   <div id="calc-expression" class="text-right text-sm text-[#2dd4bf] min-h-5 font-mono opacity-80 truncate ml-4">
+     &nbsp;
+   </div>
  </div>
- <div id="calc-display" class="text-right text-4xl font-bold text-cream font-mono tracking-wide">
+ <div id="calc-display" class="text-right text-4xl font-bold text-white font-mono tracking-wide overflow-x-auto">
  0
  </div>
  </div>
 
  <!-- History -->
- <div id="calc-history" class="hidden p-4 max-h-32 overflow-y-auto text-sm bg-white/[0.02]">
+ <div id="calc-history" class="hidden px-4 py-3 max-h-36 overflow-y-auto text-xs font-mono bg-[#0a0a11] border-b border-white/[0.06] space-y-1.5">
  </div>
 
  <!-- Button Grid -->
- <div class="p-4 grid grid-cols-5 gap-2 bg-white/[0.02]">
+ <div class="p-4 grid grid-cols-5 gap-2 bg-[#0d0d14]">
  <!-- Row 1: Scientific -->
- <button class="calc-btn func" data-action="sin">sin</button>
- <button class="calc-btn func" data-action="cos">cos</button>
- <button class="calc-btn func" data-action="tan">tan</button>
- <button class="calc-btn func" data-action="log">log</button>
- <button class="calc-btn func" data-action="ln">ln</button>
+ <button type="button" class="calc-btn func" data-action="sin">sin</button>
+ <button type="button" class="calc-btn func" data-action="cos">cos</button>
+ <button type="button" class="calc-btn func" data-action="tan">tan</button>
+ <button type="button" class="calc-btn func" data-action="log">log</button>
+ <button type="button" class="calc-btn func" data-action="ln">ln</button>
 
  <!-- Row 2: More scientific -->
- <button class="calc-btn func" data-action="sqrt">√</button>
- <button class="calc-btn func" data-action="pow">x<sup>y</sup></button>
- <button class="calc-btn func" data-action="pi">π</button>
- <button class="calc-btn func" data-action="e">e</button>
- <button class="calc-btn func" data-action="paren">( )</button>
+ <button type="button" class="calc-btn func" data-action="sqrt">√</button>
+ <button type="button" class="calc-btn func" data-action="square">x<sup>2</sup></button>
+ <button type="button" class="calc-btn func" data-action="pow">x<sup>y</sup></button>
+ <button type="button" class="calc-btn func" data-action="pi">π</button>
+ <button type="button" class="calc-btn func" data-action="e">e</button>
 
- <!-- Row 3: Clear, operators -->
- <button class="calc-btn clear" data-action="clear">AC</button>
- <button class="calc-btn clear" data-action="backspace">⌫</button>
- <button class="calc-btn func" data-action="percent">%</button>
- <button class="calc-btn op" data-action="divide">÷</button>
- <button class="calc-btn op" data-action="multiply">×</button>
+ <!-- Row 3: Clear, parens, operators -->
+ <button type="button" class="calc-btn clear" data-action="clear">AC</button>
+ <button type="button" class="calc-btn clear" data-action="backspace" aria-label="Backspace">⌫</button>
+ <button type="button" class="calc-btn func" data-action="paren">( )</button>
+ <button type="button" class="calc-btn func" data-action="percent">%</button>
+ <button type="button" class="calc-btn op" data-action="divide">÷</button>
 
- <!-- Row 4-6: Numbers -->
- <button class="calc-btn num" data-action="7">7</button>
- <button class="calc-btn num" data-action="8">8</button>
- <button class="calc-btn num" data-action="9">9</button>
- <button class="calc-btn op" data-action="subtract">−</button>
- <button class="calc-btn op" data-action="add">+</button>
+ <!-- Row 4-6: Numbers & Ops -->
+ <button type="button" class="calc-btn num" data-action="7">7</button>
+ <button type="button" class="calc-btn num" data-action="8">8</button>
+ <button type="button" class="calc-btn num" data-action="9">9</button>
+ <button type="button" class="calc-btn op" data-action="multiply">×</button>
+ <button type="button" class="calc-btn op" data-action="subtract">−</button>
 
- <button class="calc-btn num" data-action="4">4</button>
- <button class="calc-btn num" data-action="5">5</button>
- <button class="calc-btn num" data-action="6">6</button>
- <button class="calc-btn num" data-action="1">1</button>
- <button class="calc-btn num" data-action="2">2</button>
+ <button type="button" class="calc-btn num" data-action="4">4</button>
+ <button type="button" class="calc-btn num" data-action="5">5</button>
+ <button type="button" class="calc-btn num" data-action="6">6</button>
+ <button type="button" class="calc-btn op" data-action="add">+</button>
+ <button type="button" class="calc-btn num" data-action="1">1</button>
 
- <button class="calc-btn num" data-action="3">3</button>
- <button class="calc-btn num" data-action="0">0</button>
- <button class="calc-btn num" data-action="decimal">.</button>
- <button class="calc-btn equals col-span-2" data-action="equals">=</button>
+ <button type="button" class="calc-btn num" data-action="2">2</button>
+ <button type="button" class="calc-btn num" data-action="3">3</button>
+ <button type="button" class="calc-btn num" data-action="0">0</button>
+ <button type="button" class="calc-btn num" data-action="decimal">.</button>
+ <button type="button" class="calc-btn equals" data-action="equals">=</button>
  </div>
  </div>
+
+ <style>
+   .calc-btn {
+     padding: 0.85rem 0.5rem;
+     border-radius: 0.625rem;
+     font-family: 'JetBrains Mono', monospace;
+     font-weight: 600;
+     font-size: 0.95rem;
+     border: 1px solid rgba(255, 255, 255, 0.08);
+     transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+     cursor: pointer;
+   }
+   .calc-btn:active {
+     transform: scale(0.97);
+   }
+   .calc-btn.num {
+     background-color: rgba(255, 255, 255, 0.05);
+     color: #ffffff;
+   }
+   .calc-btn.num:hover {
+     background-color: rgba(255, 255, 255, 0.1);
+   }
+   .calc-btn.func {
+     background-color: rgba(45, 212, 191, 0.08);
+     color: #2dd4bf;
+     border-color: rgba(45, 212, 191, 0.2);
+   }
+   .calc-btn.func:hover {
+     background-color: rgba(45, 212, 191, 0.16);
+   }
+   .calc-btn.op {
+     background-color: rgba(255, 107, 53, 0.12);
+     color: #ff8c5a;
+     border-color: rgba(255, 107, 53, 0.25);
+   }
+   .calc-btn.op:hover {
+     background-color: rgba(255, 107, 53, 0.22);
+   }
+   .calc-btn.clear {
+     background-color: rgba(239, 68, 68, 0.12);
+     color: #f87171;
+     border-color: rgba(239, 68, 68, 0.25);
+   }
+   .calc-btn.clear:hover {
+     background-color: rgba(239, 68, 68, 0.22);
+   }
+   .calc-btn.equals {
+     background-color: #ff6b35;
+     color: #09090b;
+     font-weight: 700;
+     border-color: #ff6b35;
+   }
+   .calc-btn.equals:hover {
+     background-color: #ff8c5a;
+   }
+ </style>
 
  <div class="mt-6 flex justify-end">
    <SaveResultButton id="save-sci-btn" />
@@ -204,52 +265,141 @@ const faqItems = [
  let displayValue = '0';
  let lastResult = '';
  let openParens = 0;
- const history: string[] = [];
+ let angleMode: 'RAD' | 'DEG' = 'RAD';
+ const history: { expr: string; result: string }[] = [];
 
  const displayEl = document.getElementById('calc-display')!;
  const exprEl = document.getElementById('calc-expression')!;
+ const historyEl = document.getElementById('calc-history')!;
+ const angleBtn = document.getElementById('angle-mode-btn')!;
+
+ angleBtn.addEventListener('click', () => {
+   angleMode = angleMode === 'RAD' ? 'DEG' : 'RAD';
+   angleBtn.textContent = angleMode;
+ });
 
  function updateDisplay() {
  displayEl.textContent = displayValue || '0';
  exprEl.textContent = expression || '\u00A0';
  }
 
+ function renderHistory() {
+   if (history.length === 0) {
+     historyEl.classList.add('hidden');
+     return;
+   }
+   historyEl.classList.remove('hidden');
+   historyEl.innerHTML = '';
+   history.slice(0, 6).forEach((entry) => {
+     const row = document.createElement('button');
+     row.type = 'button';
+     row.className = 'w-full flex items-center justify-between text-left px-2 py-1 rounded hover:bg-white/[0.04] text-zinc-400 hover:text-white transition-colors';
+     const left = document.createElement('span');
+     left.className = 'truncate mr-2';
+     left.textContent = entry.expr;
+     const right = document.createElement('span');
+     right.className = 'text-[#2dd4bf] font-semibold flex-shrink-0';
+     right.textContent = `= ${entry.result}`;
+     row.append(left, right);
+     row.addEventListener('click', () => {
+       expression = entry.result;
+       displayValue = entry.result;
+       openParens = 0;
+       updateDisplay();
+     });
+     historyEl.appendChild(row);
+   });
+ }
+
  function appendToExpression(val: string) {
  if (displayValue === 'Error') {
  expression = '';
  displayValue = '0';
+ openParens = 0;
  }
  expression += val;
  displayValue = expression;
  updateDisplay();
  }
 
+ function appendDigit(digit: string) {
+   if (displayValue === 'Error' || (displayValue === '0' && expression === '')) {
+     expression = digit;
+     displayValue = digit;
+     openParens = 0;
+     updateDisplay();
+   } else {
+     appendToExpression(digit);
+   }
+ }
+
+ function handleBackspace() {
+   if (!expression) return;
+   if (expression.endsWith('(')) openParens = Math.max(0, openParens - 1);
+   if (expression.endsWith(')')) openParens++;
+   expression = expression.slice(0, -1);
+   displayValue = expression || '0';
+   updateDisplay();
+ }
+
  function evaluateExpression() {
  try {
- // Replace display symbols with JS operators
- let evalExpr = expression
+ // Auto-close unclosed parentheses
+ let exprToEval = expression;
+ if (openParens > 0) {
+   exprToEval += ')'.repeat(openParens);
+   openParens = 0;
+ }
+
+ const trigScale = angleMode === 'DEG' ? '(Math.PI/180)*' : '';
+ let evalExpr = exprToEval
  .replace(/×/g, '*')
  .replace(/÷/g, '/')
  .replace(/−/g, '-')
  .replace(/π/g, `(${Math.PI})`)
  .replace(/(?<![a-zA-Z])e(?![a-zA-Z])/g, `(${Math.E})`)
- .replace(/sin\(/g, 'Math.sin(')
- .replace(/cos\(/g, 'Math.cos(')
- .replace(/tan\(/g, 'Math.tan(')
+ .replace(/sin\(/g, `Math.sin(${trigScale}(`)
+ .replace(/cos\(/g, `Math.cos(${trigScale}(`)
+ .replace(/tan\(/g, `Math.tan(${trigScale}(`)
  .replace(/log\(/g, 'Math.log10(')
  .replace(/ln\(/g, 'Math.log(')
  .replace(/sqrt\(/g, 'Math.sqrt(')
  .replace(/\^/g, '**')
  .replace(/%/g, '/100');
 
- const result = Function('"use strict"; return (' + evalExpr + ')')();
+ // Close extra inner paren opened by trigScale wrapper
+ if (trigScale) {
+   // Wrap trig calls cleanly via helper functions instead of paren-counting regex
+   evalExpr = exprToEval
+     .replace(/×/g, '*')
+     .replace(/÷/g, '/')
+     .replace(/−/g, '-')
+     .replace(/π/g, `(${Math.PI})`)
+     .replace(/(?<![a-zA-Z])e(?![a-zA-Z])/g, `(${Math.E})`)
+     .replace(/sin\(/g, '__sin(')
+     .replace(/cos\(/g, '__cos(')
+     .replace(/tan\(/g, '__tan(')
+     .replace(/log\(/g, 'Math.log10(')
+     .replace(/ln\(/g, 'Math.log(')
+     .replace(/sqrt\(/g, 'Math.sqrt(')
+     .replace(/\^/g, '**')
+     .replace(/%/g, '/100');
+ }
+
+ const __sin = (x: number) => Math.sin(angleMode === 'DEG' ? (x * Math.PI) / 180 : x);
+ const __cos = (x: number) => Math.cos(angleMode === 'DEG' ? (x * Math.PI) / 180 : x);
+ const __tan = (x: number) => Math.tan(angleMode === 'DEG' ? (x * Math.PI) / 180 : x);
+
+ const result = Function('__sin', '__cos', '__tan', '"use strict"; return (' + evalExpr + ')')(__sin, __cos, __tan);
 
  if (typeof result === 'number' && isFinite(result)) {
- const formatted = Number(result.toPrecision(12)).toString();
- history.unshift(`${expression} = ${formatted}`);
+ const cleaned = Math.abs(result) < 1e-12 ? 0 : result;
+ const formatted = Number(cleaned.toPrecision(12)).toString();
+ history.unshift({ expr: exprToEval, result: formatted });
+ renderHistory();
  lastResult = formatted;
- exprEl.textContent = expression + ' =';
- const savedExpression = expression;
+ exprEl.textContent = exprToEval + ' =';
+ const savedExpression = exprToEval;
  expression = formatted;
  displayValue = formatted;
  displayEl.textContent = formatted;
@@ -259,11 +409,12 @@ const faqItems = [
    saveBtn.classList.remove('hidden');
    saveBtn.onclick = () => {
      if (typeof window.saveToDashboard === 'function') {
-       const success = window.saveToDashboard('Scientific Calculator', '/math/scientific-calculator', {
+       const success = window.saveToDashboard('Scientific Calculator', '/math/scientific-calculator/', {
          type: 'key-value',
          data: {
            'Expression': savedExpression,
-           'Result': formatted
+           'Result': formatted,
+           'Angle Mode': angleMode
          }
        });
        if (success) {
@@ -309,11 +460,7 @@ const faqItems = [
  updateDisplay();
  break;
  case 'backspace':
- if (expression.endsWith('(')) openParens--;
- if (expression.endsWith(')')) openParens++;
- expression = expression.slice(0, -1);
- displayValue = expression || '0';
- updateDisplay();
+ handleBackspace();
  break;
  case 'equals':
  evaluateExpression();
@@ -360,6 +507,9 @@ const faqItems = [
  appendToExpression('sqrt(');
  openParens++;
  break;
+ case 'square':
+ appendToExpression('^2');
+ break;
  case 'pow':
  appendToExpression('^');
  break;
@@ -379,14 +529,7 @@ const faqItems = [
  }
  break;
  default:
- // Number keys
- if (displayValue === '0' && action !== '.') {
- expression = action;
- displayValue = action;
- updateDisplay();
- } else {
- appendToExpression(action);
- }
+ appendDigit(action);
  }
  });
  });
@@ -396,8 +539,8 @@ const faqItems = [
  if (['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target as HTMLElement).tagName)) return;
 
  const key = e.key;
- if (/[0-9]/.test(key)) {
- appendToExpression(key);
+ if (/^[0-9]$/.test(key)) {
+ appendDigit(key);
  } else if (key === '+') {
  appendToExpression('+');
  } else if (key === '-') {
@@ -407,10 +550,16 @@ const faqItems = [
  } else if (key === '/') {
  e.preventDefault();
  appendToExpression('÷');
+ } else if (key === '^') {
+ appendToExpression('^');
  } else if (key === '.') {
  appendToExpression('.');
- } else if (key === '(' || key === ')') {
- appendToExpression(key);
+ } else if (key === '(') {
+ appendToExpression('(');
+ openParens++;
+ } else if (key === ')') {
+ appendToExpression(')');
+ openParens = Math.max(0, openParens - 1);
  } else if (key === 'Enter') {
  e.preventDefault();
  evaluateExpression();
@@ -420,9 +569,7 @@ const faqItems = [
  openParens = 0;
  updateDisplay();
  } else if (key === 'Backspace') {
- expression = expression.slice(0, -1);
- displayValue = expression || '0';
- updateDisplay();
+ handleBackspace();
  }
  });
 </script>

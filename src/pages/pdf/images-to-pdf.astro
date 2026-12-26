@@ -63,8 +63,8 @@ const faqs = [
       </div>
       <div class="bg-[#0d0d14] border border-white/[0.06] rounded-2xl p-8 space-y-6">
         <!-- Drop Zone -->
-        <div id="drop-zone" class="border-2 border-dashed border-white/[0.1] rounded-xl p-10 text-center cursor-pointer hover:border-[#ff6b35]/50 hover:bg-[#ff6b35]/[0.02] transition-all">
-          <div class="text-4xl mb-3">🗂️</div>
+        <div id="drop-zone" role="button" tabindex="0" aria-label="Drop images here or press Enter to browse files" class="border-2 border-dashed border-white/[0.1] rounded-xl p-10 text-center cursor-pointer hover:border-[#ff6b35]/50 hover:bg-[#ff6b35]/[0.02] focus:outline-none focus:ring-2 focus:ring-[#ff6b35] transition-all">
+          <div class="text-4xl mb-3" aria-hidden="true">🗂️</div>
           <p class="text-white font-semibold mb-1">Drop images here or click to browse</p>
           <p class="text-zinc-500 text-sm">JPG, PNG, WebP — multiple files supported</p>
           <input type="file" id="file-input" accept="image/*" multiple class="hidden" />
@@ -73,8 +73,8 @@ const faqs = [
         <!-- Image list -->
         <div id="image-list-wrap" class="hidden space-y-3">
           <div class="flex items-center justify-between">
-            <p class="text-sm font-semibold text-zinc-400 uppercase tracking-wider">Images <span id="img-count" class="text-zinc-600 ml-1"></span></p>
-            <button id="add-more-btn" class="text-xs text-[#ff6b35] hover:text-[#ff8c5a] transition-colors">+ Add More</button>
+            <p class="text-sm font-semibold text-zinc-400 uppercase tracking-wider">Images <span id="img-count" class="text-zinc-600 ml-1"></span> <span class="text-xs font-normal normal-case text-zinc-500 ml-2">Drag or use arrows to reorder</span></p>
+            <button type="button" id="add-more-btn" class="text-xs text-[#ff6b35] hover:text-[#ff8c5a] transition-colors">+ Add More</button>
             <input type="file" id="add-more-input" accept="image/*" multiple class="hidden" />
           </div>
           <div id="image-list" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
@@ -83,7 +83,7 @@ const faqs = [
         <!-- Options -->
         <div id="options" class="hidden grid grid-cols-2 sm:grid-cols-3 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">Page Size</label>
+            <label for="page-size" class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">Page Size</label>
             <select id="page-size" class="w-full bg-[#1a1a24] border border-white/[0.08] rounded-lg px-3 py-2.5 text-white text-sm focus:outline-none focus:ring-1 focus:ring-[#ff6b35]">
               <option value="a4">A4 (210×297mm)</option>
               <option value="letter">Letter (8.5×11in)</option>
@@ -91,14 +91,14 @@ const faqs = [
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">Orientation</label>
+            <label for="orientation" class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">Orientation</label>
             <select id="orientation" class="w-full bg-[#1a1a24] border border-white/[0.08] rounded-lg px-3 py-2.5 text-white text-sm focus:outline-none focus:ring-1 focus:ring-[#ff6b35]">
               <option value="portrait">Portrait</option>
               <option value="landscape">Landscape</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">Margin</label>
+            <label for="margin" class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">Margin</label>
             <select id="margin" class="w-full bg-[#1a1a24] border border-white/[0.08] rounded-lg px-3 py-2.5 text-white text-sm focus:outline-none focus:ring-1 focus:ring-[#ff6b35]">
               <option value="0">None</option>
               <option value="20" selected>Small (20pt)</option>
@@ -107,8 +107,8 @@ const faqs = [
           </div>
         </div>
 
-        <button id="convert-btn" class="hidden w-full py-3 bg-[#ff6b35] hover:bg-[#ff8c5a] text-white font-semibold rounded-xl transition-colors">🗂️ Create PDF</button>
-        <div id="status" class="hidden text-center py-3 text-zinc-400 text-sm"></div>
+        <button type="button" id="convert-btn" class="hidden w-full py-3 bg-[#ff6b35] hover:bg-[#ff8c5a] text-white font-semibold rounded-xl transition-colors">🗂️ Create PDF</button>
+        <div id="status" role="status" aria-live="polite" class="hidden text-center py-3 text-zinc-400 text-sm"></div>
         <div id="download-section" class="hidden text-center">
           <div class="bg-green-500/10 border border-green-500/20 rounded-xl p-6 mb-4">
             <div class="text-3xl mb-2">✅</div>
@@ -182,6 +182,8 @@ const faqs = [
   import { PDFDocument } from 'pdf-lib';
 
   let imageFiles: File[] = [];
+  let dragFromIndex: number | null = null;
+  let lastObjectUrl: string | null = null;
 
   const dropZone = document.getElementById('drop-zone')!;
   const fileInput = document.getElementById('file-input') as HTMLInputElement;
@@ -196,22 +198,120 @@ const faqs = [
   const addMoreBtn = document.getElementById('add-more-btn')!;
   const addMoreInput = document.getElementById('add-more-input') as HTMLInputElement;
 
+  async function convertImageToPngBytes(file: File): Promise<Uint8Array> {
+    const objectUrl = URL.createObjectURL(file);
+    try {
+      const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+        const el = new Image();
+        el.onload = () => resolve(el);
+        el.onerror = () => reject(new Error(`Could not decode image: ${file.name}`));
+        el.src = objectUrl;
+      });
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth || img.width;
+      canvas.height = img.naturalHeight || img.height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('Canvas 2D context unavailable');
+      ctx.drawImage(img, 0, 0);
+      const pngBlob = await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('PNG conversion failed'))), 'image/png');
+      });
+      return new Uint8Array(await pngBlob.arrayBuffer());
+    } finally {
+      URL.revokeObjectURL(objectUrl);
+    }
+  }
+
+  function moveFile(fromIdx: number, toIdx: number) {
+    if (toIdx < 0 || toIdx >= imageFiles.length || fromIdx === toIdx) return;
+    const [moved] = imageFiles.splice(fromIdx, 1);
+    imageFiles.splice(toIdx, 0, moved);
+    renderList();
+  }
+
   function renderList() {
     imgCount.textContent = `(${imageFiles.length})`;
-    imageList.innerHTML = imageFiles.map((f, i) => `
-      <div class="flex items-center gap-3 py-2 px-3 bg-[#1a1a24] rounded-lg">
-        <span class="text-zinc-600 font-mono text-xs w-5 text-right">${i + 1}</span>
-        <span class="text-sm text-zinc-300 flex-1 truncate">${f.name}</span>
-        <span class="text-xs text-zinc-600">${(f.size / 1024).toFixed(0)} KB</span>
-        <button class="remove-btn text-zinc-600 hover:text-red-400 transition-colors text-xs" data-idx="${i}">✕</button>
-      </div>
-    `).join('');
-    document.querySelectorAll('.remove-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        imageFiles.splice(parseInt((btn as HTMLElement).dataset.idx!), 1);
-        renderList();
-        if (imageFiles.length === 0) { imageListWrap.classList.add('hidden'); options.classList.add('hidden'); convertBtn.classList.add('hidden'); dropZone.classList.remove('hidden'); }
+    imageList.innerHTML = '';
+
+    imageFiles.forEach((f, i) => {
+      const row = document.createElement('div');
+      row.className = 'flex items-center gap-2 sm:gap-3 py-2 px-3 bg-[#1a1a24] border border-white/[0.04] rounded-lg cursor-grab active:cursor-grabbing';
+      row.draggable = true;
+
+      row.addEventListener('dragstart', () => {
+        dragFromIndex = i;
+        row.classList.add('opacity-50');
       });
+      row.addEventListener('dragend', () => {
+        dragFromIndex = null;
+        row.classList.remove('opacity-50');
+      });
+      row.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        row.classList.add('border-[#ff6b35]/60');
+      });
+      row.addEventListener('dragleave', () => {
+        row.classList.remove('border-[#ff6b35]/60');
+      });
+      row.addEventListener('drop', (e) => {
+        e.preventDefault();
+        row.classList.remove('border-[#ff6b35]/60');
+        if (dragFromIndex !== null && dragFromIndex !== i) {
+          moveFile(dragFromIndex, i);
+        }
+      });
+
+      const grip = document.createElement('span');
+      grip.className = 'text-zinc-500 select-none text-xs';
+      grip.setAttribute('aria-hidden', 'true');
+      grip.textContent = '⋮⋮';
+
+      const idxSpan = document.createElement('span');
+      idxSpan.className = 'text-zinc-500 font-mono text-xs w-5 text-right';
+      idxSpan.textContent = String(i + 1);
+
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'text-sm text-zinc-200 flex-1 truncate';
+      nameSpan.textContent = f.name;
+
+      const sizeSpan = document.createElement('span');
+      sizeSpan.className = 'text-xs text-zinc-500 font-mono hidden sm:inline';
+      sizeSpan.textContent = `${(f.size / 1024).toFixed(0)} KB`;
+
+      const upBtn = document.createElement('button');
+      upBtn.type = 'button';
+      upBtn.className = 'px-1.5 py-0.5 text-xs text-zinc-400 hover:text-white disabled:opacity-30';
+      upBtn.textContent = '↑';
+      upBtn.disabled = i === 0;
+      upBtn.setAttribute('aria-label', `Move ${f.name} up`);
+      upBtn.addEventListener('click', () => moveFile(i, i - 1));
+
+      const downBtn = document.createElement('button');
+      downBtn.type = 'button';
+      downBtn.className = 'px-1.5 py-0.5 text-xs text-zinc-400 hover:text-white disabled:opacity-30';
+      downBtn.textContent = '↓';
+      downBtn.disabled = i === imageFiles.length - 1;
+      downBtn.setAttribute('aria-label', `Move ${f.name} down`);
+      downBtn.addEventListener('click', () => moveFile(i, i + 1));
+
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'px-1.5 py-0.5 text-zinc-500 hover:text-red-400 transition-colors text-xs';
+      removeBtn.textContent = '✕';
+      removeBtn.setAttribute('aria-label', `Remove ${f.name}`);
+      removeBtn.addEventListener('click', () => {
+        imageFiles.splice(i, 1);
+        renderList();
+        if (imageFiles.length === 0) {
+          imageListWrap.classList.add('hidden');
+          options.classList.add('hidden');
+          convertBtn.classList.add('hidden');
+          dropZone.classList.remove('hidden');
+        }
+      });
+
+      row.append(grip, idxSpan, nameSpan, sizeSpan, upBtn, downBtn, removeBtn);
+      imageList.appendChild(row);
     });
   }
 
@@ -229,11 +329,17 @@ const faqs = [
   }
 
   dropZone.addEventListener('click', () => fileInput.click());
+  dropZone.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      fileInput.click();
+    }
+  });
   dropZone.addEventListener('dragover', (e) => e.preventDefault());
-  dropZone.addEventListener('drop', (e) => { e.preventDefault(); if(e.dataTransfer?.files) addFiles(e.dataTransfer.files); });
-  fileInput.addEventListener('change', () => { if(fileInput.files) addFiles(fileInput.files); fileInput.value = ''; });
+  dropZone.addEventListener('drop', (e) => { e.preventDefault(); if (e.dataTransfer?.files) addFiles(e.dataTransfer.files); });
+  fileInput.addEventListener('change', () => { if (fileInput.files) addFiles(fileInput.files); fileInput.value = ''; });
   addMoreBtn.addEventListener('click', () => addMoreInput.click());
-  addMoreInput.addEventListener('change', () => { if(addMoreInput.files) addFiles(addMoreInput.files); addMoreInput.value = ''; });
+  addMoreInput.addEventListener('change', () => { if (addMoreInput.files) addFiles(addMoreInput.files); addMoreInput.value = ''; });
 
   convertBtn.addEventListener('click', async () => {
     if (imageFiles.length === 0) return;
@@ -255,18 +361,24 @@ const faqs = [
       };
 
       for (const file of imageFiles) {
-        const buffer = await file.arrayBuffer();
-        const bytes = new Uint8Array(buffer);
+        const mime = (file.type || '').toLowerCase();
         let img;
-        if (file.type === 'image/png') img = await doc.embedPng(bytes);
-        else img = await doc.embedJpg(bytes);
+        if (mime === 'image/png') {
+          img = await doc.embedPng(new Uint8Array(await file.arrayBuffer()));
+        } else if (mime === 'image/jpeg' || mime === 'image/jpg') {
+          img = await doc.embedJpg(new Uint8Array(await file.arrayBuffer()));
+        } else {
+          // WebP, GIF, BMP, AVIF, etc. — rasterize cleanly to PNG in-browser before embedding
+          const pngBytes = await convertImageToPngBytes(file);
+          img = await doc.embedPng(pngBytes);
+        }
 
         let [pageW, pageH] = pageSize === 'fit' ? [img.width, img.height] : pageSizes[pageSize];
-        if (orientation === 'landscape') [pageW, pageH] = [pageH, pageW];
+        if (orientation === 'landscape' && pageSize !== 'fit') [pageW, pageH] = [pageH, pageW];
 
         const page = doc.addPage([pageW, pageH]);
-        const drawW = pageW - margin * 2;
-        const drawH = pageH - margin * 2;
+        const drawW = Math.max(1, pageW - margin * 2);
+        const drawH = Math.max(1, pageH - margin * 2);
         const scale = Math.min(drawW / img.width, drawH / img.height);
         const scaledW = img.width * scale;
         const scaledH = img.height * scale;
@@ -276,13 +388,15 @@ const faqs = [
       }
 
       const saved = await doc.save();
+      if (lastObjectUrl) URL.revokeObjectURL(lastObjectUrl);
       const blob = new Blob([saved], { type: 'application/pdf' });
-      downloadLink.href = URL.createObjectURL(blob);
+      lastObjectUrl = URL.createObjectURL(blob);
+      downloadLink.href = lastObjectUrl;
       downloadLink.download = 'images.pdf';
       statusEl.classList.add('hidden');
       downloadSection.classList.remove('hidden');
     } catch (e) {
-      statusEl.textContent = '❌ Error creating PDF. Ensure all files are valid images.';
+      statusEl.textContent = '❌ Error creating PDF. Ensure all files are valid JPG, PNG, or WebP images.';
     }
   });
 </script>

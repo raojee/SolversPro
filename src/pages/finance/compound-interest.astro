@@ -486,7 +486,7 @@ const relatedTools = [
         const currencyCode = (document.getElementById('select-currency') as HTMLSelectElement)?.value || 'USD';
         // Assume simple prefix handling, could be enhanced
         const prefix = '$'; 
-        const success = window.saveToDashboard('Compound Interest', '/finance/compound-interest', {
+        const success = window.saveToDashboard('Compound Interest', '/finance/compound-interest/', {
           type: 'key-value',
           data: {
             'Final Amount': formatCurrency(final.total),

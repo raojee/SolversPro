@@ -53,19 +53,49 @@ const tools = toolsByCategory['trades'] || [];
  </div>
 
   <div class="prose prose-invert max-w-none mb-12 text-zinc-300">
-    <h2>Construction & Trade Calculators</h2>
-    <p>Welcome to the SolversPro Trades Hub. Whether you're an electrician wiring a new circuit, a contractor pouring a foundation, or a woodworker planning a project, precision is everything. Our suite of free online construction calculators is built to save you time and prevent expensive material waste on the job site.</p>
-    <p>We know that connectivity can be spotty on construction sites, which is why our calculators are lightweight and run directly in your mobile browser without requiring app downloads. They load instantly, require no sign-ups, and process everything locally on your device for absolute privacy.</p>
+    <h2>Construction &amp; Trade Calculators</h2>
+    <p>Welcome to the SolversPro Trades Hub. Built for electricians, contractors, woodworkers, and solar installers, each calculator runs directly in your browser—no app downloads or account logins required on the job site.</p>
     
-    <h3>Tools Available in this Category</h3>
-    <ul class="list-disc pl-5 space-y-2 mt-4 mb-6">
-      <li><strong>Concrete Slab Calculator:</strong> Never over-order concrete again. Calculate exactly how many cubic yards and premixed bags you need for slabs, footings, and walls. Includes built-in waste margin estimations.</li>
-      <li><strong>Wire Size Calculator:</strong> Prevent voltage drop and adhere to electrical safety standards. Determine the correct AWG wire gauge for your circuit based on amperage, voltage, distance, and phase.</li>
-      <li><strong>Board Feet Calculator:</strong> Essential for woodworkers and carpenters purchasing hardwood lumber. Quickly calculate the total board footage and estimate project costs.</li>
-      <li><strong>Solar Panel Calculator:</strong> Plan your renewable energy system. Size your solar array and battery bank based on your daily energy consumption and peak sun hours.</li>
-      <li><strong>Paint Calculator:</strong> Ensure you buy exactly the right amount of paint. Calculate surface area and determine how many gallons you need based on the number of coats required.</li>
-    </ul>
-    <p>Eliminate the guesswork from your next project. Select a tool below to generate accurate material estimates instantly.</p>
+    <h3>Trades Calculator &amp; Formula Reference</h3>
+    <div class="overflow-x-auto not-prose my-6 bg-[#0d0d14] border border-white/[0.06] rounded-xl p-4">
+      <table class="w-full text-left text-xs sm:text-sm border-collapse">
+        <thead>
+          <tr class="border-b border-white/[0.08] text-zinc-400 font-mono text-xs uppercase">
+            <th class="py-2.5 px-3">Calculator</th>
+            <th class="py-2.5 px-3">Standard / Engineering Formula</th>
+            <th class="py-2.5 px-3">Primary Outputs</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/[0.04] text-zinc-300">
+          <tr>
+            <td class="py-2.5 px-3 font-semibold"><a href="/trades/wire-size/" class="text-[#2dd4bf] hover:underline">Wire Size Calculator</a></td>
+            <td class="py-2.5 px-3">NEC 310.16 (75&deg;C) &amp; 240.4(D) ampacity floor + voltage-drop CMA</td>
+            <td class="py-2.5 px-3 text-zinc-400">Minimum Cu/Al AWG gauge, voltage drop %, circuit safety</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold"><a href="/trades/concrete-slab/" class="text-[#2dd4bf] hover:underline">Concrete Slab Calculator</a></td>
+            <td class="py-2.5 px-3">Volume = (L &times; W &times; Depth) / 27 cu ft per cubic yard</td>
+            <td class="py-2.5 px-3 text-zinc-400">Cubic yards, cubic feet, and 60 lb / 80 lb premix bag counts</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold"><a href="/trades/board-feet/" class="text-[#2dd4bf] hover:underline">Board Feet Calculator</a></td>
+            <td class="py-2.5 px-3">Board Feet = (Thickness&Prime; &times; Width&Prime; &times; Length&prime;) / 12</td>
+            <td class="py-2.5 px-3 text-zinc-400">Total hardwood board footage &amp; estimated lumber cost</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold"><a href="/trades/solar-panel/" class="text-[#2dd4bf] hover:underline">Solar Panel Calculator</a></td>
+            <td class="py-2.5 px-3">Array kW = Daily kWh / (Peak Sun Hours &times; System Efficiency)</td>
+            <td class="py-2.5 px-3 text-zinc-400">Recommended PV array capacity (kW) &amp; panel count</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold"><a href="/trades/paint-calculator/" class="text-[#2dd4bf] hover:underline">Paint Calculator</a></td>
+            <td class="py-2.5 px-3">Gallons = (Wall Area &times; Coats) / Coverage (sq ft/gal)</td>
+            <td class="py-2.5 px-3 text-zinc-400">Wall square footage and gallons required per coat</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-xs text-zinc-400"><em>Field note: Always verify electrical, structural, and building-code calculations against local AHJ regulations and licensed engineering specifications before installation.</em></p>
   </div>
 
  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

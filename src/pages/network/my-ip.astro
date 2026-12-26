@@ -371,7 +371,7 @@ const faqs = [
         saveBtn.classList.remove('hidden');
         saveBtn.onclick = () => {
           if (typeof (window as any).saveToDashboard === 'function') {
-            (window as any).saveToDashboard('My IP Checker', '/network/my-ip', {
+            (window as any).saveToDashboard('My IP Checker', '/network/my-ip/', {
               type: 'key-value',
               data: {
                 'IP Address': currentIp,

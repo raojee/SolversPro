@@ -49,7 +49,7 @@ const tools = toolsByCategory['finance'] || [];
  </div>
  <div>
  <h1 class="text-3xl md:text-4xl font-bold text-white">Finance Tools</h1>
- <p class="text-zinc-300 text-lg leading-relaxed mt-3">SolversPro Finance Hub provides free, client-side financial calculators for investment returns, mortgage payments, compound interest, currency conversion, and cash-on-cash return with zero server tracking.</p>
+ <p class="text-zinc-300 text-lg leading-relaxed mt-3">SolversPro Finance Hub provides free, browser-based financial calculators for investment returns, mortgage payments, compound interest, live currency conversion, and real estate cash-on-cash yield.</p>
  <p class="text-zinc-500 mt-1">Investment returns, compound interest, and financial analysis.</p>
  </div>
  </div>
@@ -57,20 +57,58 @@ const tools = toolsByCategory['finance'] || [];
 
   <div class="prose prose-invert max-w-none mb-12 text-zinc-300">
     <h2>Personal Finance & Investment Calculators</h2>
-    <p>Welcome to the SolversPro Finance Hub. Managing your money, analyzing real estate investments, or planning for retirement shouldn't require complex spreadsheets or expensive software. Our collection of free online financial calculators gives you professional-grade insights instantly.</p>
-    <p>Because privacy is paramount when dealing with financial figures, our calculators run 100% locally in your browser. We never transmit, store, or sell your financial data. You get the peace of mind of a private tool combined with the convenience of a web app.</p>
+    <p>Welcome to the SolversPro Finance Hub. Every calculator below runs locally in your browser so your loan balances, rental figures, and portfolio amounts stay on your device (only the Live Currency Converter fetches public exchange rates).</p>
     
-    <h3>Tools Available in this Category</h3>
-    <ul class="list-disc pl-5 space-y-2 mt-4 mb-6">
-      <li><strong>Live Currency Converter:</strong> Convert 160+ world currencies instantly with real-time mid-market exchange rates sourced from 84 central banks. Includes multi-currency rate boards and historical lookups.</li>
-      <li><strong>Tip Calculator:</strong> Calculate exact gratuity, adjust custom tip percentages, split bills evenly among multiple people, and round up totals cleanly.</li>
-      <li><strong>Compound Interest Calculator:</strong> Watch your wealth grow. Visualize how initial investments and regular contributions compound over time with our dynamic charts and annual breakdowns.</li>
-      <li><strong>Cash-on-Cash Return:</strong> A must-have for real estate investors. Quickly evaluate rental property profitability by comparing your first-year pre-tax cash flow to your initial cash investment.</li>
-      <li><strong>Simple Interest Calculator:</strong> Perfect for straightforward loans and short-term investments. Determine exactly how much interest will accrue without the complexities of compounding.</li>
-      <li><strong>Mortgage Calculator:</strong> Model monthly home loan payments, amortizations, property taxes, insurance, and extra principal payoffs.</li>
-      <li><strong>ROI Calculator:</strong> Calculate percentage return on investment, annualized return (CAGR), and net profit for capital projects and trades.</li>
-    </ul>
-    <p>Whether you're a seasoned investor evaluating cap rates or a student learning about the time value of money, our intuitive financial calculators are built to provide clarity. Choose a tool below to start analyzing.</p>
+    <h3>Finance Calculator Comparison</h3>
+    <div class="overflow-x-auto not-prose my-6 bg-[#0d0d14] border border-white/[0.06] rounded-xl p-4">
+      <table class="w-full text-left text-xs sm:text-sm border-collapse">
+        <thead>
+          <tr class="border-b border-white/[0.08] text-zinc-400 font-mono text-xs uppercase">
+            <th class="py-2.5 px-3">Calculator</th>
+            <th class="py-2.5 px-3">Core Formula / Method</th>
+            <th class="py-2.5 px-3">Primary Outputs</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/[0.04] text-zinc-300">
+          <tr>
+            <td class="py-2.5 px-3 font-semibold"><a href="/finance/compound-interest/" class="text-[#2dd4bf] hover:underline">Compound Interest</a></td>
+            <td class="py-2.5 px-3">A = P(1 + r/n)<sup>nt</sup> + recurring contributions</td>
+            <td class="py-2.5 px-3 text-zinc-400">Future balance, total interest earned, growth chart</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold"><a href="/finance/mortgage-calculator/" class="text-[#2dd4bf] hover:underline">Mortgage Calculator</a></td>
+            <td class="py-2.5 px-3">Fixed-rate P&amp;I: M = P[r(1+r)<sup>n</sup>]/[(1+r)<sup>n</sup> &minus; 1]</td>
+            <td class="py-2.5 px-3 text-zinc-400">Monthly P&amp;I payment, total interest, 15/20/30-yr comparison</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold"><a href="/finance/roi-calculator/" class="text-[#2dd4bf] hover:underline">ROI Calculator</a></td>
+            <td class="py-2.5 px-3">ROI = ((Final &minus; Initial) / Initial) &times; 100 &amp; CAGR</td>
+            <td class="py-2.5 px-3 text-zinc-400">Total ROI %, annualized return, net dollar profit</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold"><a href="/finance/cash-on-cash-return/" class="text-[#2dd4bf] hover:underline">Cash-on-Cash Return</a></td>
+            <td class="py-2.5 px-3">(Annual Pre-Tax Cash Flow / Total Cash Invested) &times; 100</td>
+            <td class="py-2.5 px-3 text-zinc-400">First-year real estate cash yield &amp; payback estimate</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold"><a href="/finance/simple-interest/" class="text-[#2dd4bf] hover:underline">Simple Interest</a></td>
+            <td class="py-2.5 px-3">I = P &times; r &times; t (non-compounding)</td>
+            <td class="py-2.5 px-3 text-zinc-400">Linear interest accrued and total repayment amount</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold"><a href="/finance/currency-converter/" class="text-[#2dd4bf] hover:underline">Currency Converter</a></td>
+            <td class="py-2.5 px-3">Live FX mid-market rates across 160+ currencies</td>
+            <td class="py-2.5 px-3 text-zinc-400">Instant conversion, rate board, historical lookups</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold"><a href="/finance/tip-calculator/" class="text-[#2dd4bf] hover:underline">Tip Calculator</a></td>
+            <td class="py-2.5 px-3">Bill &times; (tip % / 100) divided across party size</td>
+            <td class="py-2.5 px-3 text-zinc-400">Tip amount, total bill, per-person split</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-xs text-zinc-400"><em>Financial disclaimer: All outputs are estimates for educational and planning purposes only and do not constitute financial, tax, or investment advice.</em></p>
   </div>
 
  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

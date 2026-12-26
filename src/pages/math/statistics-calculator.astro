@@ -19,7 +19,7 @@ const schema = {
   "applicationCategory": "EducationalApplication",
   "operatingSystem": "Any (web browser)",
   "browserRequirements": "Requires HTML5/JavaScript",
-  "description": "Free statistics calculator to compute mean, median, mode, variance, and standard deviation for any dataset. Instant results with clear formula breakdowns.",
+  "description": "Free online statistics calculator to compute mean, median, mode, quartiles (Q1, Q3, IQR), sample and population variance, and standard deviation for comma, space, or newline-separated datasets.",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -35,7 +35,7 @@ const schema = {
 const faqs = [
   {
     question: "What does this statistics calculator compute?",
-    answer: "This statistics calculator computes key descriptive summary statistics for any dataset of numbers, including sample count (N), sum, arithmetic mean (average), median, mode, sample variance (s²), population variance (σ²), and sample standard deviation (s)."
+    answer: "This statistics calculator computes descriptive summary statistics for any numerical dataset, including count (N), sum, arithmetic mean, median, mode, min, max, range, quartiles (Q1, Q3), interquartile range (IQR), sample variance (s²), sample standard deviation (s), population variance (σ²), and population standard deviation (σ)."
   },
   {
     question: "What is the difference between sample variance and population variance?",
@@ -47,11 +47,11 @@ const faqs = [
   },
   {
     question: "Can this calculator process negative numbers and decimals?",
-    answer: "Yes. The calculator parses floating-point numbers, negative values, and zero seamlessly from your comma-separated input list."
+    answer: "Yes. The calculator parses floating-point numbers, negative values, and zero separated by commas, spaces, tabs, semicolons, or new lines — so you can paste columns directly from Excel or Google Sheets."
   },
   {
     question: "How do I calculate standard deviation with this statistics calculator?",
-    answer: "Simply enter your comma-separated numbers into the data input field and click 'Calculate Stats'. The statistics calculator instantly calculates the sample standard deviation by finding the square root of the sample variance."
+    answer: "Enter or paste your numbers into the dataset field. Results update automatically as you type (or when you click 'Calculate Stats'), showing both sample standard deviation (dividing by N - 1) and population standard deviation (dividing by N)."
   },
   {
     question: "Is this online statistics calculator completely free to use?",
@@ -61,15 +61,15 @@ const faqs = [
 ---
 
 <BaseLayout
-  title="Statistics Calculator — Mean, Median, Mode & SD | SolversPro"
-  description="Free statistics calculator for mean, median, mode, sample & population variance (s², σ²), and standard deviation. Instant dataset results in your browser."
+  title="Free Statistics Calculator — Mean, Median, Mode & Std Dev"
+  description="Compute mean, median, mode, quartiles (IQR), sample & population variance (s², σ²), and standard deviation instantly. Paste comma, space, or Excel lists."
   canonical="https://solverspro.com/math/statistics-calculator/"
   schema={schema}
 >
   <Header />
   <SearchOverlay />
 
-  <main class="flex-1 py-12">
+  <main class="flex-1 py-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <Breadcrumbs items={[
         { label: 'Home', href: '/' },
@@ -77,41 +77,56 @@ const faqs = [
         { label: 'Statistics Calculator' },
       ]} />
 
-      <div class="mb-8 max-w-3xl mx-auto text-center">
-        <h1 class="text-3xl md:text-4xl font-bold text-white mb-3">Statistics Calculator</h1>
-        <p class="text-lg text-zinc-300 leading-relaxed mb-4">
-          The SolversPro Statistics Calculator is a free browser-based math utility that evaluates arithmetic mean, median, mode, variance, and sample standard deviation for any numerical dataset in real time.
-        </p>
-        <p class="text-sm text-zinc-400">
-          Enter your numbers separated by commas below to generate an instant statistical summary with formulas and step-by-step breakdowns.
+      <div class="mb-6 max-w-3xl mx-auto text-center">
+        <h1 class="text-3xl md:text-4xl font-bold text-white mb-2">Statistics Calculator</h1>
+        <p class="text-base md:text-lg text-zinc-300 leading-relaxed">
+          Calculate mean, median, mode, range, quartiles (Q1, Q3, IQR), sample and population variance, and standard deviation instantly — paste comma, space, or Excel-separated numbers for free in your browser.
         </p>
       </div>
 
-      <form class="form-container max-w-2xl mx-auto bg-white/[0.02] border border-white/[0.06] rounded-xl p-6 shadow-sm mb-8" id="calculator-form">
-        <div class="mb-5">
-          <label for="data-set" class="block mb-2 text-xs font-semibold uppercase tracking-widest text-zinc-400" style="font-family: 'JetBrains Mono', monospace;">
-            Data Set (Comma separated)
+      <form class="form-container max-w-2xl mx-auto bg-white/[0.02] border border-white/[0.06] rounded-xl p-5 sm:p-6 shadow-sm mb-6" id="calculator-form">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <label for="data-set" class="text-xs font-semibold uppercase tracking-widest text-zinc-400" style="font-family: 'JetBrains Mono', monospace;">
+            Data Set (Commas, spaces, or new lines)
           </label>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="stats-preset text-[11px] font-mono px-2 py-0.5 rounded bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 border border-white/[0.08]" data-values="5, 10, 15, 20, 25">Default</button>
+            <button type="button" class="stats-preset text-[11px] font-mono px-2 py-0.5 rounded bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 border border-white/[0.08]" data-values="72, 85, 90, 88, 76, 95, 88, 82">Exam Scores</button>
+            <button type="button" class="stats-preset text-[11px] font-mono px-2 py-0.5 rounded bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 border border-white/[0.08]" data-values="42000, 48000, 52000, 55000, 61000, 185000">Skewed Data</button>
+          </div>
+        </div>
+        <div class="mb-4">
           <textarea
             id="data-set"
             required
-            class="w-full bg-white/[0.03] border border-white/[0.1] text-white rounded-md py-3 px-4 transition-all duration-200 focus:border-[#ff6b35] focus:ring-1 focus:ring-[#ff6b35] focus:bg-white/[0.05] min-h-[120px] font-mono resize-y"
-            placeholder="e.g., 5, 10, 15, 20, 25"
+            class="w-full bg-white/[0.03] border border-white/[0.1] text-white rounded-md py-3 px-4 transition-all duration-200 focus:border-[#ff6b35] focus:ring-1 focus:ring-[#ff6b35] focus:bg-white/[0.05] min-h-[96px] font-mono resize-y"
+            placeholder="e.g., 5, 10, 15, 20, 25 (or paste from Excel)"
           >5, 10, 15, 20, 25</textarea>
         </div>
 
-        <div class="mt-6">
+        <div class="mt-4">
           <CalculateButton text="Calculate Stats" icon="📊" id="calculate-btn" />
         </div>
       </form>
 
       <!-- Results -->
-      <div id="results-section" class="hidden space-y-8 mb-12 max-w-2xl mx-auto">
-        <div class="result-surface p-6 md:p-8 rounded-xl border bg-white/[0.02]">
-          <div class="grid grid-cols-2 gap-4 sm:gap-6 mb-6" id="result-grid">
+      <div id="results-section" class="space-y-6 mb-12 max-w-2xl mx-auto" aria-live="polite">
+        <div class="result-surface p-5 md:p-6 rounded-xl border bg-white/[0.02]">
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 mb-5" id="result-grid">
             <!-- Populated via JS -->
           </div>
-          <div class="flex justify-end pt-4 border-t border-white/[0.05]">
+          <div class="mb-4 p-3 rounded-lg bg-black/20 border border-white/[0.05] text-xs font-mono text-zinc-400">
+            <span class="text-zinc-500 uppercase tracking-wider mr-2">Sorted:</span>
+            <span id="sorted-data" class="text-zinc-200 break-words">5, 10, 15, 20, 25</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/[0.05]">
+            <button
+              type="button"
+              id="copy-stats-btn"
+              class="px-4 py-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 hover:text-white border border-white/[0.1] text-xs font-mono font-semibold transition-all"
+            >
+              Copy Summary
+            </button>
             <SaveResultButton id="save-stats-btn" />
           </div>
         </div>
@@ -301,127 +316,166 @@ const faqs = [
 </BaseLayout>
 
 <script>
-  function calculate() {
+  let lastSummaryText = '';
+
+  function computeMedian(sortedArr: number[]): number {
+    const len = sortedArr.length;
+    const mid = Math.floor(len / 2);
+    return len % 2 !== 0 ? sortedArr[mid] : (sortedArr[mid - 1] + sortedArr[mid]) / 2;
+  }
+
+  function calculate(showErrors = false) {
     const rawInput = (document.getElementById('data-set') as HTMLTextAreaElement)?.value || '';
     
-    // Parse input into array of numbers
-    const data = rawInput.split(',')
-      .map(s => parseFloat(s.trim()))
-      .filter(n => !isNaN(n));
+    // Parse comma, whitespace, tab, semicolon, or newline-separated numbers
+    const data = rawInput
+      .split(/[\s,;]+/)
+      .map(s => s.trim())
+      .filter(s => s.length > 0)
+      .map(s => Number(s))
+      .filter(n => Number.isFinite(n));
       
     if (data.length === 0) {
-      window.showToast?.('Please enter a valid comma-separated list of numbers.', 'error');
+      if (showErrors) {
+        window.showToast?.('Please enter a valid list of numbers separated by commas, spaces, or new lines.', 'error');
+      }
       return;
     }
 
-    const btn = document.getElementById('calculate-btn');
-    btn?.setAttribute('data-loading', 'true');
+    const n = data.length;
+    const sum = data.reduce((a, b) => a + b, 0);
+    const mean = sum / n;
+    
+    const sorted = [...data].sort((a, b) => a - b);
+    const median = computeMedian(sorted);
 
-    setTimeout(() => {
-      // Math Calculations
-      const n = data.length;
-      const sum = data.reduce((a, b) => a + b, 0);
-      const mean = sum / n;
-      
-      const sorted = [...data].sort((a, b) => a - b);
-      const mid = Math.floor(n / 2);
-      const median = n % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
-      
-      const counts: Record<number, number> = {};
-      data.forEach(val => counts[val] = (counts[val] || 0) + 1);
-      let maxCount = 0;
-      let modes: number[] = [];
-      for (const val in counts) {
-        if (counts[val] > maxCount) {
-          maxCount = counts[val];
-          modes = [parseFloat(val)];
-        } else if (counts[val] === maxCount) {
-          modes.push(parseFloat(val));
-        }
+    // Quartiles (Tukey / exclusive median split)
+    const lowerHalf = sorted.slice(0, Math.floor(n / 2));
+    const upperHalf = sorted.slice(Math.ceil(n / 2));
+    const q1 = lowerHalf.length > 0 ? computeMedian(lowerHalf) : sorted[0];
+    const q3 = upperHalf.length > 0 ? computeMedian(upperHalf) : sorted[0];
+    const iqr = q3 - q1;
+    
+    const counts: Record<number, number> = {};
+    data.forEach(val => counts[val] = (counts[val] || 0) + 1);
+    let maxCount = 0;
+    let modes: number[] = [];
+    for (const val in counts) {
+      if (counts[val] > maxCount) {
+        maxCount = counts[val];
+        modes = [parseFloat(val)];
+      } else if (counts[val] === maxCount) {
+        modes.push(parseFloat(val));
       }
-      const modeStr = (maxCount === 1 || modes.length === n) ? 'None' : modes.join(', ');
-      
-      const variance = data.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / (n - 1);
-      const popVariance = data.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / n;
-      const stdDev = Math.sqrt(variance);
-      const popStdDev = Math.sqrt(popVariance);
-      
-      const results = [
-        { label: 'Count (N)', value: n },
-        { label: 'Sum', value: sum },
-        { label: 'Mean', value: mean.toFixed(4) },
-        { label: 'Median', value: median.toFixed(4) },
-        { label: 'Mode', value: modeStr },
-        { label: 'Min', value: sorted[0] },
-        { label: 'Max', value: sorted[n - 1] },
-        { label: 'Range', value: (sorted[n - 1] - sorted[0]).toFixed(4) },
-        { label: 'Sample Variance (s²)', value: variance.toFixed(4) },
-        { label: 'Sample Std Dev (s)', value: stdDev.toFixed(4) },
-        { label: 'Population Variance (σ²)', value: popVariance.toFixed(4) },
-        { label: 'Population Std Dev (σ)', value: popStdDev.toFixed(4) }
-      ];
+    }
+    const modeStr = (maxCount === 1 || modes.length === n) ? 'None' : modes.join(', ');
+    
+    const sumSqDev = data.reduce((a, b) => a + Math.pow(b - mean, 2), 0);
+    const variance = n > 1 ? sumSqDev / (n - 1) : null;
+    const popVariance = sumSqDev / n;
+    const stdDev = variance !== null ? Math.sqrt(variance) : null;
+    const popStdDev = Math.sqrt(popVariance);
+    const range = sorted[n - 1] - sorted[0];
+    
+    const fmt = (v: number | null) => v === null ? 'N/A (N < 2)' : v.toFixed(4);
 
-      const grid = document.getElementById('result-grid');
-      if (grid) {
-        grid.innerHTML = results.map(r => `
-          <div class="bg-white/[0.03] rounded-lg p-4 border border-white/[0.05]">
-            <p class="text-xs text-zinc-500 uppercase tracking-widest font-semibold mb-1">${r.label}</p>
-            <p class="text-xl sm:text-2xl font-bold text-white">${r.value}</p>
-          </div>
-        `).join('');
-      }
+    const results = [
+      { label: 'Count (N)', value: String(n) },
+      { label: 'Sum', value: Number(sum.toFixed(6)).toString() },
+      { label: 'Mean (x̄)', value: mean.toFixed(4) },
+      { label: 'Median (x̃)', value: median.toFixed(4) },
+      { label: 'Mode', value: modeStr },
+      { label: 'Range', value: range.toFixed(4) },
+      { label: 'Min / Max', value: `${sorted[0]} / ${sorted[n - 1]}` },
+      { label: 'Q1 / Q3', value: `${q1.toFixed(2)} / ${q3.toFixed(2)}` },
+      { label: 'IQR (Q3 − Q1)', value: iqr.toFixed(4) },
+      { label: 'Sample Variance (s²)', value: fmt(variance) },
+      { label: 'Sample Std Dev (s)', value: fmt(stdDev) },
+      { label: 'Pop. Variance (σ²)', value: popVariance.toFixed(4) },
+      { label: 'Pop. Std Dev (σ)', value: popStdDev.toFixed(4) }
+    ];
 
-      document.getElementById('results-section')?.classList.remove('hidden');
-      btn?.removeAttribute('data-loading');
-      
-      const saveBtn = document.getElementById('save-stats-btn');
-      if (saveBtn) {
-        saveBtn.classList.remove('hidden');
-        saveBtn.onclick = () => {
-          if (typeof window.saveToDashboard === 'function') {
-            const resultData: Record<string, string> = {
-              'N': n.toString(),
-              'Sum': sum.toString(),
-              'Mean': mean.toFixed(4),
-              'Median': median.toFixed(4),
-              'Mode': modeStr,
-              'Min': sorted[0].toString(),
-              'Max': sorted[n - 1].toString(),
-              'Range': (sorted[n - 1] - sorted[0]).toFixed(4),
-              'Sample Var': variance.toFixed(4),
-              'Sample Std Dev': stdDev.toFixed(4),
-              'Pop Var': popVariance.toFixed(4),
-              'Pop Std Dev': popStdDev.toFixed(4)
-            };
-            const success = window.saveToDashboard('Statistics Calculator', '/math/statistics-calculator/', {
-              type: 'key-value',
-              data: resultData
-            });
-            if (success) {
-              const textEl = saveBtn.querySelector('.btn-text');
-              const iconSave = saveBtn.querySelector('.icon-save');
-              const iconCheck = saveBtn.querySelector('.icon-check');
-              if (textEl) textEl.textContent = 'Saved!';
-              if (iconSave) iconSave.classList.add('hidden');
-              if (iconCheck) iconCheck.classList.remove('hidden');
-              saveBtn.classList.add('bg-green-500/20', 'text-green-400', 'border-green-500/30');
-              saveBtn.classList.remove('bg-white/[0.05]', 'text-zinc-300', 'border-white/[0.1]');
-              setTimeout(() => {
-                if (textEl) textEl.textContent = 'Save Result';
-                if (iconSave) iconSave.classList.remove('hidden');
-                if (iconCheck) iconCheck.classList.add('hidden');
-                saveBtn.classList.remove('bg-green-500/20', 'text-green-400', 'border-green-500/30');
-                saveBtn.classList.add('bg-white/[0.05]', 'text-zinc-300', 'border-white/[0.1]');
-              }, 2000);
-            }
+    lastSummaryText = results.map(r => `${r.label}: ${r.value}`).join('\n');
+
+    const grid = document.getElementById('result-grid');
+    if (grid) {
+      grid.innerHTML = results.map(r => `
+        <div class="bg-white/[0.03] rounded-lg p-3.5 border border-white/[0.05]">
+          <p class="text-[11px] text-zinc-500 uppercase tracking-wider font-semibold mb-1">${r.label}</p>
+          <p class="text-lg sm:text-xl font-bold text-white font-mono">${r.value}</p>
+        </div>
+      `).join('');
+    }
+
+    const sortedEl = document.getElementById('sorted-data');
+    if (sortedEl) {
+      sortedEl.textContent = sorted.length > 50
+        ? `${sorted.slice(0, 50).join(', ')} … (+${sorted.length - 50} more)`
+        : sorted.join(', ');
+    }
+
+    document.getElementById('results-section')?.classList.remove('hidden');
+    
+    const saveBtn = document.getElementById('save-stats-btn');
+    if (saveBtn) {
+      saveBtn.classList.remove('hidden');
+      saveBtn.onclick = () => {
+        if (typeof window.saveToDashboard === 'function') {
+          const resultData: Record<string, string> = {};
+          results.forEach(r => { resultData[r.label] = r.value; });
+          const success = window.saveToDashboard('Statistics Calculator', '/math/statistics-calculator/', {
+            type: 'key-value',
+            data: resultData
+          });
+          if (success) {
+            const textEl = saveBtn.querySelector('.btn-text');
+            const iconSave = saveBtn.querySelector('.icon-save');
+            const iconCheck = saveBtn.querySelector('.icon-check');
+            if (textEl) textEl.textContent = 'Saved!';
+            if (iconSave) iconSave.classList.add('hidden');
+            if (iconCheck) iconCheck.classList.remove('hidden');
+            saveBtn.classList.add('bg-green-500/20', 'text-green-400', 'border-green-500/30');
+            saveBtn.classList.remove('bg-white/[0.05]', 'text-zinc-300', 'border-white/[0.1]');
+            setTimeout(() => {
+              if (textEl) textEl.textContent = 'Save Result';
+              if (iconSave) iconSave.classList.remove('hidden');
+              if (iconCheck) iconCheck.classList.add('hidden');
+              saveBtn.classList.remove('bg-green-500/20', 'text-green-400', 'border-green-500/30');
+              saveBtn.classList.add('bg-white/[0.05]', 'text-zinc-300', 'border-white/[0.1]');
+            }, 2000);
           }
-        };
-      }
-    }, 300);
+        }
+      };
+    }
   }
 
   document.getElementById('calculator-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
-    calculate();
+    calculate(true);
   });
+
+  document.getElementById('data-set')?.addEventListener('input', () => calculate(false));
+
+  document.querySelectorAll('.stats-preset').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const textarea = document.getElementById('data-set') as HTMLTextAreaElement | null;
+      if (textarea) {
+        textarea.value = (btn as HTMLElement).dataset.values || '';
+        calculate(false);
+      }
+    });
+  });
+
+  document.getElementById('copy-stats-btn')?.addEventListener('click', async () => {
+    const copyBtn = document.getElementById('copy-stats-btn');
+    if (!lastSummaryText || !copyBtn) return;
+    try {
+      await navigator.clipboard.writeText(lastSummaryText);
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => { copyBtn.textContent = 'Copy Summary'; }, 1800);
+    } catch {}
+  });
+
+  // Auto-calculate on load so results appear immediately above the fold
+  calculate(false);
 </script>

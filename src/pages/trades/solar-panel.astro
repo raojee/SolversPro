@@ -199,7 +199,7 @@ const faqItems = [
           if (typeof window.saveToDashboard === 'function') {
             const size = document.getElementById('res-size')!.textContent;
             const panels = document.getElementById('res-panels')!.textContent;
-            const success = window.saveToDashboard('Solar Panel Calculator', '/trades/solar-panel', {
+            const success = window.saveToDashboard('Solar Panel Calculator', '/trades/solar-panel/', {
               type: 'key-value',
               data: {
                 'Panels': panels,

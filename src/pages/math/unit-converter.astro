@@ -20,7 +20,7 @@ const schema = {
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Any (web browser)",
   "browserRequirements": "Requires HTML5/JavaScript",
-  "description": "Free online unit converter to convert length, weight, and temperature measurements between Metric and Imperial systems instantly.",
+  "description": "Free online unit converter to convert length, weight, temperature, area, volume, and speed measurements between Metric and Imperial systems instantly.",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -44,14 +44,14 @@ const faqItems = [
  },
  {
  question: "Why do options change when I select a category?",
- answer: "To keep the interface clean, we group units by their physical property. You can only convert Length to Length, Weight to Weight, and Temperature to Temperature."
+ answer: "To keep the interface clean, we group units by their physical property—Length, Weight, Temperature, Area, Volume, and Speed—so you only convert between compatible units."
  }
 ];
 ---
 
 <BaseLayout
- title="Unit Converter — Length, Weight & Temp | SolversPro"
- description="Instantly convert between metric and imperial units for length, weight, temperature, area, and volume. Fast, free, and 100% client-side in your browser."
+ title="Unit Converter — Length, Weight, Temp & Volume | SolversPro"
+ description="Instantly convert between metric and imperial units for length, weight, temperature, area, volume, and speed. Fast, free, and 100% client-side in your browser."
  canonical="https://solverspro.com/math/unit-converter/"
  schema={schema}
 >
@@ -72,7 +72,7 @@ const faqItems = [
  Universal Unit Converter
  </h1>
  <p class="text-lg text-zinc-400">
- The SolversPro Universal Unit Converter is a free browser-based measurement tool that converts distance, mass, and temperature between Metric and Imperial standards in real time.
+ The SolversPro Universal Unit Converter is a free browser-based measurement tool that converts length, weight, temperature, area, volume, and speed between Metric and Imperial standards in real time.
  </p>
  </div>
 
@@ -89,12 +89,15 @@ const faqItems = [
  value="length"
  options={[
  { value: 'length', label: '📏 Length' },
- { value: 'weight', label: '⚖️ Weight' },
+ { value: 'weight', label: '⚖️ Weight / Mass' },
  { value: 'temperature', label: '🌡️ Temperature' },
+ { value: 'area', label: '📐 Area' },
+ { value: 'volume', label: '🧪 Volume' },
+ { value: 'speed', label: '⚡ Speed' },
  ]}
  />
 
- <div class="h-px bg-gray-200 w-full my-6"></div>
+ <div class="h-px bg-white/[0.08] w-full my-6"></div>
 
  <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6">
  <div>
@@ -109,7 +112,8 @@ const faqItems = [
  />
  </div>
  
- <div class="flex flex-col gap-0 md:pt-[1.75rem]">
+ <div class="flex flex-col gap-0">
+ <label for="select-from" class="label block mb-2 text-zinc-400 font-medium text-sm">Convert From</label>
  <div class="relative">
  <select
  id="select-from"
@@ -123,15 +127,15 @@ const faqItems = [
  </div>
 
  <!-- Swap Button -->
- <div class="flex justify-center -my-2 relative z-10">
+ <div class="flex justify-center my-3 relative z-10">
  <button type="button" id="btn-swap" class="bg-white/[0.02] border border-white/[0.1] rounded-full p-2 text-[#2dd4bf] hover:bg-[#ff6b35]/10 transition-colors shadow-sm" aria-label="Swap units">
  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
  </button>
  </div>
 
- <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 mt-4">
+ <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 mt-2">
  <div class="md:col-start-2">
- <label class="label block mb-2 text-zinc-400 font-medium text-sm">Convert To</label>
+ <label for="select-to" class="label block mb-2 text-zinc-400 font-medium text-sm">Convert To</label>
  <div class="relative">
  <select
  id="select-to"
@@ -150,7 +154,7 @@ const faqItems = [
  </form>
 
  <!-- Results -->
- <div id="results-section" class="hidden space-y-8 mb-12 max-w-2xl mx-auto">
+ <div id="results-section" class="space-y-8 mb-12 max-w-2xl mx-auto" aria-live="polite">
  <div class="result-surface p-6 md:p-10 rounded-xl border bg-white/[0.02] flex flex-col items-center justify-center min-h-[160px] text-center" id="result-summary">
  <p class="text-zinc-500 font-medium mb-2" id="result-equation">1 m = 3.28084 ft</p>
  <p class="text-4xl md:text-5xl font-bold text-[#2dd4bf] break-words w-full" id="result-value">3.28084</p>
@@ -212,6 +216,24 @@ const faqItems = [
             <td class="py-3 px-4 text-white">Celsius (°C)</td>
             <td class="py-3 px-4 text-white">Kelvin (K)</td>
             <td class="py-3 px-4 font-mono">K = °C + 273.15</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 text-[#38bdf8] font-bold">Area</td>
+            <td class="py-3 px-4 text-white">Square Meter (m²)</td>
+            <td class="py-3 px-4 text-white">Square Foot (ft²)</td>
+            <td class="py-3 px-4 font-mono">1 m² = 10.7639 ft²</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 text-emerald-400 font-bold">Volume</td>
+            <td class="py-3 px-4 text-white">Liter (L)</td>
+            <td class="py-3 px-4 text-white">US Gallon (gal)</td>
+            <td class="py-3 px-4 font-mono">1 L = 0.264172 gal</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 text-amber-400 font-bold">Speed</td>
+            <td class="py-3 px-4 text-white">km/h</td>
+            <td class="py-3 px-4 text-white">mph</td>
+            <td class="py-3 px-4 font-mono">1 km/h = 0.621371 mph</td>
           </tr>
         </tbody>
       </table>
@@ -283,6 +305,63 @@ const faqItems = [
  {value: 'f', label: 'Fahrenheit (°F)'},
  {value: 'k', label: 'Kelvin (K)'}
  ]
+ },
+ area: {
+ options: [
+ {value: 'm2', label: 'Square Meters (m²)'},
+ {value: 'km2', label: 'Square Kilometers (km²)'},
+ {value: 'ft2', label: 'Square Feet (ft²)'},
+ {value: 'yd2', label: 'Square Yards (yd²)'},
+ {value: 'acre', label: 'Acres (ac)'},
+ {value: 'ha', label: 'Hectares (ha)'}
+ ],
+ // Base unit is square meters
+ factors: {
+ 'm2': 1,
+ 'km2': 1000000,
+ 'ft2': 0.09290304,
+ 'yd2': 0.83612736,
+ 'acre': 4046.8564224,
+ 'ha': 10000
+ }
+ },
+ volume: {
+ options: [
+ {value: 'l', label: 'Liters (L)'},
+ {value: 'ml', label: 'Milliliters (mL)'},
+ {value: 'm3', label: 'Cubic Meters (m³)'},
+ {value: 'gal', label: 'US Gallons (gal)'},
+ {value: 'qt', label: 'US Quarts (qt)'},
+ {value: 'cup', label: 'US Cups (cup)'},
+ {value: 'floz', label: 'US Fluid Ounces (fl oz)'}
+ ],
+ // Base unit is liters
+ factors: {
+ 'l': 1,
+ 'ml': 0.001,
+ 'm3': 1000,
+ 'gal': 3.785411784,
+ 'qt': 0.946352946,
+ 'cup': 0.2365882365,
+ 'floz': 0.0295735295625
+ }
+ },
+ speed: {
+ options: [
+ {value: 'kmh', label: 'Kilometers per Hour (km/h)'},
+ {value: 'mph', label: 'Miles per Hour (mph)'},
+ {value: 'ms', label: 'Meters per Second (m/s)'},
+ {value: 'kn', label: 'Knots (kn)'},
+ {value: 'fts', label: 'Feet per Second (ft/s)'}
+ ],
+ // Base unit is meters per second
+ factors: {
+ 'ms': 1,
+ 'kmh': 1 / 3.6,
+ 'mph': 0.44704,
+ 'kn': 1852 / 3600,
+ 'fts': 0.3048
+ }
  }
  };
 
@@ -314,23 +393,32 @@ const faqItems = [
  } else if (cat === 'temperature') {
  fromSelect.value = 'c';
  toSelect.value = 'f';
+ } else if (cat === 'area') {
+ fromSelect.value = 'm2';
+ toSelect.value = 'ft2';
+ } else if (cat === 'volume') {
+ fromSelect.value = 'l';
+ toSelect.value = 'gal';
+ } else if (cat === 'speed') {
+ fromSelect.value = 'kmh';
+ toSelect.value = 'mph';
  }
  }
 
  categorySelect.addEventListener('change', () => {
  updateDropdowns();
- // Hide results if category changes
- document.getElementById('results-section')?.classList.add('hidden');
+ doConvert();
  });
+
+ fromSelect.addEventListener('change', () => doConvert());
+ toSelect.addEventListener('change', () => doConvert());
+ inputVal.addEventListener('input', () => doConvert());
 
  swapBtn?.addEventListener('click', () => {
  const temp = fromSelect.value;
  fromSelect.value = toSelect.value;
  toSelect.value = temp;
- // Auto-calculate if already shown
- if (!document.getElementById('results-section')?.classList.contains('hidden')) {
  doConvert();
- }
  });
 
  function convertTemp(val: number, from: string, to: string): number {
@@ -362,7 +450,7 @@ const faqItems = [
  return parseFloat(n.toFixed(6)).toString();
  }
 
- function doConvert() {
+ function doConvert(shouldScroll = false) {
  const cat = categorySelect.value as keyof typeof unitData;
  const from = fromSelect.value;
  const to = toSelect.value;
@@ -370,20 +458,14 @@ const faqItems = [
 
  if (isNaN(val)) return;
 
- const btn = document.getElementById('calc-btn');
- btn?.setAttribute('data-loading', 'true');
-
- setTimeout(() => {
  let result = 0;
 
  if (cat === 'temperature') {
  result = convertTemp(val, from, to);
  } else {
- // Length or Weight
  const factors = (unitData[cat] as any).factors;
  const fromFactor = factors[from];
  const toFactor = factors[to];
- // Convert 'from' to base unit, then divide by 'to' factor
  const baseVal = val * fromFactor;
  result = baseVal / toFactor;
  }
@@ -400,16 +482,16 @@ const faqItems = [
 
  const resultsSection = document.getElementById('results-section');
  resultsSection?.classList.remove('hidden');
- document.getElementById('result-summary')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
- 
- btn?.removeAttribute('data-loading');
+ if (shouldScroll) {
+   document.getElementById('result-summary')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+ }
  
  const saveBtn = document.getElementById('save-unit-btn');
  if (saveBtn) {
    saveBtn.classList.remove('hidden');
    saveBtn.onclick = () => {
      if (typeof window.saveToDashboard === 'function') {
-       const success = window.saveToDashboard('Unit Converter', '/math/unit-converter', {
+       const success = window.saveToDashboard('Unit Converter', '/math/unit-converter/', {
          type: 'key-value',
          data: {
            'Category': cat.charAt(0).toUpperCase() + cat.slice(1),
@@ -436,14 +518,14 @@ const faqItems = [
      }
    };
  }
- }, 300);
  }
 
  document.getElementById('converter-form')?.addEventListener('submit', (e) => {
  e.preventDefault();
- doConvert();
+ doConvert(true);
  });
 
- // Initialize dropdowns
+ // Initialize dropdowns and run initial conversion
  updateDropdowns();
+ doConvert(false);
 </script>

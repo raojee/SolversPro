@@ -249,7 +249,7 @@ const faqItems = [
           if (typeof window.saveToDashboard === 'function') {
             const rootSpans = Array.from(rootsContainer?.querySelectorAll('span') || []);
             const rootText = rootSpans.map(s => s.textContent).join(', ');
-            const success = window.saveToDashboard('Quadratic Solver', '/math/quadratic-solver', {
+            const success = window.saveToDashboard('Quadratic Solver', '/math/quadratic-solver/', {
               type: 'key-value',
               data: {
                 'Equation': `${a}x² ${b>=0?'+':''} ${b}x ${c>=0?'+':''} ${c} = 0`,

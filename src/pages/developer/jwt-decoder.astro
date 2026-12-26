@@ -243,7 +243,7 @@ const schema = {
         saveBtn.classList.remove('hidden');
         saveBtn.onclick = () => {
           if (typeof window.saveToDashboard === 'function') {
-            const success = window.saveToDashboard('JWT Token Decoder', '/developer/jwt-decoder', {
+            const success = window.saveToDashboard('JWT Token Decoder', '/developer/jwt-decoder/', {
               type: 'key-value',
               data: {
                 'Header': JSON.stringify(headerObj),

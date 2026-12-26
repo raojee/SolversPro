@@ -221,7 +221,7 @@ const faqs = [
               } catch(e) {}
               data['Total Cost'] = symbol + cost.toFixed(2);
             }
-            const success = window.saveToDashboard('Board Feet Calculator', '/trades/board-feet', {
+            const success = window.saveToDashboard('Board Feet Calculator', '/trades/board-feet/', {
               type: 'key-value',
               data: data
             });

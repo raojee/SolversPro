@@ -30,41 +30,91 @@ const tools = toolsByCategory['pdf'] || toolsByCategory['tools'] || [];
   </script>
   <Header />
   <SearchOverlay />
-  <div class="container mx-auto px-4 py-12 max-w-6xl">
+  <main class="flex-1 py-12">
+  <div class="container mx-auto px-4 max-w-6xl">
     <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'PDF Tools' }]} />
     <div class="mb-12 mt-4">
-      <a 
-        href="/blog/solverspro-update-speed-test-and-pdf-tools/" 
-        class="block mb-6 p-4 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:border-[#2dd4bf]/40 text-sm sm:text-base text-zinc-300 hover:text-white transition-all group"
-      >
-        <span class="font-medium">📢 The PDF hub just moved! Read what else is new in our latest update <span class="text-[#2dd4bf] group-hover:underline">→</span></span>
-      </a>
       <h1 class="text-4xl font-bold text-white mb-4">PDF Tools</h1>
-      <p class="text-zinc-300 text-lg leading-relaxed mb-6">SolversPro PDF Hub provides free, 100% browser-based PDF utilities to merge, split, encrypt, unlock, flatten, preflight, and convert documents client-side with zero server uploads.</p>
+      <p class="text-zinc-300 text-lg leading-relaxed mb-6">SolversPro PDF Hub provides free, 100% browser-based PDF utilities to merge, split, encrypt, unlock, flatten, preflight, and convert documents locally—your files never leave your device.</p>
       <div class="prose prose-invert max-w-none text-zinc-300">
         <h2>Free Online PDF Utilities — 100% In Your Browser</h2>
-        <p>SolversPro's PDF toolkit gives you professional-grade document processing without ever uploading files to a server. Every tool runs entirely client-side using <strong>pdf-lib</strong> and <strong>PDF.js</strong>, meaning your sensitive documents stay on your device at all times.</p>
-        <h3>Tools Available in this Category</h3>
-        <ul class="list-disc pl-5 space-y-2 mt-4 mb-6">
-          <li><strong>PDF Merger:</strong> Drag, reorder, and combine multiple PDFs into one document.</li>
-          <li><strong>Split PDF By Range:</strong> Extract specific page ranges (e.g., pages 5–12) into a new PDF.</li>
-          <li><strong>Split PDF To Pages:</strong> Break any PDF into individual single-page files, downloadable as a ZIP.</li>
-          <li><strong>Compose PDF:</strong> Write content in an editor and generate a formatted PDF document from scratch.</li>
-          <li><strong>Protect PDF:</strong> Encrypt PDFs with user and owner passwords with granular permission controls.</li>
-          <li><strong>Remove PDF Password:</strong> Unlock password-protected PDFs and re-download without encryption.</li>
-          <li><strong>Flatten PDF:</strong> Collapse form fields and annotations into a flat, non-interactive PDF.</li>
-          <li><strong>Preflight PDF:</strong> Validate structure, inspect metadata, check page sizes, and detect potential issues.</li>
-          <li><strong>PDF to Text:</strong> Extract all readable text from a PDF document and copy or download as .txt.</li>
-          <li><strong>PDF to Images:</strong> Render every page of a PDF as a downloadable high-resolution PNG.</li>
-          <li><strong>PDF to HTML:</strong> Convert PDF text and structure into a downloadable HTML page.</li>
-          <li><strong>Images to PDF:</strong> Combine JPG, PNG, or WebP images into a single professional PDF.</li>
-        </ul>
-        <p>All processing happens locally in your browser. No account required, no file size limits imposed by our servers, and zero risk of data leaks. Choose a tool below to get started.</p>
+        <p>Every PDF tool on SolversPro executes client-side using <strong>pdf-lib</strong>, <strong>PDF.js</strong>, and <strong>pdf-encrypt-lite</strong>. No files are uploaded to remote servers, no watermarks are added, and no account is required.</p>
+        <h3>PDF Tool Comparison &amp; Engine Matrix</h3>
+        <div class="overflow-x-auto not-prose my-6 bg-[#0d0d14] border border-white/[0.06] rounded-xl p-4">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-white/[0.08] text-zinc-400 font-mono text-xs uppercase">
+                <th class="py-2.5 px-3">Tool</th>
+                <th class="py-2.5 px-3">Client-Side Engine</th>
+                <th class="py-2.5 px-3">What It Does</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/[0.04] text-zinc-300">
+              <tr>
+                <td class="py-2.5 px-3 font-semibold"><a href="/pdf/pdf-merger/" class="text-[#2dd4bf] hover:underline">PDF Merger</a></td>
+                <td class="py-2.5 px-3 font-mono text-xs">pdf-lib</td>
+                <td class="py-2.5 px-3 text-zinc-400">Drag-and-drop reorder &amp; combine multiple PDFs into one file</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold"><a href="/pdf/pdf-split-range/" class="text-[#2dd4bf] hover:underline">Split PDF by Range</a></td>
+                <td class="py-2.5 px-3 font-mono text-xs">pdf-lib</td>
+                <td class="py-2.5 px-3 text-zinc-400">Extract a specific start-to-end page range into a new PDF</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold"><a href="/pdf/images-to-pdf/" class="text-[#2dd4bf] hover:underline">Images to PDF</a></td>
+                <td class="py-2.5 px-3 font-mono text-xs">pdf-lib + Canvas</td>
+                <td class="py-2.5 px-3 text-zinc-400">Convert &amp; reorder JPG, PNG, and WebP images into A4/Letter/Fit PDFs</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold"><a href="/pdf/pdf-to-images/" class="text-[#2dd4bf] hover:underline">PDF to Images</a></td>
+                <td class="py-2.5 px-3 font-mono text-xs">PDF.js + Canvas</td>
+                <td class="py-2.5 px-3 text-zinc-400">Render PDF pages as high-resolution downloadable PNG images</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold"><a href="/pdf/pdf-protect/" class="text-[#2dd4bf] hover:underline">Protect PDF</a></td>
+                <td class="py-2.5 px-3 font-mono text-xs">pdf-encrypt-lite</td>
+                <td class="py-2.5 px-3 text-zinc-400">Encrypt PDFs with 128-bit RC4 user/owner passwords &amp; permissions</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold"><a href="/pdf/pdf-remove-password/" class="text-[#2dd4bf] hover:underline">Remove PDF Password</a></td>
+                <td class="py-2.5 px-3 font-mono text-xs">PDF.js + pdf-lib</td>
+                <td class="py-2.5 px-3 text-zinc-400">Decrypt known-password PDFs locally and rebuild an unlocked copy</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold"><a href="/pdf/pdf-to-text/" class="text-[#2dd4bf] hover:underline">PDF to Text</a></td>
+                <td class="py-2.5 px-3 font-mono text-xs">PDF.js</td>
+                <td class="py-2.5 px-3 text-zinc-400">Extract line-grouped text from digital PDFs to clipboard or .txt</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold"><a href="/pdf/pdf-to-html/" class="text-[#2dd4bf] hover:underline">PDF to HTML</a></td>
+                <td class="py-2.5 px-3 font-mono text-xs">PDF.js</td>
+                <td class="py-2.5 px-3 text-zinc-400">Convert PDF text &amp; page breaks into structured HTML5 sections</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold"><a href="/pdf/pdf-flatten/" class="text-[#2dd4bf] hover:underline">Flatten PDF</a></td>
+                <td class="py-2.5 px-3 font-mono text-xs">pdf-lib</td>
+                <td class="py-2.5 px-3 text-zinc-400">Lock AcroForm fields into static, non-editable PDF content</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold"><a href="/pdf/pdf-compose/" class="text-[#2dd4bf] hover:underline">Compose PDF</a></td>
+                <td class="py-2.5 px-3 font-mono text-xs">pdf-lib</td>
+                <td class="py-2.5 px-3 text-zinc-400">Write formatted text and export a clean PDF document from scratch</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold"><a href="/pdf/pdf-preflight/" class="text-[#2dd4bf] hover:underline">Preflight PDF</a></td>
+                <td class="py-2.5 px-3 font-mono text-xs">pdf-lib</td>
+                <td class="py-2.5 px-3 text-zinc-400">Inspect page dimensions, metadata, fonts, and structural health</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Choose any PDF utility below to get started immediately.</p>
       </div>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
       {tools.map(tool => <ToolCard {...tool} />)}
     </div>
   </div>
+  </main>
   <Footer />
 </BaseLayout>

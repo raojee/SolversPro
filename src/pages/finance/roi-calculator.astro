@@ -279,7 +279,7 @@ const faqItems = [
         saveBtn.classList.remove('hidden');
         saveBtn.onclick = () => {
           if (typeof window.saveToDashboard === 'function') {
-            const success = window.saveToDashboard('ROI Calculator', '/finance/roi-calculator', {
+            const success = window.saveToDashboard('ROI Calculator', '/finance/roi-calculator/', {
               type: 'key-value',
               data: {
                 'Net Profit': formatCurrency(profit),

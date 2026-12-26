@@ -379,7 +379,7 @@ const faqs = [
       saveBtn.classList.remove('hidden');
       saveBtn.onclick = () => {
         if (typeof (window as any).saveToDashboard === 'function') {
-          (window as any).saveToDashboard('IP Subnet Calculator', '/network/ip-subnet-calculator', {
+          (window as any).saveToDashboard('IP Subnet Calculator', '/network/ip-subnet-calculator/', {
             type: 'key-value',
             data: {
               'Network': intToIp(network) + '/' + cidr,
