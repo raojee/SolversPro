@@ -5,21 +5,56 @@ import Footer from '../../components/Footer.astro';
 import SearchOverlay from '../../components/SearchOverlay.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ToolCard from '../../components/ToolCard.astro';
+import ToolFAQ from '../../components/ToolFAQ.astro';
 
 import { toolsByCategory } from '../../data/tools';
 const tools = toolsByCategory['math'] || [];
 
+const faqs = [
+  {
+    question: "Do SolversPro math calculators show step-by-step formulas?",
+    answer: "Yes. Tools including the Quadratic Equation Solver, Matrix Calculator, Percentage Calculator, and Statistics Calculator display intermediate formula steps alongside final results so you can verify every calculation."
+  },
+  {
+    question: "Can the Statistics Calculator compute both sample and population standard deviation?",
+    answer: "Yes. Enter any comma- or whitespace-separated dataset and the Statistics Calculator outputs mean, median, mode, quartiles (Q1/Q3/IQR), and both sample (n - 1) and population (n) variance and standard deviation."
+  },
+  {
+    question: "Does the Scientific Calculator support both degrees (DEG) and radians (RAD)?",
+    answer: "Yes. You can toggle between DEG and RAD modes for all trigonometric functions (sin, cos, tan, and inverse functions), with full PEMDAS order of operations and calculation history."
+  },
+  {
+    question: "What if I have a calculus or word problem not covered by a single calculator?",
+    answer: "Use the SolversPro Free AI Solver for symbolic calculus, differential equations, and multi-step word problems, then verify numeric results with our deterministic math calculators."
+  }
+];
+
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "Math Calculators & Solvers",
-  "url": "https://solverspro.com/math/",
-  "description": "Free online math calculators for algebra, statistics, matrices, geometry, and scientific calculations. Solve complex STEM problems with step-by-step guidance in your browser.",
-  "provider": {
-    "@type": "Organization",
-    "name": "SolversPro",
-    "url": "https://solverspro.com"
-  }
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "Math Calculators & Solvers",
+      "url": "https://solverspro.com/math/",
+      "description": "Free online math calculators for algebra, statistics, matrices, geometry, and scientific calculations. Solve complex STEM problems with step-by-step guidance in your browser.",
+      "provider": {
+        "@type": "Organization",
+        "name": "SolversPro",
+        "url": "https://solverspro.com"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "name": "SolversPro Math Calculators",
+      "numberOfItems": tools.length,
+      "itemListElement": tools.map((tool, index) => ({
+        "@type": "ListItem",
+        "position": index + 1,
+        "name": tool.title,
+        "url": `https://solverspro.com${tool.href}`
+      }))
+    }
+  ]
 };
 ---
 
@@ -117,10 +152,14 @@ const jsonLd = {
     <p>Select any tool below to begin calculating instantly.</p>
   </div>
 
- <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+ <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
  {tools.map((tool) => (
  <ToolCard {...tool} />
  ))}
+ </div>
+
+ <div class="mb-12">
+   <ToolFAQ faqs={faqs} />
  </div>
  </div>
  </main>

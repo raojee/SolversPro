@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ToolCard from '../components/ToolCard.astro';
+import { INDEXABLE_TOOL_COUNT } from '../data/lastmod.mjs';
 
 const relatedTools = [
   {
@@ -28,7 +29,7 @@ const relatedTools = [
 
 <BaseLayout
   title="Page Not Found | SolversPro"
-  description="The page you are looking for could not be found on SolversPro. Explore our 90+ free online calculators, PDF tools, network diagnostics, and developer utilities."
+  description={`The page you are looking for could not be found on SolversPro. Explore our ${INDEXABLE_TOOL_COUNT} free online calculators, PDF tools, network diagnostics, and developer utilities.`}
 >
   <Header />
 

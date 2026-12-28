@@ -3,6 +3,7 @@ import '../styles/global.css';
 import ActivityTracker from '../components/ActivityTracker.astro';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import Toast from '../components/Toast.astro';
+import { getLastMod } from '../data/lastmod.mjs';
 
 interface Props {
   title: string;
@@ -14,6 +15,7 @@ interface Props {
   jsonLd?: object;
   robots?: string;
   isHomePage?: boolean;
+  dateModified?: string;
 }
 
 const {
@@ -26,6 +28,7 @@ const {
   jsonLd,
   robots,
   isHomePage = false,
+  dateModified,
 } = Astro.props;
 
 const customSchema = schema || jsonLd;
@@ -103,6 +106,8 @@ if (isToolPage) {
     }
   }
 
+  const resolvedDateModified = dateModified || getLastMod(formattedUrl, '2026-12-04');
+
   // Standard WebApplication Schema for SolversPro Tools (compliant: no static self-serving AggregateRating)
   softwareAppSchema = {
     '@context': 'https://schema.org',
@@ -111,7 +116,7 @@ if (isToolPage) {
     'description': description,
     'inLanguage': 'en',
     'isAccessibleForFree': true,
-    'dateModified': '2026-12-01',
+    ...(resolvedDateModified ? { 'dateModified': resolvedDateModified } : {}),
     'image': 'https://solverspro.com/og-image.png',
     'applicationCategory': applicationCategory,
     'operatingSystem': 'Any (web browser)',

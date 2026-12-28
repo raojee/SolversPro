@@ -31,24 +31,27 @@ const schema = {
 const faqs = [
   {
     question: "How are the split PDF pages named and packaged?",
-    answer: "Each page is extracted as an independent single-page PDF named with its zero-padded page number (e.g. document_page_001.pdf) and bundled into a clean ZIP archive for one-click downloading."
+    answer: "Each page is extracted as an independent single-page PDF named with its zero-padded 3-digit page number (page-001.pdf, page-002.pdf, etc.) and bundled into a split-pages.zip archive for one-click downloading."
+  },
+  {
+    question: "When should I use Split PDF To Pages instead of Split PDF By Range?",
+    answer: "Use Split PDF To Pages when you want every single page separated into its own individual PDF file (for example, bursting a 40-page batch of invoices into 40 separate files inside a ZIP). Use Split PDF By Range when you only want one continuous subset (such as pages 5 through 12) saved as a single PDF."
   },
   {
     question: "Is there a limit on how many pages I can split?",
-    answer: "You can split documents with dozens or hundreds of pages. Because processing executes directly in your browser's local memory, speed is instantaneous without network upload bottlenecks."
+    answer: "You can split documents with dozens or hundreds of pages. Because processing executes directly in your browser's local memory using pdf-lib and JSZip, there are no server upload limits."
   },
   {
     question: "Are my documents kept private during splitting?",
-    answer: "Yes. All page separation and ZIP compression happen 100% locally in your browser. Your confidential files are never uploaded to any remote cloud server."
+    answer: "Yes. All page separation and ZIP packaging happen 100% locally in your browser. Your confidential files are never uploaded to any remote cloud server."
   }
 ];
 ---
 <BaseLayout
-  title="Split PDF To Pages — Extract Every Page to ZIP | SolversPro"
-  description="Split multi-page PDF documents into individual single-page files and download as a ZIP. 100% private, client-side processing. Free online tool."
+  title="Split PDF Into Separate Pages (ZIP) — Free | SolversPro"
+  description="Burst any multi-page PDF into individual single-page PDF files (page-001.pdf, page-002.pdf) packaged in a ZIP archive. 100% private, client-side, free."
   canonical="https://solverspro.com/pdf/pdf-split-pages/"
   schema={schema}
-  robots="noindex, follow"
 >
   <Header />
   <SearchOverlay />
@@ -64,7 +67,7 @@ const faqs = [
       </div>
 
       <div class="bg-[#0d0d14] border border-white/[0.06] rounded-2xl p-8 space-y-6">
-        <div id="drop-zone" class="border-2 border-dashed border-white/[0.1] rounded-xl p-10 text-center cursor-pointer hover:border-[#ff6b35]/50 hover:bg-[#ff6b35]/[0.02] transition-all">
+        <div id="drop-zone" role="button" tabindex="0" aria-label="Upload PDF file to split into individual pages" class="border-2 border-dashed border-white/[0.1] rounded-xl p-10 text-center cursor-pointer hover:border-[#ff6b35]/50 hover:bg-[#ff6b35]/[0.02] transition-all focus:outline-none focus:ring-2 focus:ring-[#ff6b35]">
           <div class="text-4xl mb-3">📑</div>
           <p class="text-white font-semibold mb-1">Drop PDF here or click to browse</p>
           <p class="text-zinc-500 text-sm">PDF files only</p>
@@ -91,7 +94,7 @@ const faqs = [
           📑 Split & Download All Pages (ZIP)
         </button>
 
-        <div id="status" class="hidden text-center py-3 text-zinc-400 text-sm"></div>
+        <div id="status" role="status" aria-live="polite" class="hidden text-center py-3 text-zinc-400 text-sm"></div>
         <div id="progress-bar" class="hidden">
           <div class="w-full bg-white/[0.05] rounded-full h-2">
             <div id="progress-fill" class="bg-[#ff6b35] h-2 rounded-full transition-all duration-300" style="width:0%"></div>
@@ -107,6 +110,32 @@ const faqs = [
           <a id="download-link" class="inline-flex items-center gap-2 px-8 py-3 bg-[#ff6b35] hover:bg-[#ff8c5a] text-white font-semibold rounded-xl transition-colors">
             ⬇️ Download ZIP
           </a>
+        </div>
+      </div>
+
+      <!-- How It Works, Worked Example & Split Mode Comparison -->
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6 space-y-3">
+          <h2 class="text-lg font-bold text-white">How PDF Page Bursting Works</h2>
+          <ol class="list-decimal list-inside space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Load your PDF locally:</strong> Drop any unencrypted PDF; <code>pdf-lib</code> parses its page tree in browser RAM with zero server upload.</li>
+            <li><strong class="text-zinc-200">Isolate each page:</strong> Clicking <em>Split &amp; Download All Pages (ZIP)</em> copies every page into its own standalone PDF document (<code>page-001.pdf</code>, <code>page-002.pdf</code>, ...).</li>
+            <li><strong class="text-zinc-200">Download one ZIP archive:</strong> All single-page PDFs are bundled into <code>split-pages.zip</code> via JSZip so you do not have to click dozens of individual downloads.</li>
+          </ol>
+          <div class="pt-3 border-t border-white/[0.06]">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1.5">Worked Example</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Uploading a 12-page scanned batch of monthly invoices (<code>invoices-2026.pdf</code>) produces <code>split-pages.zip</code> containing <code>page-001.pdf</code> through <code>page-012.pdf</code>—ready to file per client or attach individually.
+            </p>
+          </div>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6 space-y-3">
+          <h2 class="text-lg font-bold text-white">Split to Pages vs. Split by Range</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Use Split PDF To Pages (this tool):</strong> When you need <em>every page</em> separated into individual 1-page PDFs (batch invoices, student worksheets, scanned receipts, signed forms).</li>
+            <li><strong class="text-zinc-200">Use <a href="/pdf/pdf-split-range/" class="text-[#2dd4bf] hover:underline">Split PDF By Range</a>:</strong> When you want a <em>single continuous subset</em> (e.g., pages 10–25 of a report) exported as one multi-page PDF.</li>
+            <li><strong class="text-zinc-200">Combine or secure afterward:</strong> Recombine selected pages in <a href="/pdf/pdf-merger/" class="text-[#2dd4bf] hover:underline">PDF Merger</a> or encrypt sensitive extracts with <a href="/pdf/pdf-protect/" class="text-[#2dd4bf] hover:underline">Protect PDF</a>.</li>
+          </ul>
         </div>
       </div>
 
@@ -126,8 +155,8 @@ const faqs = [
             <tbody class="divide-y divide-white/5">
               <tr>
                 <td class="py-2.5 px-3 font-semibold text-white">File Naming Scheme</td>
-                <td class="py-2.5 px-3 font-mono text-[#2dd4bf]">&#123;filename&#125;_page_&#123;001&#125;.pdf</td>
-                <td class="py-2.5 px-3 text-zinc-400">Zero-padded 3-digit numbering preserves sorting order</td>
+                <td class="py-2.5 px-3 font-mono text-[#2dd4bf]">page-001.pdf, page-002.pdf</td>
+                <td class="py-2.5 px-3 text-zinc-400">Zero-padded 3-digit numbering preserves sorting order inside split-pages.zip</td>
               </tr>
               <tr>
                 <td class="py-2.5 px-3 font-semibold text-white">Archive Packaging</td>
@@ -181,29 +210,39 @@ const faqs = [
   const progressText = document.getElementById('progress-text')!;
 
   async function loadPdf(file: File) {
-    const buffer = await file.arrayBuffer();
-    pdfBytes = new Uint8Array(buffer);
-    const doc = await PDFDocument.load(pdfBytes);
-    pageCount = doc.getPageCount();
-
-    document.getElementById('file-name')!.textContent = file.name;
-    document.getElementById('file-meta')!.textContent = `${pageCount} pages · ${(file.size / 1024).toFixed(1)} KB`;
-
-    pageList.innerHTML = Array.from({ length: pageCount }, (_, i) =>
-      `<div class="flex items-center gap-3 py-2 px-3 bg-[#1a1a24] rounded-lg text-sm text-zinc-300">
-         <span class="text-zinc-500 font-mono w-6 text-right">${i + 1}</span>
-         <span class="text-zinc-400">Page ${i + 1}</span>
-       </div>`
-    ).join('');
-
-    fileInfo.classList.remove('hidden');
-    pageGrid.classList.remove('hidden');
-    splitBtn.classList.remove('hidden');
-    dropZone.classList.add('hidden');
+    statusEl.classList.add('hidden');
     downloadSection.classList.add('hidden');
+    try {
+      const buffer = await file.arrayBuffer();
+      pdfBytes = new Uint8Array(buffer);
+      const doc = await PDFDocument.load(pdfBytes);
+      pageCount = doc.getPageCount();
+
+      document.getElementById('file-name')!.textContent = file.name;
+      document.getElementById('file-meta')!.textContent = `${pageCount} pages · ${(file.size / 1024).toFixed(1)} KB`;
+
+      pageList.innerHTML = Array.from({ length: pageCount }, (_, i) =>
+        `<div class="flex items-center gap-3 py-2 px-3 bg-[#1a1a24] rounded-lg text-sm text-zinc-300">
+           <span class="text-zinc-500 font-mono w-6 text-right">${i + 1}</span>
+           <span class="text-zinc-400">Page ${i + 1}</span>
+         </div>`
+      ).join('');
+
+      fileInfo.classList.remove('hidden');
+      pageGrid.classList.remove('hidden');
+      splitBtn.classList.remove('hidden');
+      dropZone.classList.add('hidden');
+    } catch {
+      pdfBytes = null;
+      pageCount = 0;
+      fileInput.value = '';
+      statusEl.textContent = '❌ Could not load PDF. Encrypted, password-protected, or corrupted files cannot be split.';
+      statusEl.classList.remove('hidden');
+    }
   }
 
   dropZone.addEventListener('click', () => fileInput.click());
+  dropZone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
   dropZone.addEventListener('dragover', (e) => { e.preventDefault(); });
   dropZone.addEventListener('drop', async (e) => {
     e.preventDefault();

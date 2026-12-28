@@ -3,31 +3,32 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SearchOverlay from '../components/SearchOverlay.astro';
+import { INDEXABLE_TOOL_COUNT } from '../data/lastmod.mjs';
+
+const aboutSchema = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "About SolversPro — Engineering Standards & Editorial Methodology",
+  "url": "https://solverspro.com/about/",
+  "description": `Learn about SolversPro, our engineering methodology, formula verification standards, and commitment to ${INDEXABLE_TOOL_COUNT} free browser-based utilities.`,
+  "mainEntity": {
+    "@id": "https://solverspro.com/#organization"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://solverspro.com/#organization",
+    "name": "SolversPro",
+    "url": "https://solverspro.com/"
+  }
+};
 ---
 
 <BaseLayout
   title="About SolversPro — Engineering Standards & Privacy-First Tools"
-  description="Learn how SolversPro builds and verifies 90+ free, client-side online calculators, PDF processors, network diagnostics, and developer tools in your browser."
+  description={`Learn how SolversPro builds and verifies ${INDEXABLE_TOOL_COUNT} free, client-side online calculators, PDF processors, network diagnostics, and developer tools in your browser.`}
   canonical="https://solverspro.com/about/"
+  schema={aboutSchema}
 >
-  <script type="application/ld+json" is:inline>
-  {
-    "@context": "https://schema.org",
-    "@type": "AboutPage",
-    "name": "About SolversPro — Engineering Standards & Editorial Methodology",
-    "url": "https://solverspro.com/about/",
-    "description": "Learn about SolversPro, our engineering methodology, formula verification standards, and commitment to 90+ free browser-based utilities.",
-    "mainEntity": {
-      "@id": "https://solverspro.com/#organization"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "@id": "https://solverspro.com/#organization",
-      "name": "SolversPro",
-      "url": "https://solverspro.com/"
-    }
-  }
-  </script>
   <Header />
   <SearchOverlay />
 
@@ -53,7 +54,7 @@ import SearchOverlay from '../components/SearchOverlay.astro';
         </h1>
 
         <p class="text-lg sm:text-xl text-zinc-400 max-w-2xl mx-auto leading-relaxed">
-          SolversPro is an independent web engineering publication and utility suite providing <span class="text-white font-medium">90+ standards-verified calculators, document processors, and diagnostics</span> — free, fast, and running locally in your browser.
+          SolversPro is an independent web engineering publication and utility suite providing <span class="text-white font-medium">{INDEXABLE_TOOL_COUNT} standards-verified calculators, document processors, and diagnostics</span> — free, fast, and running locally in your browser.
         </p>
       </div>
     </div>
@@ -219,7 +220,7 @@ import SearchOverlay from '../components/SearchOverlay.astro';
           Ready to Start <span class="text-[#ff6b35]">Solving?</span>
         </h2>
         <p class="text-lg text-zinc-400 mb-10 max-w-lg mx-auto leading-relaxed">
-          Explore 90+ free browser-based utilities and technical guides — zero sign-up required.
+          Explore {INDEXABLE_TOOL_COUNT} free browser-based utilities and technical guides — zero sign-up required.
         </p>
 
         <div class="flex flex-wrap items-center justify-center gap-4">

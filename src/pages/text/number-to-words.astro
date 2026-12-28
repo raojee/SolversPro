@@ -49,11 +49,10 @@ const faqs = [
 ---
 
 <BaseLayout
-  title="Number to Words Converter | SolversPro"
-  description="Convert numbers into English words instantly. Useful for writing checks, filling out forms, or learning English numbers. Free and browser-based."
+  title="Number to Words Converter — Check Writing | SolversPro"
+  description="Convert integers up to 999 trillion into formal English words with optional Title Case for bank checks, invoices, and contracts. Free in your browser."
   canonical="https://solverspro.com/text/number-to-words/"
   jsonLd={jsonLd}
-  robots="noindex, follow"
 >
   <Header />
   <SearchOverlay />
@@ -101,6 +100,40 @@ const faqs = [
             class="w-full p-4 bg-[#1a1a24] border border-white/[0.06] rounded-xl focus:outline-none text-sm text-[#2dd4bf] resize-none min-h-[120px] cursor-text"
             placeholder="Words will appear here..."
           ></textarea>
+        </div>
+      </div>
+
+      <!-- How It Works, Worked Examples & Use Cases -->
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6 space-y-4">
+          <h2 class="text-lg font-bold text-white">How Number to Words Conversion Works</h2>
+          <ol class="list-decimal list-inside space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Group into 3-digit periods:</strong> The converter splits your number into short-scale periods (trillions, billions, millions, thousands, and ones) up to 15 digits.</li>
+            <li><strong class="text-zinc-200">Spell each 3-digit block:</strong> Each block is transcribed using standard hyphenated tens (e.g. <em>twenty-four</em>) and hundreds phrasing.</li>
+            <li><strong class="text-zinc-200">Apply optional Title Case:</strong> Toggle <em>Title Case</em> for formal check lines, invoices, and legal recitals, then copy with one click.</li>
+          </ol>
+          <div class="pt-3 border-t border-white/[0.06]">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">Worked Conversion Examples</h3>
+            <div class="bg-[#1a1a24] rounded-lg p-3 font-mono text-xs space-y-1.5">
+              <div><span class="text-zinc-400">1,250 →</span> <span class="text-[#2dd4bf]">one thousand two hundred and fifty</span></div>
+              <div><span class="text-zinc-400">42,819 (Title Case) →</span> <span class="text-[#2dd4bf]">Forty-two Thousand Eight Hundred And Nineteen</span></div>
+              <div><span class="text-zinc-400">1,000,500 →</span> <span class="text-[#2dd4bf]">one million five hundred</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6 space-y-4">
+          <h2 class="text-lg font-bold text-white">Common Use Cases</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Writing Bank Checks &amp; Money Orders:</strong> Verify exact spelling of dollar amounts before writing the legal line (append cents as <em>and XX/100</em>).</li>
+            <li><strong class="text-zinc-200">Legal Contracts &amp; Purchase Orders:</strong> Prevent numerical transcription errors by pairing digits with spelled-out cardinal figures.</li>
+            <li><strong class="text-zinc-200">Accounting Invoices &amp; ESL Learning:</strong> Spell large financial totals or practice English short-scale place values locally with zero server logging.</li>
+          </ul>
+          <div class="pt-3 border-t border-white/[0.06]">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">Related Text &amp; Finance Tools</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Format capitalization in our <a href="/text/case-converter/" class="text-[#2dd4bf] hover:underline">Text Case Converter</a>, check document length with <a href="/text/word-counter/" class="text-[#2dd4bf] hover:underline">Word Counter</a>, or convert international amounts with our <a href="/finance/currency-converter/" class="text-[#2dd4bf] hover:underline">Live Currency Converter</a>.
+            </p>
+          </div>
         </div>
       </div>
 

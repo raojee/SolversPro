@@ -12,6 +12,10 @@ const schema = {
   "headline": "How to Merge, Split, and Protect PDFs for Free Online",
   "description": "Discover step-by-step how to merge multiple PDF files, extract page ranges, and encrypt your confidential documents directly in your browser without server uploads.",
   "url": "https://solverspro.com/blog/how-to-merge-split-and-protect-pdfs-online/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://solverspro.com/blog/how-to-merge-split-and-protect-pdfs-online/"
+  },
   "author": {
     "@type": "Organization",
     "name": "SolversPro"
@@ -25,8 +29,35 @@ const schema = {
     }
   },
   "datePublished": "2026-07-14",
-  "dateModified": "2026-12-23",
+  "dateModified": "2026-12-29",
   "image": "https://solverspro.com/og-image.png"
+};
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to Merge Multiple PDFs into One Document",
+  "description": "Combine multiple PDF files into a single document locally in your browser using the SolversPro PDF Merger Tool.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Add PDF files",
+      "text": "Drag and drop two or more PDF files into the dropzone (each file is parsed in browser RAM via pdf-lib)."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Reorder pages",
+      "text": "Drag the file cards into your preferred page order and check the page counts."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Merge and download",
+      "text": "Click Merge PDFs to copy every page object losslessly into a single downloadable PDF."
+    }
+  ]
 };
 ---
 
@@ -38,6 +69,9 @@ const schema = {
   ogType="article"
   schema={schema}
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" is:raw set:html={JSON.stringify(howToSchema)} />
+  </Fragment>
   <Header />
   <SearchOverlay />
 

@@ -5,6 +5,7 @@ import Footer from '../../components/Footer.astro';
 import SearchOverlay from '../../components/SearchOverlay.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import DashboardCore from '../../components/react/DashboardCore.jsx';
+import { INDEXABLE_TOOL_COUNT } from '../../data/lastmod.mjs';
 ---
 
 <BaseLayout
@@ -51,7 +52,7 @@ import DashboardCore from '../../components/react/DashboardCore.jsx';
           <div class="p-6 rounded-xl bg-white/[0.02] border border-white/[0.06]">
             <h3 class="text-base font-bold text-white mb-2">⚡ Instant Tool Pinning &amp; History</h3>
             <p class="text-sm text-zinc-400 leading-relaxed">
-              Every time you run a calculation across our 90+ utilities—from Mortgage and ROI Calculators to JSON Formatters and PDF Mergers—your recent tools appear here automatically for one-click access.
+              Every time you run a calculation across our {INDEXABLE_TOOL_COUNT} indexed utilities—from Mortgage and ROI Calculators to JSON Formatters and PDF Mergers—your recent tools appear here automatically for one-click access.
             </p>
           </div>
           <div class="p-6 rounded-xl bg-white/[0.02] border border-white/[0.06]">

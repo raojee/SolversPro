@@ -9,23 +9,39 @@ import ToolShare from '../../components/ToolShare.astro';
 
 const schema = {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "SolversPro Live Weather Forecast",
-  "url": "https://solverspro.com/weather/",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Any (web browser)",
-  "browserRequirements": "Requires HTML5/JavaScript",
-  "description": "Free real-time local weather forecast with automatic geolocation, city search, hourly and 7-day outlooks, live precipitation radar map, air quality (AQI), and instant Metric/Imperial switching.",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "provider": {
-    "@type": "Organization",
-    "name": "SolversPro",
-    "url": "https://solverspro.com/"
-  }
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "SolversPro Live Weather Forecast",
+      "url": "https://solverspro.com/weather/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires HTML5/JavaScript",
+      "dateModified": "2026-12-29",
+      "description": "Free real-time local weather forecast with automatic geolocation, city search, hourly and 7-day outlooks, live precipitation radar map, air quality (AQI), and instant Metric/Imperial switching.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "provider": {
+        "@type": "Organization",
+        "name": "SolversPro",
+        "url": "https://solverspro.com/"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "name": "SolversPro Weather & Related Telemetry Tools",
+      "numberOfItems": 4,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Live Weather Forecast & Precipitation Radar", "url": "https://solverspro.com/weather/" },
+        { "@type": "ListItem", "position": 2, "name": "Global Internet Radar", "url": "https://solverspro.com/radar/" },
+        { "@type": "ListItem", "position": 3, "name": "Solar Panel Calculator", "url": "https://solverspro.com/trades/solar-panel/" },
+        { "@type": "ListItem", "position": 4, "name": "Unit Converter (Temperature & Speed)", "url": "https://solverspro.com/math/unit-converter/" }
+      ]
+    }
+  ]
 };
 
 const faqs = [

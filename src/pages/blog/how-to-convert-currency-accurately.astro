@@ -12,6 +12,10 @@ const schema = {
   "headline": "How to Convert Currency Accurately: A Practical Guide for Travel, Business, and Investing",
   "description": "Learn how to use a currency converter effectively, get the best exchange rates, and avoid hidden fees when traveling, freelancing, or investing internationally.",
   "url": "https://solverspro.com/blog/how-to-convert-currency-accurately/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://solverspro.com/blog/how-to-convert-currency-accurately/"
+  },
   "author": {
     "@type": "Organization",
     "name": "SolversPro"
@@ -25,8 +29,47 @@ const schema = {
     }
   },
   "datePublished": "2026-08-05",
-  "dateModified": "2026-07-22",
+  "dateModified": "2026-12-29",
   "image": "https://solverspro.com/og-image.png"
+};
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Step-by-Step: Converting Currency with SolversPro",
+  "description": "Convert between 160+ world currencies using live mid-market reference exchange rates in your browser.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Select your base currency",
+      "text": "Select your base currency — the currency you currently hold (e.g., USD)."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Select your target currency",
+      "text": "Select your target currency — the currency you need (e.g., EUR)."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Enter your amount",
+      "text": "Enter your amount — type the number and the conversion happens instantly."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Review the rate",
+      "text": "Review the rate — the tool shows both the converted amount and the current exchange rate."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Reverse if needed",
+      "text": "Reverse if needed — swap currencies with one click to check the inverse rate."
+    }
+  ]
 };
 ---
 
@@ -38,6 +81,9 @@ const schema = {
   ogType="article"
   schema={schema}
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" is:raw set:html={JSON.stringify(howToSchema)} />
+  </Fragment>
   <Header />
   <SearchOverlay />
 
@@ -167,6 +213,7 @@ const schema = {
         <ul>
           <li><a href="/finance/currency-converter/">Real-Time Currency Converter</a></li>
           <li><a href="/finance/roi-calculator/">Return on Investment (ROI) Calculator</a></li>
+          <li><a href="/finance/cash-on-cash-return/">Cash-on-Cash Return Calculator (Real Estate Yield)</a></li>
           <li><a href="/finance/compound-interest/">Compound Interest & Growth Calculator</a></li>
           <li><a href="/finance/mortgage-calculator/">Mortgage Amortization Calculator</a></li>
           <li><a href="/finance/simple-interest/">Simple Interest Calculator</a></li>

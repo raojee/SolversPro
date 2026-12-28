@@ -6,27 +6,64 @@ import SearchOverlay from '../../components/SearchOverlay.astro';
 import CategoryCard from '../../components/CategoryCard.astro';
 import ToolCard from '../../components/ToolCard.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ToolFAQ from '../../components/ToolFAQ.astro';
 
 import { toolsByCategory } from '../../data/tools';
+import { NOINDEX_PATHS } from '../../data/lastmod.mjs';
 const tools = toolsByCategory['developer'] || [];
+const indexedTools = tools.filter(t => !NOINDEX_PATHS.has(t.href));
+
+const faqs = [
+  {
+    question: "Do SolversPro developer tools upload my JSON, XML, or JWT payloads to a server?",
+    answer: "No. Every developer utility on SolversPro executes 100% locally in your browser using client-side JavaScript and the Web Crypto API. Your API responses, tokens, and source code never leave your device."
+  },
+  {
+    question: "Which programming languages are supported for JSON-to-class code generation?",
+    answer: "SolversPro includes dedicated client-side generators for TypeScript interfaces, Python dataclasses, Java POJO classes, C# .NET auto-property classes, and Go structs with JSON struct tags."
+  },
+  {
+    question: "Can I format, validate, and diff both JSON and XML documents?",
+    answer: "Yes. You can format and validate JSON or XML syntax, convert between JSON, YAML, CSV, and XML, and compare JSON or plain-text payloads line by line with color-coded diff highlighting."
+  },
+  {
+    question: "Are the developer utilities free for commercial engineering teams?",
+    answer: "Yes. All SolversPro developer tools are free to use with no account, API key, or usage cap."
+  }
+];
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "Developer Tools",
-  "url": "https://solverspro.com/developer/",
-  "description": `Free web developer tools: ${tools.length} client-side utilities including JSON/XML formatters, format converters, code beautifiers, diff checkers, string escapers, Base64/JWT decoders, and data generators.`,
-  "provider": {
-    "@type": "Organization",
-    "name": "SolversPro",
-    "url": "https://solverspro.com"
-  }
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "Developer Tools",
+      "url": "https://solverspro.com/developer/",
+      "description": `Free web developer tools: ${indexedTools.length} indexed client-side utilities (${tools.length} total) including JSON/XML formatters, format converters, code beautifiers, diff checkers, Base64/JWT decoders, and data-to-class generators.`,
+      "provider": {
+        "@type": "Organization",
+        "name": "SolversPro",
+        "url": "https://solverspro.com"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "name": "SolversPro Developer Tools",
+      "numberOfItems": indexedTools.length,
+      "itemListElement": indexedTools.map((tool, index) => ({
+        "@type": "ListItem",
+        "position": index + 1,
+        "name": tool.title,
+        "url": `https://solverspro.com${tool.href}`
+      }))
+    }
+  ]
 };
 ---
 
 <BaseLayout
   title="Free Developer Tools — JSON, XML & Code | SolversPro"
-  description={`Free web developer tools: ${tools.length} browser utilities including JSON/XML formatters, code beautifiers, diff checkers, string escapers, Base64, and JWT decoders.`}
+  description={`Free web developer tools: ${indexedTools.length} indexed browser utilities (${tools.length} total) including JSON/XML formatters, code beautifiers, diff checkers, Base64, and JWT decoders.`}
   canonical="https://solverspro.com/developer/"
   jsonLd={jsonLd}
 >
@@ -39,7 +76,7 @@ const jsonLd = {
     ]} />
     <div class="mb-12 mt-4">
       <h1 class="text-4xl font-bold text-white mb-4">Developer Tools</h1>
-      <p class="text-zinc-300 max-w-3xl text-base leading-relaxed mb-6">SolversPro Developer Tools Hub is a curated collection of {tools.length} free, client-side engineering utilities designed for syntax formatting, data structure conversions, encoding, hashing, and token inspection without sending code to remote servers.</p>
+      <p class="text-zinc-300 max-w-3xl text-base leading-relaxed mb-6">SolversPro Developer Tools Hub is a curated collection of {indexedTools.length} indexed free, client-side engineering utilities ({tools.length} total including string escapers) designed for syntax formatting, data structure conversions, encoding, hashing, and token inspection without sending code to remote servers.</p>
       
       <div class="prose prose-invert max-w-none text-zinc-300">
         <h2>Web Developer Tools & Data Formatters</h2>
@@ -71,6 +108,10 @@ const jsonLd = {
       {tools.map(tool => (
         <ToolCard {...tool} />
       ))}
+    </div>
+
+    <div class="mb-12">
+      <ToolFAQ faqs={faqs} />
     </div>
   </main>
   <Footer />

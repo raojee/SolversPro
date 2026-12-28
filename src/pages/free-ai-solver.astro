@@ -6,6 +6,7 @@ import SearchOverlay from '../components/SearchOverlay.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import ToolFAQ from '../components/ToolFAQ.astro';
 import UniversalSolver from '../components/react/UniversalSolver.jsx';
+import { getLastMod } from '../data/lastmod.mjs';
 
 const faqs = [
   {
@@ -41,7 +42,7 @@ const schema = {
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "inLanguage": "en",
   "isAccessibleForFree": true,
-  "dateModified": "2026-12-01",
+  "dateModified": getLastMod("https://solverspro.com/free-ai-solver/", "2026-12-29"),
   "image": "https://solverspro.com/og-image.png",
   "provider": {
     "@type": "Organization",
@@ -91,8 +92,31 @@ const schema = {
         <!-- React App Mounted as an Island -->
         <UniversalSolver client:only="react" />
 
+        <!-- Worked Examples Near the Fold (Visible Static Reference) -->
+        <section class="mt-8 p-6 rounded-xl bg-white/[0.02] border border-white/[0.06] text-zinc-300">
+          <h2 class="text-xl font-bold text-white mb-2">Worked Example Problems (Step-by-Step)</h2>
+          <p class="text-xs text-zinc-400 mb-4">Examples of the exact step-by-step derivations the Free AI Solver produces across calculus, physics, and finance.</p>
+          <div class="space-y-4 text-sm text-zinc-400">
+            <div class="p-4 rounded-lg bg-[#0d0d14] border border-white/[0.06]">
+              <p class="font-semibold text-white mb-1">1. Calculus — Integration by Parts</p>
+              <p class="font-mono text-xs text-[#2dd4bf] mb-2">Prompt: Integrate x * e^(2x) dx step by step</p>
+              <p><strong class="text-zinc-200">Steps:</strong> Choose <code>u = x</code> (<code>du = dx</code>) and <code>dv = e^(2x) dx</code> (<code>v = (1/2)e^(2x)</code>). Apply <code>∫u dv = uv − ∫v du</code>: <code>(1/2)x·e^(2x) − ∫(1/2)e^(2x) dx</code> = <strong class="text-white"><code>(1/2)x·e^(2x) − (1/4)e^(2x) + C</code></strong>.</p>
+            </div>
+            <div class="p-4 rounded-lg bg-[#0d0d14] border border-white/[0.06]">
+              <p class="font-semibold text-white mb-1">2. Physics — Projectile Kinematics</p>
+              <p class="font-mono text-xs text-[#2dd4bf] mb-2">Prompt: A ball is launched at 20 m/s at 30° above horizontal. Find flight time and range (g = 9.81 m/s²).</p>
+              <p><strong class="text-zinc-200">Steps:</strong> Vertical velocity <code>v_y = 20·sin(30°) = 10 m/s</code>. Total flight time <code>t = 2·v_y / g = 20 / 9.81 ≈ 2.04 s</code>. Horizontal velocity <code>v_x = 20·cos(30°) ≈ 17.32 m/s</code>, so range <code>R = v_x · t</code> ≈ <strong class="text-white"><code>35.3 m</code></strong>.</p>
+            </div>
+            <div class="p-4 rounded-lg bg-[#0d0d14] border border-white/[0.06]">
+              <p class="font-semibold text-white mb-1">3. Finance — Compound Growth Verification</p>
+              <p class="font-mono text-xs text-[#2dd4bf] mb-2">Prompt: What is the future value of $5,000 invested at 7% APR compounded monthly for 10 years?</p>
+              <p><strong class="text-zinc-200">Steps:</strong> Substitute <code>P = 5000</code>, <code>r = 0.07</code>, <code>n = 12</code>, <code>t = 10</code> into <code>FV = P(1 + r/n)^(nt)</code>: <code>5000 × (1.0058333)^120</code> = <strong class="text-white"><code>$10,048.31</code></strong>. Cross-check sensitivity curves in our <a href="/finance/compound-interest/" class="text-[#2dd4bf] hover:underline">Compound Interest Calculator</a>.</p>
+            </div>
+          </div>
+        </section>
+
         <!-- Static SEO & Educational Reference Section -->
-        <section class="mt-16 pt-12 border-t border-white/[0.08] space-y-10 text-zinc-300">
+        <section class="mt-12 pt-10 border-t border-white/[0.08] space-y-10 text-zinc-300">
           <div>
             <h2 class="text-2xl font-bold text-white mb-3">How the SolversPro Free AI Solver Works</h2>
             <p class="text-zinc-400 leading-relaxed">
@@ -118,27 +142,6 @@ const schema = {
               <p class="text-sm text-zinc-400 leading-relaxed">
                 Compute probability distributions, hypothesis tests, time-value-of-money annuities, Net Present Value (NPV), and algorithmic time complexity (<code>Big-O</code>) step by step.
               </p>
-            </div>
-          </div>
-
-          <div class="p-6 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-            <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
-            <div class="space-y-4 text-sm text-zinc-400">
-              <div class="p-4 rounded-lg bg-[#0d0d14] border border-white/[0.06]">
-                <p class="font-semibold text-white mb-1">1. Calculus — Integration by Parts</p>
-                <p class="font-mono text-xs text-[#2dd4bf] mb-2">Prompt: Integrate x * e^(2x) dx step by step</p>
-                <p>Set <code>u = x</code> (<code>du = dx</code>) and <code>dv = e^(2x) dx</code> (<code>v = (1/2)e^(2x)</code>). Applying <code>∫u dv = uv − ∫v du</code> yields <code>(1/2)x·e^(2x) − (1/4)e^(2x) + C</code>.</p>
-              </div>
-              <div class="p-4 rounded-lg bg-[#0d0d14] border border-white/[0.06]">
-                <p class="font-semibold text-white mb-1">2. Physics — Projectile Kinematics</p>
-                <p class="font-mono text-xs text-[#2dd4bf] mb-2">Prompt: A ball is launched at 20 m/s at 30 degrees above horizontal. Find flight time and range (g = 9.81 m/s²).</p>
-                <p>Vertical component <code>v_y = 20·sin(30°) = 10 m/s</code>; total flight time <code>t = 2·v_y / g = 20 / 9.81 ≈ 2.04 s</code>; horizontal range <code>R = 20·cos(30°)·2.04 ≈ 35.3 m</code>.</p>
-              </div>
-              <div class="p-4 rounded-lg bg-[#0d0d14] border border-white/[0.06]">
-                <p class="font-semibold text-white mb-1">3. Finance — Compound Growth &amp; Annuity Check</p>
-                <p class="font-mono text-xs text-[#2dd4bf] mb-2">Prompt: What is the future value of $5,000 invested at 7% APR compounded monthly for 10 years?</p>
-                <p>Using <code>FV = P(1 + r/n)^(nt)</code>: <code>5000 × (1 + 0.07/12)^120 ≈ $10,048.31</code>. For instant sensitivity tables, cross-check in our <a href="/finance/compound-interest/" class="text-[#2dd4bf] hover:underline">Compound Interest Calculator</a>.</p>
-              </div>
             </div>
           </div>
 

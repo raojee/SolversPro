@@ -5,30 +5,65 @@ import Footer from '../../components/Footer.astro';
 import SearchOverlay from '../../components/SearchOverlay.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ToolCard from '../../components/ToolCard.astro';
+import ToolFAQ from '../../components/ToolFAQ.astro';
 
 import { toolsByCategory } from '../../data/tools';
 const tools = toolsByCategory['finance'] || [];
+
+const faqs = [
+  {
+    question: "Are SolversPro financial calculators private?",
+    answer: "Yes. All mortgage, compound interest, ROI, cash-on-cash, simple interest, and tip calculations run 100% locally in your browser without sending your income or loan figures to any server. Only the Live Currency Converter fetches public central-bank FX rates."
+  },
+  {
+    question: "What is the difference between ROI and Cash-on-Cash Return?",
+    answer: "Total ROI measures overall profit relative to total cost across an investment's holding period, while Cash-on-Cash Return measures annual pre-tax cash flow divided by actual out-of-pocket cash invested (down payment, closing costs, and rehab) on leveraged real estate."
+  },
+  {
+    question: "When should I use the Compound Interest vs. Simple Interest Calculator?",
+    answer: "Use Simple Interest (I = P × r × t) for short-term loans or notes where interest does not accrue on prior interest. Use Compound Interest for savings accounts, retirement portfolios, and investments where interest compounds monthly, quarterly, or annually."
+  },
+  {
+    question: "Do the calculators support currencies other than USD?",
+    answer: "Yes. Our core finance calculators support multi-currency display (USD, EUR, GBP, INR, PKR, JPY, CAD, AUD) and our Live Currency Converter covers 160+ world currencies."
+  }
+];
+
+const hubSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "Finance Calculators & Tools — SolversPro",
+      "url": "https://solverspro.com/finance/",
+      "description": "Free online personal finance, mortgage, currency, and investment calculators running locally in your browser.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "SolversPro",
+        "url": "https://solverspro.com/"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "name": "SolversPro Finance Calculators",
+      "numberOfItems": tools.length,
+      "itemListElement": tools.map((tool, index) => ({
+        "@type": "ListItem",
+        "position": index + 1,
+        "name": tool.title,
+        "url": `https://solverspro.com${tool.href}`
+      }))
+    }
+  ]
+};
 ---
 
 <BaseLayout
  title="Finance Calculators — Interest & ROI | SolversPro"
  description="Free online personal finance and investment calculators. Easily calculate ROI, compound interest, mortgage payments, and cash-on-cash return in your browser."
  canonical="https://solverspro.com/finance/"
+ schema={hubSchema}
 >
- <script type="application/ld+json" is:inline>
-  {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "Finance Calculators & Tools — SolversPro",
-    "url": "https://solverspro.com/finance/",
-    "description": "Free online personal finance, mortgage, currency, and investment calculators running locally in your browser.",
-    "publisher": {
-      "@type": "Organization",
-      "name": "SolversPro",
-      "url": "https://solverspro.com/"
-    }
-  }
- </script>
  <Header />
  <SearchOverlay />
 
@@ -111,10 +146,14 @@ const tools = toolsByCategory['finance'] || [];
     <p class="text-xs text-zinc-400"><em>Financial disclaimer: All outputs are estimates for educational and planning purposes only and do not constitute financial, tax, or investment advice.</em></p>
   </div>
 
- <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+ <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
  {tools.map((tool) => (
  <ToolCard {...tool} />
  ))}
+ </div>
+
+ <div class="mb-12">
+   <ToolFAQ faqs={faqs} />
  </div>
  </div>
  </main>

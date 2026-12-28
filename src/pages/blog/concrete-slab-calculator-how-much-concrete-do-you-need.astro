@@ -12,6 +12,11 @@ const schema = {
   "headline": "Concrete Slab Calculator: How Much Concrete Do You Need?",
   "description": "Learn how to calculate concrete volume in cubic yards for patios, driveways, sheds, and footings. Master the concrete formula and 10% waste estimation.",
   "url": "https://solverspro.com/blog/concrete-slab-calculator-how-much-concrete-do-you-need/",
+  "image": "https://solverspro.com/og-image.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://solverspro.com/blog/concrete-slab-calculator-how-much-concrete-do-you-need/"
+  },
   "author": {
     "@type": "Organization",
     "name": "SolversPro"
@@ -25,7 +30,34 @@ const schema = {
     }
   },
   "datePublished": "2026-08-19",
-  "dateModified": "2026-07-30",
+  "dateModified": "2026-12-29",
+};
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to Calculate Concrete Slab Volume in Cubic Yards",
+  "description": "Step-by-step calculation for finding cubic yards of concrete needed for a rectangular slab.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Convert thickness to feet",
+      "text": "Convert thickness to feet: 4 inches / 12 = 0.333 feet."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Calculate cubic feet",
+      "text": "Calculate cubic feet: 10 ft × 20 ft × 0.333 ft = 66.67 cubic feet."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Convert to cubic yards",
+      "text": "Convert to cubic yards: 66.67 cu. ft. / 27 = 2.47 cubic yards."
+    }
+  ]
 };
 ---
 
@@ -36,6 +68,9 @@ const schema = {
   ogType="article"
   schema={schema}
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" is:raw set:html={JSON.stringify(howToSchema)} />
+  </Fragment>
   <Header />
   <SearchOverlay />
 

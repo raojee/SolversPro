@@ -24,43 +24,57 @@ const faqItems = [
   }
 ];
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": faqItems.map(f => ({
-    "@type": "Question",
-    "name": f.question,
-    "acceptedAnswer": { "@type": "Answer", "text": f.answer }
-  }))
-};
-
 const relatedTools = [
   { title: 'Hash Generator', description: 'Generate SHA-256, SHA-384 & SHA-512 hashes from any input text.', icon: '🔒', href: '/developer/hash-generator/' },
   { title: 'UUID v4 Generator', description: 'Generate cryptographically secure UUID v4 identifiers instantly.', icon: '🆔', href: '/developer/uuid-generator/' },
   { title: 'JWT Token Decoder', description: 'Decode and inspect JSON Web Token payloads without a secret.', icon: '🔐', href: '/developer/jwt-decoder/' },
   { title: 'Base64 Encoder & Decoder', description: 'Encode or decode Base64 text quickly in your browser.', icon: '🔤', href: '/developer/base64-converter/' },
 ];
+
+const allHubTools = [...tools, ...relatedTools];
+
+const hubSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "Security & Cryptographic Tools — SolversPro",
+      "url": "https://solverspro.com/security/",
+      "description": "Free online security utilities for cryptographically secure password generation running locally in your browser.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "SolversPro",
+        "url": "https://solverspro.com/"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "name": "SolversPro Security & Cryptographic Tools",
+      "numberOfItems": allHubTools.length,
+      "itemListElement": allHubTools.map((tool, index) => ({
+        "@type": "ListItem",
+        "position": index + 1,
+        "name": tool.title,
+        "url": `https://solverspro.com${tool.href}`
+      }))
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": faqItems.map(f => ({
+        "@type": "Question",
+        "name": f.question,
+        "acceptedAnswer": { "@type": "Answer", "text": f.answer }
+      }))
+    }
+  ]
+};
 ---
 <BaseLayout
   title="Security Tools — Password Generator & Crypto | SolversPro"
   description="Free privacy-first security tools. Generate cryptographically secure random passwords with custom length and character sets locally in your browser."
   canonical="https://solverspro.com/security/"
-  schema={faqSchema}
+  schema={hubSchema}
 >
-  <script type="application/ld+json" is:inline>
-  {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "Security & Cryptographic Tools — SolversPro",
-    "url": "https://solverspro.com/security/",
-    "description": "Free online security utilities for cryptographically secure password generation running locally in your browser.",
-    "publisher": {
-      "@type": "Organization",
-      "name": "SolversPro",
-      "url": "https://solverspro.com/"
-    }
-  }
-  </script>
   <Header />
   <SearchOverlay />
   <main id="main-content" class="flex-1 container mx-auto px-4 py-12 max-w-6xl">

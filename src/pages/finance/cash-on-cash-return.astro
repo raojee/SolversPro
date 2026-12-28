@@ -157,59 +157,78 @@ const faqItems = [
  <p><strong>Annual Pre-Tax Cash Flow</strong> = Net Operating Income (NOI) - Annual Debt Service</p>
  <p><strong>Total Cash Invested</strong> = Down Payment + Closing Costs + Initial Repairs</p>
  </div>
- <div class="mt-6 pt-5 border-t border-white/[0.06]">
- <h3 class="text-base font-bold text-white mb-2">Worked Rental Property Example</h3>
+ <div class="mt-6 pt-5 border-t border-white/[0.06] space-y-4">
+ <h3 class="text-base font-bold text-white">Worked Numeric Examples (3 Scenarios)</h3>
  <div class="p-4 bg-white/[0.02] rounded-lg font-mono text-xs md:text-sm text-zinc-300 space-y-1.5 border border-white/[0.06]">
+ <p class="text-[#2dd4bf] font-bold">Example 1 — Leveraged Rental Property (20% Down)</p>
  <p><strong class="text-white">Purchase Price:</strong> $250,000 (20% down = $50,000; closing &amp; rehab = $7,500)</p>
  <p><strong class="text-white">Total Cash Invested:</strong> $50,000 + $7,500 = <span class="text-white">$57,500</span></p>
- <p><strong class="text-white">Annual Pre-Tax Cash Flow:</strong> $24,000 rent − $7,200 expenses − $11,880 mortgage = <span class="text-white">$4,920</span></p>
+ <p><strong class="text-white">Annual Pre-Tax Cash Flow:</strong> $24,000 rent − $7,200 expenses ($16,800 NOI) − $11,880 mortgage = <span class="text-white">$4,920</span></p>
  <p><strong class="text-white">Cash-on-Cash Return:</strong> ($4,920 / $57,500) × 100 = <span class="text-[#2dd4bf] font-bold">8.56%</span></p>
+ </div>
+ <div class="p-4 bg-white/[0.02] rounded-lg font-mono text-xs md:text-sm text-zinc-300 space-y-1.5 border border-white/[0.06]">
+ <p class="text-[#ff6b35] font-bold">Example 2 — Same $250,000 Property Purchased All-Cash (Unleveraged)</p>
+ <p><strong class="text-white">Total Cash Invested:</strong> $250,000 purchase + $7,500 closing &amp; rehab = <span class="text-white">$257,500</span></p>
+ <p><strong class="text-white">Annual Pre-Tax Cash Flow:</strong> $16,800 NOI − $0 debt service = <span class="text-white">$16,800</span></p>
+ <p><strong class="text-white">Cash-on-Cash Return:</strong> ($16,800 / $257,500) × 100 = <span class="text-[#ff6b35] font-bold">6.52%</span> (lower than Example 1 because financing created positive leverage)</p>
+ </div>
+ <div class="p-4 bg-white/[0.02] rounded-lg font-mono text-xs md:text-sm text-zinc-300 space-y-1.5 border border-white/[0.06]">
+ <p class="text-rose-400 font-bold">Example 3 — Negative Cash Flow Stress Test (Higher Rate / Vacancy)</p>
+ <p><strong class="text-white">Total Cash Invested:</strong> $62,000 down + $8,000 closing = <span class="text-white">$70,000</span></p>
+ <p><strong class="text-white">Annual Pre-Tax Cash Flow:</strong> $15,000 NOI − $16,800 debt service = <span class="text-white">−$1,800</span></p>
+ <p><strong class="text-white">Cash-on-Cash Return:</strong> (−$1,800 / $70,000) × 100 = <span class="text-rose-400 font-bold">−2.57%</span> (investor must cover $150/month out of pocket)</p>
  </div>
  </div>
  </div>
 
   <!-- Citable Reference Table -->
   <div class="mb-12 max-w-3xl mx-auto bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
-    <h2 class="text-xl font-bold text-white mb-2">Real Estate Investment Yield & Metric Reference</h2>
-    <p class="text-zinc-400 text-sm mb-6">Comparative metrics used by property investors to evaluate cash flow, total returns, and equity yields.</p>
+    <h2 class="text-xl font-bold text-white mb-2">Cash-on-Cash Return vs. Cap Rate vs. Total ROI</h2>
+    <p class="text-zinc-400 text-sm mb-6">Side-by-side comparison of real estate yield metrics applied to the same $250,000 rental property from Example 1 ($16,800 NOI, $57,500 cash invested, $4,920 cash flow). For multi-year total return modeling, pair this with our <a href="/finance/roi-calculator/" class="text-[#2dd4bf] hover:underline">ROI Calculator</a>, <a href="/finance/mortgage-calculator/" class="text-[#2dd4bf] hover:underline">Mortgage Calculator</a>, and <a href="/blog/how-to-calculate-roi-and-cash-on-cash-return/" class="text-[#2dd4bf] hover:underline">ROI vs. Cash-on-Cash Guide</a>.</p>
     <div class="overflow-x-auto">
       <table class="w-full text-left text-sm border-collapse">
         <thead>
           <tr class="border-b border-white/[0.08] text-zinc-400 font-mono text-xs uppercase">
             <th class="py-3 px-4">Yield Metric</th>
             <th class="py-3 px-4">Calculation Formula</th>
+            <th class="py-3 px-4">Includes Debt?</th>
+            <th class="py-3 px-4">$250k Deal Result</th>
             <th class="py-3 px-4">Target Benchmark</th>
-            <th class="py-3 px-4">Primary Use Case</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-white/[0.04] text-zinc-300 font-mono text-xs">
           <tr>
             <td class="py-3 px-4 text-[#2dd4bf] font-bold">Cash-on-Cash (CoC)</td>
-            <td class="py-3 px-4 font-mono">(Annual Cash Flow / Cash Invested) × 100</td>
-            <td class="py-3 px-4 text-[#2dd4bf]">8% – 12%</td>
-            <td class="py-3 px-4">Leveraged cash flow yield on actual equity out-of-pocket</td>
+            <td class="py-3 px-4">(Annual Cash Flow / Cash Invested) × 100</td>
+            <td class="py-3 px-4">Yes</td>
+            <td class="py-3 px-4 text-[#2dd4bf] font-bold">8.56%</td>
+            <td class="py-3 px-4">8% – 12%</td>
           </tr>
           <tr>
             <td class="py-3 px-4 text-[#ff6b35] font-bold">Cap Rate</td>
-            <td class="py-3 px-4 font-mono">(NOI / Property Value) × 100</td>
-            <td class="py-3 px-4 text-[#ff6b35]">5% – 10%</td>
-            <td class="py-3 px-4">Unleveraged market asset yield comparison</td>
+            <td class="py-3 px-4">(NOI / Purchase Price) × 100</td>
+            <td class="py-3 px-4">No (unlevered)</td>
+            <td class="py-3 px-4 text-[#ff6b35] font-bold">6.72%</td>
+            <td class="py-3 px-4">5% – 10%</td>
           </tr>
           <tr>
             <td class="py-3 px-4 text-[#a78bfa] font-bold">Total ROI</td>
-            <td class="py-3 px-4 font-mono">(Total Profit / Total Cost) × 100</td>
-            <td class="py-3 px-4 text-[#a78bfa]">10% – 15%+</td>
-            <td class="py-3 px-4">Includes cash flow, amortization, and appreciation</td>
+            <td class="py-3 px-4">(Cash Flow + Equity Paydown + Appreciation) / Cash Invested</td>
+            <td class="py-3 px-4">Yes + equity</td>
+            <td class="py-3 px-4 text-[#a78bfa] font-bold">~19.4%*</td>
+            <td class="py-3 px-4">10% – 15%+</td>
           </tr>
           <tr>
             <td class="py-3 px-4 text-[#38bdf8] font-bold">Gross Rent Multiplier</td>
-            <td class="py-3 px-4 font-mono">Purchase Price / Gross Annual Rent</td>
-            <td class="py-3 px-4 text-[#38bdf8]">6 – 8 (lower is better)</td>
-            <td class="py-3 px-4">Rapid screening metric before deep property underwriting</td>
+            <td class="py-3 px-4">Purchase Price / Gross Annual Rent</td>
+            <td class="py-3 px-4">No</td>
+            <td class="py-3 px-4 text-[#38bdf8] font-bold">10.4×</td>
+            <td class="py-3 px-4">6 – 8 (lower is better)</td>
           </tr>
         </tbody>
       </table>
     </div>
+    <p class="text-[11px] text-zinc-500 mt-3">*Illustrative Year-1 Total ROI assumes $4,920 cash flow + $2,900 loan principal reduction + $3,350 (1.34%) property appreciation = $11,170 / $57,500.</p>
   </div>
 
  <!-- FAQ -->

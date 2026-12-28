@@ -50,11 +50,10 @@ const faqs = [
 ---
 
 <BaseLayout
-  title="Morse Code Translator | SolversPro"
-  description="Translate text to Morse code and Morse code back to text instantly. Includes audio playback using Web Audio API. Free and 100% private."
+  title="Morse Code Translator with Audio — Free | SolversPro"
+  description="Translate text to International Morse code and decode Morse back to text with 600 Hz Web Audio playback and adjustable WPM speed. Free and client-side."
   canonical="https://solverspro.com/text/morse-code/"
   jsonLd={jsonLd}
-  robots="noindex, follow"
 >
   <Header />
   <SearchOverlay />
@@ -133,6 +132,40 @@ const faqs = [
         <button id="btn-copy-morse"
           class="px-4 py-2.5 text-xs font-semibold bg-white/[0.05] hover:bg-white/10 text-zinc-400 hover:text-white rounded-lg transition-colors border border-white/[0.08]"
         >Copy Morse</button>
+      </div>
+
+      <!-- How It Works, Worked Examples & Use Cases -->
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6 space-y-4">
+          <h2 class="text-lg font-bold text-white">How the Morse Code Translator Works</h2>
+          <ol class="list-decimal list-inside space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Encode or decode bi-directionally:</strong> Type plain text on the left for live International Morse output on the right, or paste dots (<code>.</code>) and dashes (<code>-</code>) on the right and click <em>To Text</em>.</li>
+            <li><strong class="text-zinc-200">Synthesize PARIS-timed audio:</strong> Press <em>Play Audio</em> to hear a 600 Hz Web Audio API tone across five speed presets (5, 10, 18, 25, or 35 WPM).</li>
+            <li><strong class="text-zinc-200">Reference every character:</strong> Open the built-in chart below to inspect A–Z, 0–9, and punctuation codes.</li>
+          </ol>
+          <div class="pt-3 border-t border-white/[0.06]">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">Worked Translation Examples</h3>
+            <div class="bg-[#1a1a24] rounded-lg p-3 font-mono text-xs space-y-1.5">
+              <div><span class="text-zinc-400">SOS →</span> <span class="text-[#2dd4bf]">... --- ...</span></div>
+              <div><span class="text-zinc-400">HELLO WORLD →</span> <span class="text-[#2dd4bf]">.... . .-.. .-.. --- / .-- --- .-. .-.. -..</span></div>
+              <div><span class="text-zinc-400">CQ 73 →</span> <span class="text-[#2dd4bf]">-.-. --.- / --... ...--</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6 space-y-4">
+          <h2 class="text-lg font-bold text-white">Practical Morse Code Use Cases</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Amateur Radio (CW) Practice:</strong> Train your ear at 10–25 WPM using standard ITU-R M.1677 dot/dash ratios (1:3:7).</li>
+            <li><strong class="text-zinc-200">STEM &amp; Classroom Demonstrations:</strong> Teach binary-like variable-length prefix coding and historical telegraphy without external software.</li>
+            <li><strong class="text-zinc-200">Puzzles, Escape Rooms &amp; CTFs:</strong> Quickly encode or decode clues containing letters, digits, and punctuation locally in your browser.</li>
+          </ul>
+          <div class="pt-3 border-t border-white/[0.06]">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">Related Encoding &amp; Text Tools</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Need other text encodings? Try our <a href="/text/url-encoder/" class="text-[#2dd4bf] hover:underline">URL Encoder &amp; Decoder</a>, <a href="/developer/base64-converter/" class="text-[#2dd4bf] hover:underline">Base64 Converter</a>, or <a href="/text/case-converter/" class="text-[#2dd4bf] hover:underline">Text Case Converter</a>.
+            </p>
+          </div>
+        </div>
       </div>
 
       <!-- Citable Reference Table -->

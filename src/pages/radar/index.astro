@@ -45,15 +45,32 @@ const webAppSchema = {
 
 const collectionSchema = {
   "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "Internet Radar — Live Global Network Statistics — SolversPro",
-  "url": "https://solverspro.com/radar/",
-  "description": "Live internet radar: global traffic trends, HTTP/3 & IPv6 adoption, DDoS attack stats, and connection quality data from Cloudflare's network — free, no signup.",
-  "publisher": {
-    "@type": "Organization",
-    "name": "SolversPro",
-    "url": "https://solverspro.com/"
-  }
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "Internet Radar — Live Global Network Statistics — SolversPro",
+      "url": "https://solverspro.com/radar/",
+      "description": "Live internet radar: global traffic trends, HTTP/3 & IPv6 adoption, DDoS attack stats, and connection quality data from Cloudflare's network — free, no signup.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "SolversPro",
+        "url": "https://solverspro.com/"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "name": "SolversPro Network Radar & Diagnostic Tools",
+      "numberOfItems": 6,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Internet Radar", "url": "https://solverspro.com/radar/" },
+        { "@type": "ListItem", "position": 2, "name": "Internet Speed Test", "url": "https://speed.solverspro.com" },
+        { "@type": "ListItem", "position": 3, "name": "Network Jitter Test", "url": "https://solverspro.com/network/jitter-test/" },
+        { "@type": "ListItem", "position": 4, "name": "Bufferbloat Test", "url": "https://solverspro.com/network/bufferbloat-test/" },
+        { "@type": "ListItem", "position": 5, "name": "My IP Checker", "url": "https://solverspro.com/network/my-ip/" },
+        { "@type": "ListItem", "position": 6, "name": "IP Address Lookup", "url": "https://solverspro.com/network/ip-lookup/" }
+      ]
+    }
+  ]
 };
 
 const faqSchema = {

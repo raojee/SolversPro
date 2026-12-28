@@ -28,26 +28,40 @@ const faqs = [
     answer: "While the Internet Speed Test measures your local broadband and WiFi throughput, SolversPro Network Radar tracks global internet traffic, BGP routing anomalies, and DDoS trends per country, and the IP Subnet Calculator computes CIDR address ranges and netmasks for local network engineering."
   }
 ];
+const hubSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "Network Tools & Internet Speed Test Utilities — SolversPro",
+      "url": "https://solverspro.com/network/",
+      "description": "Free online network tools for internet speed testing, WiFi connection speed diagnostics, live internet radar statistics, CIDR subnet calculations, and IP address geolocation.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "SolversPro",
+        "url": "https://solverspro.com/"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "name": "SolversPro Network & Speed Diagnostics Tools",
+      "numberOfItems": tools.length,
+      "itemListElement": tools.map((tool, index) => ({
+        "@type": "ListItem",
+        "position": index + 1,
+        "name": tool.title,
+        "url": tool.href.startsWith('http') ? tool.href : `https://solverspro.com${tool.href}`
+      }))
+    }
+  ]
+};
 ---
 <BaseLayout
   title="Network Tools — Speed, Jitter & IP | SolversPro"
   description="Free online network tools: run an internet speed test, network jitter test, bufferbloat test, live global internet radar, IP subnet calculator, and IP lookup."
   canonical="https://solverspro.com/network/"
+  schema={hubSchema}
 >
-  <script type="application/ld+json" is:inline>
-  {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "Network Tools & Internet Speed Test Utilities — SolversPro",
-    "url": "https://solverspro.com/network/",
-    "description": "Free online network tools for internet speed testing, WiFi connection speed diagnostics, live internet radar statistics, CIDR subnet calculations, and IP address geolocation.",
-    "publisher": {
-      "@type": "Organization",
-      "name": "SolversPro",
-      "url": "https://solverspro.com/"
-    }
-  }
-  </script>
   <Header />
   <SearchOverlay />
   <main class="flex-1 py-12">

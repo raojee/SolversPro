@@ -5,29 +5,66 @@ import Footer from '../../components/Footer.astro';
 import SearchOverlay from '../../components/SearchOverlay.astro';
 import ToolCard from '../../components/ToolCard.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ToolFAQ from '../../components/ToolFAQ.astro';
 
 import { toolsByCategory } from '../../data/tools';
+import { NOINDEX_PATHS } from '../../data/lastmod.mjs';
 const tools = toolsByCategory['pdf'] || toolsByCategory['tools'] || [];
+const indexedTools = tools.filter(t => !NOINDEX_PATHS.has(t.href));
+
+const faqs = [
+  {
+    question: "Are my PDF files uploaded to a server when I use SolversPro PDF tools?",
+    answer: "No. Every PDF tool on SolversPro processes files 100% locally in your browser using pdf-lib, PDF.js, and pdf-encrypt-lite. Your contracts, tax forms, and personal documents never leave your device."
+  },
+  {
+    question: "What is the difference between Split PDF by Range and Split PDF to Pages?",
+    answer: "Split PDF by Range extracts a continuous sequence of pages (such as pages 5 to 12) into a single new PDF document. Split PDF to Pages separates every individual page of a multi-page PDF into its own single-page PDF file and packages them into a ZIP archive."
+  },
+  {
+    question: "Does SolversPro add watermarks or impose daily file limits?",
+    answer: "No. All SolversPro PDF tools are free, watermark-free, and require no account or signup. File size is limited only by your device's available browser memory."
+  },
+  {
+    question: "Can I unlock a password-protected PDF without knowing the password?",
+    answer: "No. Our Remove PDF Password tool requires the valid document password to decrypt the file locally and save an unlocked copy; it does not crack or bypass unknown passwords."
+  }
+];
+
+const hubSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "PDF Tools & Utilities — SolversPro",
+      "url": "https://solverspro.com/pdf/",
+      "description": "Free online PDF tools to merge, split, password protect, unlock, flatten, and convert documents locally in your browser with zero uploads.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "SolversPro",
+        "url": "https://solverspro.com/"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "name": "SolversPro PDF Tools",
+      "numberOfItems": indexedTools.length,
+      "itemListElement": indexedTools.map((tool, index) => ({
+        "@type": "ListItem",
+        "position": index + 1,
+        "name": tool.title,
+        "url": `https://solverspro.com${tool.href}`
+      }))
+    }
+  ]
+};
 ---
 <BaseLayout
   title="PDF Tools — Free Merge, Split & Convert PDF | SolversPro"
   description="Free online PDF tools. Merge, split, protect, convert, and compose PDF files entirely in your browser. No uploads — 100% private and secure."
   canonical="https://solverspro.com/pdf/"
+  schema={hubSchema}
 >
-  <script type="application/ld+json" is:inline>
-  {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "PDF Tools & Utilities — SolversPro",
-    "url": "https://solverspro.com/pdf/",
-    "description": "Free online PDF tools to merge, split, password protect, unlock, flatten, and convert documents locally in your browser with zero uploads.",
-    "publisher": {
-      "@type": "Organization",
-      "name": "SolversPro",
-      "url": "https://solverspro.com/"
-    }
-  }
-  </script>
   <Header />
   <SearchOverlay />
   <main class="flex-1 py-12">
@@ -59,6 +96,11 @@ const tools = toolsByCategory['pdf'] || toolsByCategory['tools'] || [];
                 <td class="py-2.5 px-3 font-semibold"><a href="/pdf/pdf-split-range/" class="text-[#2dd4bf] hover:underline">Split PDF by Range</a></td>
                 <td class="py-2.5 px-3 font-mono text-xs">pdf-lib</td>
                 <td class="py-2.5 px-3 text-zinc-400">Extract a specific start-to-end page range into a new PDF</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold"><a href="/pdf/pdf-split-pages/" class="text-[#2dd4bf] hover:underline">Split PDF to Pages (ZIP)</a></td>
+                <td class="py-2.5 px-3 font-mono text-xs">pdf-lib + JSZip</td>
+                <td class="py-2.5 px-3 text-zinc-400">Burst every page of a PDF into individual single-page PDFs in one ZIP</td>
               </tr>
               <tr>
                 <td class="py-2.5 px-3 font-semibold"><a href="/pdf/images-to-pdf/" class="text-[#2dd4bf] hover:underline">Images to PDF</a></td>
@@ -113,6 +155,10 @@ const tools = toolsByCategory['pdf'] || toolsByCategory['tools'] || [];
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
       {tools.map(tool => <ToolCard {...tool} />)}
+    </div>
+
+    <div class="mb-12">
+      <ToolFAQ faqs={faqs} />
     </div>
   </div>
   </main>

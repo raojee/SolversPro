@@ -32,11 +32,10 @@ const schema = {
 ---
 
 <BaseLayout
-  title="JSON to C# Class Converter | SolversPro"
-  description="Convert JSON objects into clean C# classes with auto-properties and accurate .NET types instantly in your browser. Free, fast, and zero server uploads."
+  title="JSON to C# Class Converter — Free Online | SolversPro"
+  description="Convert JSON objects into strongly typed C# classes with PascalCase auto-properties and List<T> collections in your browser. Free, zero server uploads."
   canonical="https://solverspro.com/developer/json-to-csharp/"
   schema={schema}
-  robots="noindex, follow"
 >
   <Header />
   <SearchOverlay />
@@ -126,28 +125,61 @@ const schema = {
         </div>
       </div>
 
-      <!-- Practical Guide & Examples -->
-      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Practical Guide, How It Works & Worked Example -->
+      <div class="mt-8 space-y-6">
         <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
-          <h2 class="text-base font-bold text-white mb-3">C# POCOs for System.Text.Json &amp; Newtonsoft</h2>
-          <p class="text-xs text-zinc-400 leading-relaxed mb-3">
-            Generate PascalCase C# classes with auto-implemented properties (<code class="text-[#2dd4bf] font-mono">&#123; get; set; &#125;</code>) directly from any JSON sample. Ideal for ASP.NET Core Web APIs, Blazor clients, and Azure Functions.
-          </p>
-          <div class="bg-[#1a1a24] rounded-lg p-3 font-mono text-xs text-zinc-300 space-y-1">
-            <div class="text-zinc-500">// Generated C# class</div>
-            <div class="text-emerald-400">public class Account &#123;</div>
-            <div class="text-emerald-400">&nbsp;&nbsp;public int Id &#123; get; set; &#125;</div>
-            <div class="text-emerald-400">&nbsp;&nbsp;public string Email &#123; get; set; &#125;</div>
-            <div class="text-emerald-400">&#125;</div>
-          </div>
+          <h2 class="text-base font-bold text-white mb-3">How JSON to C# Class Generation Works</h2>
+          <ol class="list-decimal list-inside space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Local JSON parsing:</strong> Paste any valid JSON object or array; parsing runs strictly in browser memory with zero network transfer.</li>
+            <li><strong class="text-zinc-200">.NET type inference:</strong> JSON strings map to <code>string</code>, whole numbers to <code>int</code>, floating-point values to <code>double</code>, booleans to <code>bool</code>, nulls to <code>object</code>, and arrays to <code>List&lt;T&gt;</code>.</li>
+            <li><strong class="text-zinc-200">PascalCase auto-properties:</strong> Nested JSON objects are extracted into separate C# classes prefixed with <code>using System.Collections.Generic;</code>.</li>
+          </ol>
         </div>
-        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
-          <h2 class="text-base font-bold text-white mb-3">.NET Deserialization Tips</h2>
-          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
-            <li><strong class="text-zinc-200">Case sensitivity:</strong> <code class="text-[#2dd4bf] font-mono">System.Text.Json</code> is case-sensitive by default—enable <code class="text-[#2dd4bf] font-mono">PropertyNameCaseInsensitive = true</code> or add <code class="text-[#2dd4bf] font-mono">[JsonPropertyName]</code> attributes.</li>
-            <li><strong class="text-zinc-200">Nullable reference types:</strong> In .NET 8+, mark optional string or object properties as <code class="text-[#2dd4bf] font-mono">string?</code> to avoid compiler warnings.</li>
-            <li><strong class="text-zinc-200">Collections:</strong> JSON arrays map cleanly to <code class="text-[#2dd4bf] font-mono">List&lt;T&gt;</code> for mutable collections.</li>
-          </ul>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6">
+            <h2 class="text-base font-bold text-white mb-3">Worked Example: API Response to C# POCO</h2>
+            <p class="text-xs text-zinc-400 leading-relaxed mb-3">Sample JSON payload with nested object and array:</p>
+            <pre class="bg-[#1a1a24] rounded-lg p-3 font-mono text-xs text-zinc-300 overflow-x-auto mb-3">{`{
+  "accountId": 9821,
+  "balance": 1245.50,
+  "verified": true,
+  "roles": ["admin", "billing"],
+  "profile": { "city": "Seattle" }
+}`}</pre>
+            <p class="text-xs text-zinc-400 mb-2">Generated C# output:</p>
+            <pre class="bg-[#1a1a24] rounded-lg p-3 font-mono text-xs text-emerald-400 overflow-x-auto">{`using System.Collections.Generic;
+
+public class RootObject
+{
+    public int AccountId { get; set; }
+    public double Balance { get; set; }
+    public bool Verified { get; set; }
+    public List<string> Roles { get; set; }
+    public Profile Profile { get; set; }
+}
+
+public class Profile
+{
+    public string City { get; set; }
+}`}</pre>
+          </div>
+          <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6 space-y-4">
+            <div>
+              <h2 class="text-base font-bold text-white mb-3">Common .NET Use Cases &amp; Deserialization Tips</h2>
+              <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+                <li><strong class="text-zinc-200">ASP.NET Core &amp; Minimal APIs:</strong> Generate strongly typed request/response models for <code>System.Text.Json</code> or Newtonsoft.Json.</li>
+                <li><strong class="text-zinc-200">Case sensitivity:</strong> Enable <code class="text-[#2dd4bf] font-mono">PropertyNameCaseInsensitive = true</code> or add <code class="text-[#2dd4bf] font-mono">[JsonPropertyName("...")]</code> for snake_case keys.</li>
+                <li><strong class="text-zinc-200">Financial precision &amp; nullability:</strong> Switch currency fields from <code class="text-[#2dd4bf] font-mono">double</code> to <code class="text-[#2dd4bf] font-mono">decimal</code> and mark optional .NET 8+ fields nullable (<code class="text-[#2dd4bf] font-mono">string?</code>).</li>
+              </ul>
+            </div>
+            <div class="pt-3 border-t border-white/[0.06]">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">Related JSON &amp; Code Generators</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed">
+                Format payloads with our <a href="/developer/json-tools/" class="text-[#2dd4bf] hover:underline">JSON Formatter</a>, or target other languages via <a href="/developer/json-to-typescript/" class="text-[#2dd4bf] hover:underline">JSON to TypeScript</a>, <a href="/developer/json-to-java/" class="text-[#2dd4bf] hover:underline">JSON to Java</a>, <a href="/developer/json-to-python/" class="text-[#2dd4bf] hover:underline">JSON to Python</a>, and <a href="/developer/json-to-go/" class="text-[#2dd4bf] hover:underline">JSON to Go</a>. See our <a href="/blog/how-to-convert-json-to-python-java-go-csharp/" class="text-[#2dd4bf] hover:underline">JSON-to-class guide</a>.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 

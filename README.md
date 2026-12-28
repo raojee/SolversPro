@@ -29,7 +29,11 @@
 
 ## Overview
 
-[**SolversPro**](https://solverspro.com/) is an all-in-one, privacy-first web utility platform uniting **90+ browser-native developer tools, client-side PDF processors, financial & STEM calculators, trades estimators, live weather radar, and edge network diagnostics** inside a clean dark-mode technical workspace.
+[**SolversPro**](https://solverspro.com/) is an all-in-one, privacy-first web utility platform uniting **77 indexed browser-native developer tools, client-side PDF processors, financial & STEM calculators, trades estimators, live weather radar, and edge network diagnostics** inside a clean dark-mode technical workspace.
+
+> **Subdomain Deployment Note (`speed/` vs `speedcheck/`):**
+> - `speed/` is the **live** Cloudflare Pages deployment serving [`https://speed.solverspro.com`](https://speed.solverspro.com/).
+> - `speedcheck/` is the **retired legacy subdomain** (`speedcheck.solverspro.com`), consolidated via permanent 301 redirect to `https://speed.solverspro.com/` (commit `8e7c64f`). Both directories are retained in-repo for redirect/deployment history.
 
 Every file transformation, cryptographic hash, JSON/XML conversion, PDF merge/split, and formula calculation executes **locally in the user's browser** via JavaScript, Web Crypto, and WebAssembly — ensuring **0ms server database latency** and **strict zero-upload privacy** for sensitive source code, JWT tokens, and confidential PDFs.
 

@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import SearchOverlay from '../components/SearchOverlay.astro';
 import ToolCard from '../components/ToolCard.astro';
 import { toolsByCategory } from '../data/tools';
+import { INDEXABLE_TOOL_COUNT } from '../data/lastmod.mjs';
 
 // Capitalize helper for category names
 const formatCategory = (cat: string) => {
@@ -25,7 +26,7 @@ const collectionSchema = {
   "@type": "CollectionPage",
   "name": "Complete Tool Directory — SolversPro",
   "url": "https://solverspro.com/all-tools/",
-  "description": `Comprehensive directory of ${totalCount}+ free online developer utilities, calculators, and converters running locally in your browser.`,
+  "description": `Comprehensive directory of ${INDEXABLE_TOOL_COUNT} indexed free online developer utilities, calculators, and converters running locally in your browser.`,
   "publisher": {
     "@type": "Organization",
     "name": "SolversPro",
@@ -36,7 +37,7 @@ const collectionSchema = {
 
 <BaseLayout
   title="All Free Online Tools & Calculators | SolversPro"
-  description={`Explore our complete collection of ${totalCount}+ free online calculators, converters, developer utilities, and engineering tools — all running in your browser.`}
+  description={`Explore our complete collection of ${INDEXABLE_TOOL_COUNT} indexed free online calculators, converters, developer utilities, and engineering tools — all running in your browser.`}
   canonical="https://solverspro.com/all-tools/"
   schema={collectionSchema}
 >
@@ -53,8 +54,8 @@ const collectionSchema = {
           TOOLKIT
         </span>
         <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">All Tools</h1>
-        <p class="text-zinc-300 text-lg leading-relaxed mb-4">SolversPro directory provides {totalCount}+ free, client-side online tools and calculators for developers, engineers, and professionals with 100% in-browser processing and zero file uploads.</p>
-        <p class="text-lg text-zinc-400 max-w-2xl">Browse our complete collection of <strong class="text-white">{totalCount}</strong> free tools across {categories.length} categories — all running locally in your browser.</p>
+        <p class="text-zinc-300 text-lg leading-relaxed mb-4">SolversPro directory provides {INDEXABLE_TOOL_COUNT} indexed free, client-side online tools and calculators for developers, engineers, and professionals with 100% in-browser processing and zero file uploads.</p>
+        <p class="text-lg text-zinc-400 max-w-2xl">Browse our complete collection of <strong class="text-white">{INDEXABLE_TOOL_COUNT}</strong> indexed tools ({totalCount} total utilities including micro-variants) across {categories.length} categories — all running locally in your browser.</p>
       </div>
 
       <!-- Search + Category Filter -->

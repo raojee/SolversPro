@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { INDEXABLE_TOOL_COUNT } from '../src/data/lastmod.mjs';
 
 /**
  * Post-build GEO Synchronizer for SolversPro
@@ -89,7 +90,7 @@ for (const e of entries) {
 const llmsLines = [
   '# SolversPro — Solve Anything. Instantly.',
   '',
-  '> SolversPro (https://solverspro.com) is a privacy-first suite of 90+ free browser-based utilities, calculators, converters, PDF processors, developer tools, live weather/network monitors, and technical guides. Tools run locally in the browser using WebAssembly and JavaScript with zero sign-ups and zero file uploads.',
+  `> SolversPro (https://solverspro.com) is a privacy-first suite of ${INDEXABLE_TOOL_COUNT} free browser-based utilities, calculators, converters, PDF processors, developer tools, live weather/network monitors, and technical guides. Tools run locally in the browser using client-side JavaScript with zero sign-ups and zero file uploads.`,
   '',
   '## Platform Facts & Agent Discovery',
   `- **Canonical Root:** ${BASE}/`,
@@ -117,6 +118,7 @@ const llmsFullLines = [
   '',
   `Canonical Origin: ${BASE}/`,
   `Concise Index: ${BASE}/llms.txt`,
+  `Indexable Tools: ${INDEXABLE_TOOL_COUNT}`,
   `Total Indexed Pages: ${entries.length}`,
   `Agent Discovery Endpoints: /.well-known/ai-catalog.json | /.well-known/ard.json | /.well-known/agent-card.json | /.well-known/mcp/server-card.json | /api/openapi.json`,
   '',

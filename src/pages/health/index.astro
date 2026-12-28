@@ -8,27 +8,42 @@ import ToolCard from '../../components/ToolCard.astro';
 
 import { toolsByCategory } from '../../data/tools';
 const tools = toolsByCategory['health'] || [];
+
+const hubSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "Health & Fitness Calculators — SolversPro",
+      "url": "https://solverspro.com/health/",
+      "description": "Free online health and fitness calculators for TDEE, adult BMI, and CDC pediatric BMI percentiles running privately in your browser.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "SolversPro",
+        "url": "https://solverspro.com/"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "name": "SolversPro Health & Fitness Calculators",
+      "numberOfItems": tools.length,
+      "itemListElement": tools.map((tool, index) => ({
+        "@type": "ListItem",
+        "position": index + 1,
+        "name": tool.title,
+        "url": `https://solverspro.com${tool.href}`
+      }))
+    }
+  ]
+};
 ---
 
 <BaseLayout
  title="Health Calculators — BMI & TDEE Tools | SolversPro"
  description="Free online health and fitness calculators. Calculate your TDEE, BMI, daily calories, and track body composition to hit your nutrition goals safely."
  canonical="https://solverspro.com/health/"
+ schema={hubSchema}
 >
- <script type="application/ld+json" is:inline>
-  {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "Health & Fitness Calculators — SolversPro",
-    "url": "https://solverspro.com/health/",
-    "description": "Free online health and fitness calculators for TDEE, adult BMI, and CDC pediatric BMI percentiles running privately in your browser.",
-    "publisher": {
-      "@type": "Organization",
-      "name": "SolversPro",
-      "url": "https://solverspro.com/"
-    }
-  }
- </script>
  <Header />
  <SearchOverlay />
 

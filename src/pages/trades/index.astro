@@ -5,30 +5,65 @@ import Footer from '../../components/Footer.astro';
 import SearchOverlay from '../../components/SearchOverlay.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ToolCard from '../../components/ToolCard.astro';
+import ToolFAQ from '../../components/ToolFAQ.astro';
 
 import { toolsByCategory } from '../../data/tools';
 const tools = toolsByCategory['trades'] || [];
+
+const faqs = [
+  {
+    question: "Which electrical standard does the SolversPro Wire Size Calculator follow?",
+    answer: "It combines NEC Table 310.16 (75°C copper and aluminum ampacity) and NEC 240.4(D) small-conductor branch-circuit minimums with voltage-drop circular-mil sizing, selecting the larger (safer) conductor gauge."
+  },
+  {
+    question: "How much extra concrete should I add for waste on a slab pour?",
+    answer: "Contractors typically add 5% to 10% overage to calculated cubic yards to account for uneven subgrade depth, formwork deflection, and chute waste."
+  },
+  {
+    question: "How is a hardwood board foot measured?",
+    answer: "One board foot equals 144 cubic inches of wood (1 inch thick × 12 inches wide × 12 inches long). The standard formula is (Thickness in inches × Width in inches × Length in feet) ÷ 12."
+  },
+  {
+    question: "Do these trade calculators work offline or on mobile job sites?",
+    answer: "Yes. Every calculator executes locally in your browser with lightweight HTML and JavaScript, so calculations run instantaneously even on slow cellular connections."
+  }
+];
+
+const hubSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "Construction & Trades Calculators — SolversPro",
+      "url": "https://solverspro.com/trades/",
+      "description": "Free online construction and trade calculators for concrete volume, wire gauge sizing, lumber board feet, paint coverage, and solar panel arrays.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "SolversPro",
+        "url": "https://solverspro.com/"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "name": "SolversPro Trades & Construction Calculators",
+      "numberOfItems": tools.length,
+      "itemListElement": tools.map((tool, index) => ({
+        "@type": "ListItem",
+        "position": index + 1,
+        "name": tool.title,
+        "url": `https://solverspro.com${tool.href}`
+      }))
+    }
+  ]
+};
 ---
 
 <BaseLayout
  title="Trades Calculators — Construction & Electrical | SolversPro"
  description="Free online construction and trade calculators. Estimate concrete volume, calculate wire size gauge, measure board feet, and size solar panels instantly."
  canonical="https://solverspro.com/trades/"
+ schema={hubSchema}
 >
- <script type="application/ld+json" is:inline>
-  {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "Construction & Trades Calculators — SolversPro",
-    "url": "https://solverspro.com/trades/",
-    "description": "Free online construction and trade calculators for concrete volume, wire gauge sizing, lumber board feet, and solar panel arrays.",
-    "publisher": {
-      "@type": "Organization",
-      "name": "SolversPro",
-      "url": "https://solverspro.com/"
-    }
-  }
- </script>
  <Header />
  <SearchOverlay />
 
@@ -98,10 +133,14 @@ const tools = toolsByCategory['trades'] || [];
     <p class="text-xs text-zinc-400"><em>Field note: Always verify electrical, structural, and building-code calculations against local AHJ regulations and licensed engineering specifications before installation.</em></p>
   </div>
 
- <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+ <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
  {tools.map((tool) => (
  <ToolCard {...tool} />
  ))}
+ </div>
+
+ <div class="mb-12">
+   <ToolFAQ faqs={faqs} />
  </div>
  </div>
  </main>

@@ -49,11 +49,10 @@ const faqs = [
 ---
 
 <BaseLayout
-  title="Lorem Ipsum Generator | SolversPro"
-  description="Generate placeholder Lorem Ipsum text by paragraphs, sentences, or words. Free, instant, and fully customizable — runs entirely in your browser."
+  title="Lorem Ipsum Generator — Paragraphs & HTML | SolversPro"
+  description="Generate placeholder Lorem Ipsum text by paragraphs, sentences, or words with optional <p> HTML tags. Free, instant, 100% browser-based."
   canonical="https://solverspro.com/text/lorem-ipsum/"
   jsonLd={jsonLd}
-  robots="noindex, follow"
 >
   <Header />
   <SearchOverlay />
@@ -148,6 +147,36 @@ const faqs = [
           placeholder="Click 'Generate Lorem Ipsum' to create placeholder text..."
           spellcheck="false"
         ></textarea>
+      </div>
+
+      <!-- How It Works, Worked Examples & Use Cases -->
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6 space-y-4">
+          <h2 class="text-lg font-bold text-white">How the Lorem Ipsum Generator Works</h2>
+          <ol class="list-decimal list-inside space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">Select your output unit:</strong> Choose Paragraphs, Sentences, or Words and adjust the slider from 1 to 20.</li>
+            <li><strong class="text-zinc-200">Toggle formatting options:</strong> Keep the classic <em>"Lorem ipsum dolor sit amet..."</em> opener or enable <code>&lt;p&gt;</code> HTML paragraph wrapping for direct paste into code templates.</li>
+            <li><strong class="text-zinc-200">Copy with live character &amp; word metrics:</strong> Click Copy to transfer the generated placeholder text into Figma, Sketch, Webflow, or your IDE.</li>
+          </ol>
+          <div class="pt-3 border-t border-white/[0.06]">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">Worked Example (HTML Paragraph Mode)</h3>
+            <pre class="bg-[#1a1a24] rounded-lg p-3 font-mono text-xs text-[#2dd4bf] overflow-x-auto">&lt;p&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.&lt;/p&gt;</pre>
+          </div>
+        </div>
+        <div class="bg-[#0d0d14] border border-white/[0.06] rounded-xl p-6 space-y-4">
+          <h2 class="text-lg font-bold text-white">Design &amp; Prototyping Use Cases</h2>
+          <ul class="space-y-2 text-xs text-zinc-400 leading-relaxed">
+            <li><strong class="text-zinc-200">UI/UX Wireframes &amp; Design Systems:</strong> Stress-test card truncation, line-height rhythm, and responsive grid wrapping before final copy arrives.</li>
+            <li><strong class="text-zinc-200">Typography &amp; Print Layouts:</strong> Compare serif vs. sans-serif readability at realistic paragraph lengths (50–90 words) without editorial distraction.</li>
+            <li><strong class="text-zinc-200">CMS &amp; Frontend Mocking:</strong> Seed blog templates, email newsletters, and component Storybook stories with semantic <code>&lt;p&gt;</code> blocks.</li>
+          </ul>
+          <div class="pt-3 border-t border-white/[0.06]">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">Related Text Utilities</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Check exact word/character budgets with our <a href="/text/word-counter/" class="text-[#2dd4bf] hover:underline">Word Counter</a>, convert heading capitalization in the <a href="/text/case-converter/" class="text-[#2dd4bf] hover:underline">Text Case Converter</a>, or generate SEO slugs with the <a href="/developer/slug-generator/" class="text-[#2dd4bf] hover:underline">URL Slug Generator</a>.
+            </p>
+          </div>
+        </div>
       </div>
 
       <!-- Citable Reference Table -->

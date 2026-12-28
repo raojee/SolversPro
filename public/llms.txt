@@ -1,6 +1,6 @@
 # SolversPro — Solve Anything. Instantly.
 
-> SolversPro (https://solverspro.com) is a privacy-first suite of 90+ free browser-based utilities, calculators, converters, PDF processors, developer tools, live weather/network monitors, and technical guides. Tools run locally in the browser using WebAssembly and JavaScript with zero sign-ups and zero file uploads.
+> SolversPro (https://solverspro.com) is a privacy-first suite of 77 free browser-based utilities, calculators, converters, PDF processors, developer tools, live weather/network monitors, and technical guides. Tools run locally in the browser using client-side JavaScript with zero sign-ups and zero file uploads.
 
 ## Platform Facts & Agent Discovery
 - **Canonical Root:** https://solverspro.com/
@@ -14,18 +14,18 @@
 
 ## Core & Platform
 - [SolversPro | Solve Anything. Instantly.](https://solverspro.com/): Free, lightning-fast, client-side calculation engines for engineering, finance, and health. All running at the speed of light, right in your browser.
-- [About SolversPro — Engineering Standards & Privacy-First Tools](https://solverspro.com/about/): Learn how SolversPro builds and verifies 90+ free, client-side online calculators, PDF processors, network diagnostics, and developer tools in your browser.
-- [All Free Online Tools & Calculators](https://solverspro.com/all-tools/): Explore our complete collection of 84+ free online calculators, converters, developer utilities, and engineering tools — all running in your browser.
+- [About SolversPro — Engineering Standards & Privacy-First Tools](https://solverspro.com/about/): Learn how SolversPro builds and verifies 77 free, client-side online calculators, PDF processors, network diagnostics, and developer tools in your browser.
+- [All Free Online Tools & Calculators](https://solverspro.com/all-tools/): Explore our complete collection of 77 indexed free online calculators, converters, developer utilities, and engineering tools — all running in your browser.
 - [SolversPro Engineering & Quantitative Guides | Blog](https://solverspro.com/blog/): In-depth tutorials, worked mathematical formulas, and practical engineering guides across finance, networking, developer formats, construction trades, and PDFs.
 - [Contact SolversPro — Support, Bug Reports & Inquiries](https://solverspro.com/contact/): Contact the SolversPro engineering and editorial team with bug reports, formula questions, privacy requests, or new calculator suggestions. 24–48h response.
-- [User Guide & Tool Documentation](https://solverspro.com/docs/): Complete SolversPro user guide with step-by-step instructions, features, and FAQs for 90+ free developer, PDF, finance, math, trades, and network tools.
+- [User Guide & Tool Documentation](https://solverspro.com/docs/): Complete SolversPro user guide with step-by-step instructions, features, and FAQs for 77 free developer, PDF, finance, math, trades, and network tools.
 - [Frequently Asked Questions](https://solverspro.com/faq/): Get answers to common questions about SolversPro's free online calculators, AI solver, data privacy, browser support, and more.
 - [Free AI Solver — Step-by-Step AI Problem Solver](https://solverspro.com/free-ai-solver/): Type any math, science, or logic problem for an instant, step-by-step solution. Our free AI-powered universal solver breaks down complex problems fast.
 - [Privacy Policy & Cookie Disclosures](https://solverspro.com/privacy/): Read the SolversPro Privacy Policy covering client-side browser processing, Google AdSense advertising cookies, GDPR/CCPA user rights, and third-party APIs.
-- [Terms of Service & Use Disclaimers](https://solverspro.com/terms/): Read the SolversPro Terms of Service covering usage guidelines, client-side tool accuracy, and responsibilities across our 90+ free online utilities.
+- [Terms of Service & Use Disclaimers](https://solverspro.com/terms/): Read the SolversPro Terms of Service covering usage guidelines, client-side tool accuracy, and responsibilities across our 77 free online utilities.
 
 ## Category Hubs & Live Monitors
-- [Free Developer Tools — JSON, XML & Code](https://solverspro.com/developer/): Free web developer tools: 33 browser utilities including JSON/XML formatters, code beautifiers, diff checkers, string escapers, Base64, and JWT decoders.
+- [Free Developer Tools — JSON, XML & Code](https://solverspro.com/developer/): Free web developer tools: 25 indexed browser utilities (33 total) including JSON/XML formatters, code beautifiers, diff checkers, Base64, and JWT decoders.
 - [Finance Calculators — Interest & ROI](https://solverspro.com/finance/): Free online personal finance and investment calculators. Easily calculate ROI, compound interest, mortgage payments, and cash-on-cash return in your browser.
 - [Health Calculators — BMI & TDEE Tools](https://solverspro.com/health/): Free online health and fitness calculators. Calculate your TDEE, BMI, daily calories, and track body composition to hit your nutrition goals safely.
 - [Math Calculators — Algebra, Stats & Geometry](https://solverspro.com/math/): Free online math calculators for percentages, statistics, algebra, matrices, geometry, unit conversions, and scientific expressions directly in your browser.
@@ -33,7 +33,7 @@
 - [PDF Tools — Free Merge, Split & Convert PDF](https://solverspro.com/pdf/): Free online PDF tools. Merge, split, protect, convert, and compose PDF files entirely in your browser. No uploads — 100% private and secure.
 - [Internet Radar — Live Traffic & DDoS](https://solverspro.com/radar/): Live internet radar: global traffic trends, HTTP/3 & IPv6 adoption, DDoS attack stats, and connection quality data from Cloudflare's network — free, no signup.
 - [Security Tools — Password Generator & Crypto](https://solverspro.com/security/): Free privacy-first security tools. Generate cryptographically secure random passwords with custom length and character sets locally in your browser.
-- [Text Tools — Word Counter & Case Converter](https://solverspro.com/text/): Free online text tools: Word Counter, Morse Code Translator, URL Encoder/Decoder, Case Converter, and Lorem Ipsum Generator. Runs locally in your browser.
+- [Text Tools — Word Counter & Case Converter](https://solverspro.com/text/): Free online text tools: Word Counter, Morse Code Translator, URL Encoder/Decoder, Case Converter, Number to Words, and Lorem Ipsum Generator in your browser.
 - [Trades Calculators — Construction & Electrical](https://solverspro.com/trades/): Free online construction and trade calculators. Estimate concrete volume, calculate wire size gauge, measure board feet, and size solar panels instantly.
 - [Live Weather Forecast — Hourly & 7-Day](https://solverspro.com/weather/): Check live local weather, hourly forecasts, 7-day outlooks, precipitation radar, and air quality alerts. Free, fast, with instant °C/°F switching.
 
@@ -47,6 +47,9 @@
 - [JavaScript Beautifier — Format JS Code](https://solverspro.com/developer/js-beautifier/): JavaScript Beautifier formats minified or messy JS scripts into readable, properly indented code with customizable space or tab indentation in your browser.
 - [JSON ↔ CSV Converter](https://solverspro.com/developer/json-csv/): Convert JSON arrays to CSV spreadsheets or CSV data back to JSON instantly. Handles nested objects with dot-notation flattening. Free and browser-based.
 - [JSON Diff & Compare Tool Online (Free)](https://solverspro.com/developer/json-diff/): Compare two JSON objects side by side. Highlights added, removed, and changed keys with color-coded output. Free and browser-based.
+- [JSON to C# Class Converter — Free Online](https://solverspro.com/developer/json-to-csharp/): 
+- [JSON to Go Struct Converter — Free Online](https://solverspro.com/developer/json-to-go/): Convert JSON payloads into idiomatic Go structs with aligned fields and json struct tags for encoding/json. Free, instant, 100% client-side.
+- [JSON to Java POJO Converter — Free Online](https://solverspro.com/developer/json-to-java/): Generate Java POJO classes with private fields, getters, setters, and nested classes from any JSON payload. Free, instant, 100% browser-based.
 - [JSON to Python Dataclass Generator](https://solverspro.com/developer/json-to-python/): Convert raw JSON payloads into clean, type-annotated Python dataclasses instantly. Free browser-based developer tool for API models and data pipelines.
 - [JSON to TypeScript Converter](https://solverspro.com/developer/json-to-typescript/): Generate TypeScript interfaces from JSON data instantly. Infers types, handles nested objects, arrays, and optional fields. Free and browser-based.
 - [JSON Formatter & Validator](https://solverspro.com/developer/json-tools/): JSON formatter and validator to beautify, minify, validate syntax, and inspect nested JSON trees locally in your browser with zero server uploads.
@@ -68,6 +71,7 @@
 - [Merge PDFs Online — Free & Client-Side](https://solverspro.com/pdf/pdf-merger/): Combine multiple PDF files into one document instantly. 100% secure—your files never leave your browser. Fast, free, and no sign-up required.
 - [Protect PDF With Password — Free Tool](https://solverspro.com/pdf/pdf-protect/): Encrypt PDF documents with passwords and customize printing, copying, and editing permissions. 100% private, client-side encryption. Free online tool.
 - [Remove PDF Password — Free Online PDF Unlocker](https://solverspro.com/pdf/pdf-remove-password/): Unlock password-protected PDF files online and remove security restrictions. 100% private client-side decryption. Free online tool by SolversPro.
+- [Split PDF Into Separate Pages (ZIP) — Free](https://solverspro.com/pdf/pdf-split-pages/): Burst any multi-page PDF into individual single-page PDF files (page-001.pdf, page-002.pdf) packaged in a ZIP archive. 100% private, client-side, free.
 - [Split PDF By Range — Extract Custom Page Range](https://solverspro.com/pdf/pdf-split-range/): Extract specific page ranges from any PDF file online. 100% private, client-side extraction with instant download. Free online tool by SolversPro.
 - [PDF to HTML Converter — Free Online](https://solverspro.com/pdf/pdf-to-html/): Convert PDF text and structure into clean, semantic HTML code online with live preview. 100% private in-browser conversion. Free tool by SolversPro.
 - [PDF to PNG Images Converter (Free)](https://solverspro.com/pdf/pdf-to-images/): Convert every PDF page into a high-quality PNG image. Preview and download individually or as a ZIP. Free, private, browser-based.
@@ -102,6 +106,9 @@
 
 ## TEXT Tools
 - [Text Case Converter](https://solverspro.com/text/case-converter/): Convert text between uppercase, lowercase, title case, camelCase, snake_case, PascalCase, kebab-case, and more. Free and instant — no server required.
+- [Lorem Ipsum Generator — Paragraphs & HTML](https://solverspro.com/text/lorem-ipsum/): 
+- [Morse Code Translator with Audio — Free](https://solverspro.com/text/morse-code/): Translate text to International Morse code and decode Morse back to text with 600 Hz Web Audio playback and adjustable WPM speed. Free and client-side.
+- [Number to Words Converter — Check Writing](https://solverspro.com/text/number-to-words/): Convert integers up to 999 trillion into formal English words with optional Title Case for bank checks, invoices, and contracts. Free in your browser.
 - [URL Encoder & Decoder](https://solverspro.com/text/url-encoder/): Instantly encode or decode URLs and query strings. Supports full URL encoding and component-level encoding. 100% private — runs in your browser.
 - [Word, Character & Reading Time Counter](https://solverspro.com/text/word-counter/): Count words, characters, sentences, paragraphs, and estimate reading time instantly. Free online word counter — 100% private, runs in your browser.
 
@@ -128,6 +135,7 @@
 - [Best Financial Calculators for SMBs (2026)](https://solverspro.com/blog/best-financial-calculator-vendors-for-smbs/): Compare the best financial calculator vendors for SMBs in 2026, including SolversPro, LivePlan, Causal, Calconic, and PlanGuru on pricing and privacy.
 - [BMI vs. TDEE Health Metrics Guide | SolversPro Blog](https://solverspro.com/blog/bmi-vs-tdee-understanding-your-health-metrics/): Demystify Body Mass Index and Total Daily Energy Expenditure to calculate your exact caloric needs for weight loss, maintenance, or muscle gain.
 - [Concrete Slab Calculator Guide | SolversPro Blog](https://solverspro.com/blog/concrete-slab-calculator-how-much-concrete-do-you-need/): Calculate cubic yards of concrete for driveways, patios, sheds, and footings. Learn the concrete slab volume formula and estimate pre-mix bags effortlessly.
+- [Developer & Math Solver Tools Guide | SolversPro Blog](https://solverspro.com/blog/developer-and-math-solver-tools-guide/): Discover how SolversPro developer utilities and math solver tools streamline daily workflows—from JSON formatters to quadratic solvers in your browser.
 - [Essential Network Tools & IP Subnets | SolversPro Blog](https://solverspro.com/blog/essential-network-tools-ip-subnet-calculator/): Learn how to calculate IPv4 CIDR subnets, read subnet masks, perform IP geolocation lookups, and test network jitter and bufferbloat.
 - [How to Calculate Board Feet for Lumber | SolversPro Blog](https://solverspro.com/blog/how-to-calculate-board-feet-for-lumber-projects/): Master board feet calculations for woodworking and construction. Learn the board foot formula, estimate lumber costs, and factor waste with our free tool.
 - [Calculate ROI and Cash-on-Cash Return | SolversPro Blog](https://solverspro.com/blog/how-to-calculate-roi-and-cash-on-cash-return/): Learn the difference between ROI and Cash-on-Cash Return, and how to easily analyze your real estate investments using free online financial calculators.
@@ -137,3 +145,4 @@
 - [Introducing SolversPro Network Radar | SolversPro Blog](https://solverspro.com/blog/introducing-solverspro-network-radar/): Explore SolversPro Network Radar—a free live observatory tracking global internet traffic, IPv6 and HTTP/3 adoption, DDoS vectors, and network outages.
 - [Live Weather, Jitter & Bufferbloat Tools](https://solverspro.com/blog/live-weather-radar-jitter-and-bufferbloat-tools/): Meet SolversPro's newest additions: Live Weather Forecast with animated radar, a dedicated Network Jitter Test, and a 3-phase Bufferbloat Test.
 - [Mortgage vs. Simple & Compound Interest | SolversPro Blog](https://solverspro.com/blog/mortgage-vs-simple-vs-compound-interest-calculators/): Understand the key differences between mortgage amortization, simple interest, and compound growth, and choose the right financial calculator for your goals.
+- [Top 5 Free Online PDF Tools | SolversPro Blog](https://solverspro.com/blog/top-5-free-online-pdf-tools/): Discover the best free online PDF tools to merge, split, flatten, and protect your PDF documents securely and directly in your browser.

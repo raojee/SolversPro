@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import SearchOverlay from '../../components/SearchOverlay.astro';
+import ToolFAQ from '../../components/ToolFAQ.astro';
 
 const posts = [
   {
@@ -108,14 +109,74 @@ const posts = [
     category: "Finance Guides",
     readTime: "6 min read",
     href: "/blog/how-to-calculate-roi-and-cash-on-cash-return/"
+  },
+  {
+    title: "Why Developer Solver Tools and Math Solver Tools Are Essential in 2026",
+    description: "Practical guide to browser-based developer formatters, JWT decoders, matrix calculators, and quadratic solvers with client-side privacy.",
+    date: "July 6, 2026",
+    category: "Developer Guides",
+    readTime: "6 min read",
+    href: "/blog/developer-and-math-solver-tools-guide/"
+  },
+  {
+    title: "Top 5 Free Online PDF Tools for Editing, Merging, and Protecting Documents",
+    description: "Compare the five core browser-based PDF workflows—merging, splitting by range or individual pages, encrypting, flattening, and image-to-PDF conversion.",
+    date: "July 1, 2026",
+    category: "Document Security",
+    readTime: "6 min read",
+    href: "/blog/top-5-free-online-pdf-tools/"
   }
 ];
+
+const faqs = [
+  {
+    question: "What topics do the SolversPro Engineering & Quantitative Guides cover?",
+    answer: "Our technical guides cover financial modeling (ROI, cash-on-cash return, mortgages, FX), network diagnostics (CIDR subnetting, jitter, bufferbloat, Cloudflare Radar), developer data conversion (JSON/XML/YAML/code generation), client-side PDF workflows, health metrics, and construction trade math."
+  },
+  {
+    question: "Are the formulas in SolversPro blog guides verified against industry standards?",
+    answer: "Yes. Every guide documents the underlying formula or standard—such as WHO BMI cutoffs, Mifflin-St Jeor TDEE, RFC 8259 JSON, and standard fixed-rate amortization—and links directly to the matching browser-based calculator."
+  },
+  {
+    question: "Can I try the calculators referenced in each tutorial for free?",
+    answer: "Yes. Every SolversPro calculator linked from our blog runs directly in your web browser with zero signup, no paywalls, and local client-side execution."
+  }
+];
+
+const blogSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "SolversPro Engineering & Quantitative Guides",
+      "url": "https://solverspro.com/blog/",
+      "description": "In-depth tutorials, worked mathematical formulas, and practical engineering guides across finance, networking, developer formats, construction trades, and PDFs.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "SolversPro",
+        "url": "https://solverspro.com/"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "name": "SolversPro Technical Guides",
+      "numberOfItems": posts.length,
+      "itemListElement": posts.map((post, index) => ({
+        "@type": "ListItem",
+        "position": index + 1,
+        "name": post.title,
+        "url": `https://solverspro.com${post.href}`
+      }))
+    }
+  ]
+};
 ---
 
 <BaseLayout
   title="SolversPro Engineering & Quantitative Guides | Blog"
   description="In-depth tutorials, worked mathematical formulas, and practical engineering guides across finance, networking, developer formats, construction trades, and PDFs."
   canonical="https://solverspro.com/blog/"
+  schema={blogSchema}
 >
   <Header />
   <SearchOverlay />
@@ -130,7 +191,7 @@ const posts = [
         </p>
       </div>
 
-      <div class="grid gap-6">
+      <div class="grid gap-6 mb-12">
         {posts.map((post) => (
           <a href={post.href} class="block group">
             <article class="p-6 bg-white/[0.02] border border-white/[0.06] rounded-2xl transition-all hover:bg-white/[0.04] hover:border-[#ff6b35]/30">
@@ -158,6 +219,8 @@ const posts = [
           </a>
         ))}
       </div>
+
+      <ToolFAQ faqs={faqs} />
     </div>
   </main>
 

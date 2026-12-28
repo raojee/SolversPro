@@ -24,26 +24,40 @@ const faqs = [
     answer: "Use URL encoding when passing text inside query parameters or web addresses, HTML escaping when rendering user text safely inside HTML tags, and Base64 when transporting binary or structured payloads in ASCII-safe channels."
   }
 ];
+const hubSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "Text & String Utilities — SolversPro",
+      "url": "https://solverspro.com/text/",
+      "description": "Free online text tools for word counting, URL encoding, case conversion, number-to-words formatting, Lorem Ipsum generation, and Morse code translation.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "SolversPro",
+        "url": "https://solverspro.com/"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "name": "SolversPro Text & String Tools",
+      "numberOfItems": tools.length,
+      "itemListElement": tools.map((tool, index) => ({
+        "@type": "ListItem",
+        "position": index + 1,
+        "name": tool.title,
+        "url": `https://solverspro.com${tool.href}`
+      }))
+    }
+  ]
+};
 ---
 <BaseLayout
   title="Text Tools — Word Counter & Case Converter | SolversPro"
-  description="Free online text tools: Word Counter, Morse Code Translator, URL Encoder/Decoder, Case Converter, and Lorem Ipsum Generator. Runs locally in your browser."
+  description="Free online text tools: Word Counter, Morse Code Translator, URL Encoder/Decoder, Case Converter, Number to Words, and Lorem Ipsum Generator in your browser."
   canonical="https://solverspro.com/text/"
+  schema={hubSchema}
 >
-  <script type="application/ld+json" is:inline>
-  {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "Text & String Utilities — SolversPro",
-    "url": "https://solverspro.com/text/",
-    "description": "Free online text tools for word counting, URL encoding, case conversion, number-to-words formatting, Lorem Ipsum generation, and Morse code translation.",
-    "publisher": {
-      "@type": "Organization",
-      "name": "SolversPro",
-      "url": "https://solverspro.com/"
-    }
-  }
-  </script>
   <Header />
   <SearchOverlay />
   <main class="flex-1 py-12">
@@ -85,6 +99,21 @@ const faqs = [
               <td class="py-2.5 px-3 font-semibold"><a href="/text/morse-code/" class="text-[#2dd4bf] hover:underline">Morse Code Translator</a></td>
               <td class="py-2.5 px-3">Text &harr; International Morse Code with Web Audio playback</td>
               <td class="py-2.5 px-3 text-zinc-400">Amateur radio practice, audio/visual signals</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-semibold"><a href="/text/case-converter/" class="text-[#2dd4bf] hover:underline">Text Case Converter</a></td>
+              <td class="py-2.5 px-3">UPPERCASE, lowercase, Title Case, camelCase, snake_case, kebab-case</td>
+              <td class="py-2.5 px-3 text-zinc-400">Headlines, variable naming, bulk formatting</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-semibold"><a href="/text/number-to-words/" class="text-[#2dd4bf] hover:underline">Number to Words Converter</a></td>
+              <td class="py-2.5 px-3">Converts integers and currency decimals into spelled-out English words</td>
+              <td class="py-2.5 px-3 text-zinc-400">Bank checks, invoices, legal contracts</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-semibold"><a href="/text/lorem-ipsum/" class="text-[#2dd4bf] hover:underline">Lorem Ipsum Generator</a></td>
+              <td class="py-2.5 px-3">Generates paragraphs, sentences, or word counts of placeholder copy</td>
+              <td class="py-2.5 px-3 text-zinc-400">UI wireframes, typography tests, CMS mockups</td>
             </tr>
             <tr>
               <td class="py-2.5 px-3 font-semibold"><a href="/developer/regex-tester/" class="text-[#2dd4bf] hover:underline">Regex Tester</a></td>

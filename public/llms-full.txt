@@ -2,7 +2,8 @@
 
 Canonical Origin: https://solverspro.com/
 Concise Index: https://solverspro.com/llms.txt
-Total Indexed Pages: 100
+Indexable Tools: 77
+Total Indexed Pages: 109
 Agent Discovery Endpoints: /.well-known/ai-catalog.json | /.well-known/ard.json | /.well-known/agent-card.json | /.well-known/mcp/server-card.json | /api/openapi.json
 
 ## Architecture & Privacy Model
@@ -17,12 +18,12 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 
 ### About SolversPro — Engineering Standards & Privacy-First Tools
 - URL: https://solverspro.com/about/
-- Summary: Learn how SolversPro builds and verifies 90+ free, client-side online calculators, PDF processors, network diagnostics, and developer tools in your browser.
+- Summary: Learn how SolversPro builds and verifies 77 free, client-side online calculators, PDF processors, network diagnostics, and developer tools in your browser.
 - Sections: Built Different. Built With Rigor. | How We Build, Verify & Maintain Our Calculators | Ownership, Maintenance & Transparency | Ready to Start Solving? | Product
 
 ### All Free Online Tools & Calculators
 - URL: https://solverspro.com/all-tools/
-- Summary: Explore our complete collection of 84+ free online calculators, converters, developer utilities, and engineering tools — all running in your browser.
+- Summary: Explore our complete collection of 77 indexed free online calculators, converters, developer utilities, and engineering tools — all running in your browser.
 - Sections: Developer Tools | Finance Tools | Health Tools | Math Tools | Network Tools
 
 ### SolversPro Engineering & Quantitative Guides | Blog
@@ -37,7 +38,7 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 
 ### User Guide & Tool Documentation
 - URL: https://solverspro.com/docs/
-- Summary: Complete SolversPro user guide with step-by-step instructions, features, and FAQs for 90+ free developer, PDF, finance, math, trades, and network tools.
+- Summary: Complete SolversPro user guide with step-by-step instructions, features, and FAQs for 77 free developer, PDF, finance, math, trades, and network tools.
 - Sections: // CATEGORIES | AI Solver | Developer Tools | PDF Tools | Text Tools
 
 ### Frequently Asked Questions
@@ -48,7 +49,7 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 ### Free AI Solver — Step-by-Step AI Problem Solver
 - URL: https://solverspro.com/free-ai-solver/
 - Summary: Type any math, science, or logic problem for an instant, step-by-step solution. Our free AI-powered universal solver breaks down complex problems fast.
-- Sections: How the SolversPro Free AI Solver Works | Worked Examples | When to Use the AI Solver vs. Deterministic Calculators | Tips for Getting the Most Accurate Step-by-Step Solutions | Frequently Asked Questions
+- Sections: Worked Example Problems (Step-by-Step) | How the SolversPro Free AI Solver Works | When to Use the AI Solver vs. Deterministic Calculators | Tips for Getting the Most Accurate Step-by-Step Solutions | Frequently Asked Questions
 
 ### Privacy Policy & Cookie Disclosures
 - URL: https://solverspro.com/privacy/
@@ -57,20 +58,20 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 
 ### Terms of Service & Use Disclaimers
 - URL: https://solverspro.com/terms/
-- Summary: Read the SolversPro Terms of Service covering usage guidelines, client-side tool accuracy, and responsibilities across our 90+ free online utilities.
+- Summary: Read the SolversPro Terms of Service covering usage guidelines, client-side tool accuracy, and responsibilities across our 77 free online utilities.
 - Sections: 1. Description of Service | 2. Use of Our Tools | 3. Artificial Intelligence Tools | 4. Privacy & Data Processing | 5. Progressive Web App (PWA)
 
 ## Category Hubs & Live Monitors
 
 ### Free Developer Tools — JSON, XML & Code
 - URL: https://solverspro.com/developer/
-- Summary: Free web developer tools: 33 browser utilities including JSON/XML formatters, code beautifiers, diff checkers, string escapers, Base64, and JWT decoders.
-- Sections: Web Developer Tools & Data Formatters | Product | Company | Legal
+- Summary: Free web developer tools: 25 indexed browser utilities (33 total) including JSON/XML formatters, code beautifiers, diff checkers, Base64, and JWT decoders.
+- Sections: Web Developer Tools & Data Formatters | Frequently Asked Questions | Product | Company | Legal
 
 ### Finance Calculators — Interest & ROI
 - URL: https://solverspro.com/finance/
 - Summary: Free online personal finance and investment calculators. Easily calculate ROI, compound interest, mortgage payments, and cash-on-cash return in your browser.
-- Sections: Personal Finance & Investment Calculators | Product | Company | Legal
+- Sections: Personal Finance & Investment Calculators | Frequently Asked Questions | Product | Company | Legal
 
 ### Health Calculators — BMI & TDEE Tools
 - URL: https://solverspro.com/health/
@@ -80,7 +81,7 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 ### Math Calculators — Algebra, Stats & Geometry
 - URL: https://solverspro.com/math/
 - Summary: Free online math calculators for percentages, statistics, algebra, matrices, geometry, unit conversions, and scientific expressions directly in your browser.
-- Sections: Free Online Math Calculators & STEM Solvers | Product | Company | Legal
+- Sections: Free Online Math Calculators & STEM Solvers | Frequently Asked Questions | Product | Company | Legal
 
 ### Network Tools — Speed, Jitter & IP
 - URL: https://solverspro.com/network/
@@ -90,7 +91,7 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 ### PDF Tools — Free Merge, Split & Convert PDF
 - URL: https://solverspro.com/pdf/
 - Summary: Free online PDF tools. Merge, split, protect, convert, and compose PDF files entirely in your browser. No uploads — 100% private and secure.
-- Sections: Free Online PDF Utilities — 100% In Your Browser | Product | Company | Legal
+- Sections: Free Online PDF Utilities — 100% In Your Browser | Frequently Asked Questions | Product | Company | Legal
 
 ### Internet Radar — Live Traffic & DDoS
 - URL: https://solverspro.com/radar/
@@ -104,13 +105,13 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 
 ### Text Tools — Word Counter & Case Converter
 - URL: https://solverspro.com/text/
-- Summary: Free online text tools: Word Counter, Morse Code Translator, URL Encoder/Decoder, Case Converter, and Lorem Ipsum Generator. Runs locally in your browser.
+- Summary: Free online text tools: Word Counter, Morse Code Translator, URL Encoder/Decoder, Case Converter, Number to Words, and Lorem Ipsum Generator in your browser.
 - Sections: Text Utilities | Text Utility Comparison & Formatting Guide | Frequently Asked Questions | Product | Company
 
 ### Trades Calculators — Construction & Electrical
 - URL: https://solverspro.com/trades/
 - Summary: Free online construction and trade calculators. Estimate concrete volume, calculate wire size gauge, measure board feet, and size solar panels instantly.
-- Sections: Construction & Trade Calculators | Product | Company | Legal
+- Sections: Construction & Trade Calculators | Frequently Asked Questions | Product | Company | Legal
 
 ### Live Weather Forecast — Hourly & 7-Day
 - URL: https://solverspro.com/weather/
@@ -163,6 +164,21 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 - URL: https://solverspro.com/developer/json-diff/
 - Summary: Compare two JSON objects side by side. Highlights added, removed, and changed keys with color-coded output. Free and browser-based.
 - Sections: Original JSON | Modified JSON | JSON Diff Operations & RFC 6902 Patch Reference | Why Semantic JSON Diff Beats Plain Text Diff | Common API & Config Diff Use Cases
+
+### JSON to C# Class Converter — Free Online
+- URL: https://solverspro.com/developer/json-to-csharp/
+- Summary: 
+- Sections: JSON Input | C# Output | JSON to C# (.NET) Type Mapping Reference | How JSON to C# Class Generation Works | Worked Example: API Response to C# POCO
+
+### JSON to Go Struct Converter — Free Online
+- URL: https://solverspro.com/developer/json-to-go/
+- Summary: Convert JSON payloads into idiomatic Go structs with aligned fields and json struct tags for encoding/json. Free, instant, 100% client-side.
+- Sections: JSON Input | Go Output | JSON to Go Data Type Mapping Reference | How JSON to Go Struct Generation Works | Worked Example: Webhook JSON to Go Struct
+
+### JSON to Java POJO Converter — Free Online
+- URL: https://solverspro.com/developer/json-to-java/
+- Summary: Generate Java POJO classes with private fields, getters, setters, and nested classes from any JSON payload. Free, instant, 100% browser-based.
+- Sections: JSON Input | Java Output | JSON to Java Type Mapping Reference | How JSON to Java POJO Generation Works | Worked Example: REST Order Payload to Java POJO
 
 ### JSON to Python Dataclass Generator
 - URL: https://solverspro.com/developer/json-to-python/
@@ -261,6 +277,11 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 - Summary: Unlock password-protected PDF files online and remove security restrictions. 100% private client-side decryption. Free online tool by SolversPro.
 - Sections: PDF Encryption Standard & Decryption Profiles | Frequently Asked Questions | Share & Embed | Similar Tools | Product
 
+### Split PDF Into Separate Pages (ZIP) — Free
+- URL: https://solverspro.com/pdf/pdf-split-pages/
+- Summary: Burst any multi-page PDF into individual single-page PDF files (page-001.pdf, page-002.pdf) packaged in a ZIP archive. 100% private, client-side, free.
+- Sections: How PDF Page Bursting Works | Split to Pages vs. Split by Range | PDF Page Splitting & File Archiving Reference | Frequently Asked Questions | Share & Embed
+
 ### Split PDF By Range — Extract Custom Page Range
 - URL: https://solverspro.com/pdf/pdf-split-range/
 - Summary: Extract specific page ranges from any PDF file online. 100% private, client-side extraction with instant download. Free online tool by SolversPro.
@@ -333,7 +354,7 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 ### Cash-on-Cash Return & Real Estate ROI
 - URL: https://solverspro.com/finance/cash-on-cash-return/
 - Summary: Free cash-on-cash return calculator for real estate investors. Instantly determine your investment yield based on cash flow and invested capital.
-- Sections: The Formula | Real Estate Investment Yield & Metric Reference | Frequently Asked Questions | Share & Embed | Similar Tools
+- Sections: The Formula | Cash-on-Cash Return vs. Cap Rate vs. Total ROI | Frequently Asked Questions | Share & Embed | Similar Tools
 
 ### Compound Interest Calculator — Finance
 - URL: https://solverspro.com/finance/compound-interest/
@@ -398,6 +419,21 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 - URL: https://solverspro.com/text/case-converter/
 - Summary: Convert text between uppercase, lowercase, title case, camelCase, snake_case, PascalCase, kebab-case, and more. Free and instant — no server required.
 - Sections: Programming & Editorial Case Convention Reference | Frequently Asked Questions | Share & Embed | Similar Tools | Product
+
+### Lorem Ipsum Generator — Paragraphs & HTML
+- URL: https://solverspro.com/text/lorem-ipsum/
+- Summary: 
+- Sections: How the Lorem Ipsum Generator Works | Design & Prototyping Use Cases | Typography Layout Volume & Character Benchmarks | Frequently Asked Questions | Share & Embed
+
+### Morse Code Translator with Audio — Free
+- URL: https://solverspro.com/text/morse-code/
+- Summary: Translate text to International Morse code and decode Morse back to text with 600 Hz Web Audio playback and adjustable WPM speed. Free and client-side.
+- Sections: Plain Text | Morse Code | How the Morse Code Translator Works | Practical Morse Code Use Cases | International Morse Code Timing Standard (PARIS Standard)
+
+### Number to Words Converter — Check Writing
+- URL: https://solverspro.com/text/number-to-words/
+- Summary: Convert integers up to 999 trillion into formal English words with optional Title Case for bank checks, invoices, and contracts. Free in your browser.
+- Sections: How Number to Words Conversion Works | Common Use Cases | English Short Scale Magnitude & Place Value Guide | Frequently Asked Questions | Share & Embed
 
 ### URL Encoder & Decoder
 - URL: https://solverspro.com/text/url-encoder/
@@ -489,6 +525,11 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 - Summary: Calculate cubic yards of concrete for driveways, patios, sheds, and footings. Learn the concrete slab volume formula and estimate pre-mix bags effortlessly.
 - Sections: The Concrete Slab Formula (Cubic Yards) | Step-by-Step Example Calculation | How Many Pre-Mixed Concrete Bags Do You Need? | Recommended Slab Thickness Guidelines | Product
 
+### Developer & Math Solver Tools Guide | SolversPro Blog
+- URL: https://solverspro.com/blog/developer-and-math-solver-tools-guide/
+- Summary: Discover how SolversPro developer utilities and math solver tools streamline daily workflows—from JSON formatters to quadratic solvers in your browser.
+- Sections: The Rise of Developer Solver Tools | Why Math Solver Tools Matter for Professionals | The Importance of Client-Side Solver Tools | Developer vs. Math Solver Workflow Matrix | A Universal Solver Approach
+
 ### Essential Network Tools & IP Subnets | SolversPro Blog
 - URL: https://solverspro.com/blog/essential-network-tools-ip-subnet-calculator/
 - Summary: Learn how to calculate IPv4 CIDR subnets, read subnet masks, perform IP geolocation lookups, and test network jitter and bufferbloat.
@@ -533,3 +574,8 @@ SolversPro executes PDF manipulation (pdf-lib / Canvas / Wasm), JSON/XML/YAML co
 - URL: https://solverspro.com/blog/mortgage-vs-simple-vs-compound-interest-calculators/
 - Summary: Understand the key differences between mortgage amortization, simple interest, and compound growth, and choose the right financial calculator for your goals.
 - Sections: 1. Mortgage Amortization: For Home Loans and Real Estate | 2. Simple Interest: For Short-Term Loans and Personal Notes | 3. Compound Interest: For Long-Term Wealth Accumulation | Comparison Overview: Which Calculator Should You Use? | Explore SolversPro Financial Calculators
+
+### Top 5 Free Online PDF Tools | SolversPro Blog
+- URL: https://solverspro.com/blog/top-5-free-online-pdf-tools/
+- Summary: Discover the best free online PDF tools to merge, split, flatten, and protect your PDF documents securely and directly in your browser.
+- Sections: 1. The PDF Merger: Combine Documents Seamlessly | 2. Split PDFs by Range or Into Separate Pages | 3. Protect and Encrypt Your PDFs | 4. Flatten PDFs for Read-Only Sharing | 5. Convert Images to PDF
